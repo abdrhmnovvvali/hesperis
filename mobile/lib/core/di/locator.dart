@@ -47,6 +47,7 @@ import '../services/internet_checker_service.dart';
 import '../services/token_storage_service.dart';
 import 'modules/astro_module.dart';
 import 'modules/cosmos_module.dart';
+import 'modules/insight_module.dart';
 import 'modules/me_module.dart';
 import 'modules/notifications_module.dart';
 import 'modules/ritual_module.dart';
@@ -159,6 +160,7 @@ Future<void> setupLocator() async {
   registerTodayModule(locator);
   registerCosmosModule(locator);
   registerTarotModule(locator);
+  registerInsightModule(locator);
   registerRitualModule(locator);
   registerMeModule(locator);
   registerNotificationsModule(locator);

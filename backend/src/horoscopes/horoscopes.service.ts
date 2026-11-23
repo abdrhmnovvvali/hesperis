@@ -80,6 +80,33 @@ export class HoroscopesService {
     return pending;
   }
 
+  /** Whether the text is stored and current (no generation needed). */
+  async has(
+    sign: Sign,
+    period: Period,
+    date: Date,
+    language: string,
+  ): Promise<boolean> {
+    const row = await this.prisma.horoscopeReading.findUnique({
+      where: {
+        sign_period_periodStart_language: {
+          sign,
+          period,
+          periodStart: new Date(`${periodStart(period, date)}T00:00:00.000Z`),
+          language,
+        },
+      },
+      select: { generator: true },
+    });
+    return (
+      !!row &&
+      !(
+        row.generator === this.fallback.name &&
+        this.generator.name !== this.fallback.name
+      )
+    );
+  }
+
   private async load(
     sign: Sign,
     period: Period,

@@ -34,6 +34,14 @@ class Endpoints {
   static String tarotReadingAdReward(String id) =>
       '/tarot/readings/$id/ad-reward';
 
+  // AI insights (dream, natal, compatibility, numerology)
+  static const insights = '/insights';
+  static String insight(String id) => '/insights/$id';
+  static String insightResult(String id) => '/insights/$id/result';
+
+  /// DEV only: reports a rewarded ad from the client (test ad units).
+  static String insightAdReward(String id) => '/insights/$id/ad-reward';
+
   // Places (birth place search)
   static const placesSearch = '/places/search';
 

@@ -2,21 +2,15 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 
-import '../../../core/controllers/session_controller.dart';
 import '../../../core/helpers/configs.dart';
 import '../../../core/helpers/logger.dart';
-import '../../../core/utils/jwt_subject.dart';
+import '../../../core/utils/session_user_id.dart';
 import '../../../cubits/tarot/spread/spread_models.dart';
 import '../../contracts/session/session_contract.dart';
 import '../../contracts/tarot_reading/tarot_reading_contract.dart';
 import '../../data_sources/remote/ads/rewarded_ad_data_source.dart';
 import '../../data_sources/remote/tarot_reading/tarot_reading_remote_data_source.dart';
 import '../../models/tarot_reading/tarot_reading_model.dart';
-
-/// Reads our user id (the access token's `sub`).
-typedef UserIdReader = String? Function();
-
-String? sessionUserId() => jwtSubject(SessionController.accessToken);
 
 class TarotReadingRepository implements TarotReadingContract {
   TarotReadingRepository(

@@ -1,4 +1,5 @@
 import '../../../core/base/model/base_model.dart';
+import '../insight/insight_model.dart';
 
 enum JournalType { daily, gratitude, dream, shadow, intention, tarot }
 
@@ -14,6 +15,8 @@ class JournalEntryModel extends BaseModel {
     this.prompt,
     this.cardId,
     this.moonPhase,
+    this.interpretation,
+    this.interpretationHash,
   });
 
   factory JournalEntryModel.fromJson(dynamic json) => JournalEntryModel(
@@ -26,6 +29,12 @@ class JournalEntryModel extends BaseModel {
     prompt: json['prompt'] as String?,
     cardId: json['card_id'] as String?,
     moonPhase: json['moon_phase'] as String?,
+    // Optional: entries saved before AI dream readings simply lack it.
+    interpretation: switch (json['interpretation']) {
+      final Map<String, dynamic> i => InsightResultModel.fromJson(i),
+      _ => null,
+    },
+    interpretationHash: (json['interpretation_hash'] as num?)?.toInt(),
   );
 
   final String id;
@@ -44,18 +53,32 @@ class JournalEntryModel extends BaseModel {
   /// `MoonPhase.name` at the time of writing.
   final String? moonPhase;
 
-  JournalEntryModel copyWith({String? body, String? title, int? mood}) =>
-      JournalEntryModel(
-        id: id,
-        type: type,
-        body: body ?? this.body,
-        createdAt: createdAt,
-        title: title ?? this.title,
-        mood: mood ?? this.mood,
-        prompt: prompt,
-        cardId: cardId,
-        moonPhase: moonPhase,
-      );
+  /// AI dream interpretation, kept with the entry so it reads offline.
+  final InsightResultModel? interpretation;
+
+  /// `stableHash` of the dream text that was interpreted (to tell when the
+  /// entry has changed since).
+  final int? interpretationHash;
+
+  JournalEntryModel copyWith({
+    String? body,
+    String? title,
+    int? mood,
+    InsightResultModel? interpretation,
+    int? interpretationHash,
+  }) => JournalEntryModel(
+    id: id,
+    type: type,
+    body: body ?? this.body,
+    createdAt: createdAt,
+    title: title ?? this.title,
+    mood: mood ?? this.mood,
+    prompt: prompt,
+    cardId: cardId,
+    moonPhase: moonPhase,
+    interpretation: interpretation ?? this.interpretation,
+    interpretationHash: interpretationHash ?? this.interpretationHash,
+  );
 
   @override
   Map<String, dynamic> toJson() => {
@@ -68,6 +91,8 @@ class JournalEntryModel extends BaseModel {
     'prompt': prompt,
     'card_id': cardId,
     'moon_phase': moonPhase,
+    if (interpretation != null) 'interpretation': interpretation!.toJson(),
+    if (interpretationHash != null) 'interpretation_hash': interpretationHash,
   };
 
   @override
@@ -81,5 +106,7 @@ class JournalEntryModel extends BaseModel {
     prompt,
     cardId,
     moonPhase,
+    interpretation,
+    interpretationHash,
   ];
 }

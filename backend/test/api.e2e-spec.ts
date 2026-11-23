@@ -2,7 +2,7 @@ import { type INestApplication, UnauthorizedException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { ThrottlerStorage } from '@nestjs/throttler';
 import request from 'supertest';
-import { inject } from 'vitest';
+import { inject, vi } from 'vitest';
 
 describe('Hesperis API (e2e, real PostgreSQL)', () => {
   let app: INestApplication;
@@ -22,6 +22,20 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
         })),
         advice: 'Səbirli ol.',
         answer: null,
+      });
+    },
+  };
+  // Writes a fixed analysis instead of calling Gemini; remembers prompts.
+  const insightPrompts: string[] = [];
+  const fakeInsightWriter = {
+    enabled: true,
+    write: (spec: { prompt: string }) => {
+      insightPrompts.push(spec.prompt);
+      return Promise.resolve({
+        title: 'Yuxunun mənası',
+        summary: 'Bu, daxili dəyişikliyə işarə edə bilər.',
+        sections: [1, 2, 3].map((n) => ({ heading: `Hissə ${n}`, body: 'b' })),
+        advice: 'Özünə vaxt ayır.',
       });
     },
   };
@@ -78,6 +92,7 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
     const { PushSender } = await import('../src/notifications/push.sender.js');
     const { TarotInterpreter } =
       await import('../src/tarot/tarot.interpreter.js');
+    const { InsightWriter } = await import('../src/insights/insight.writer.js');
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
     })
@@ -87,6 +102,8 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
       .useValue(fakePush)
       .overrideProvider(TarotInterpreter)
       .useValue(fakeInterpreter)
+      .overrideProvider(InsightWriter)
+      .useValue(fakeInsightWriter)
       // The suite makes more /auth calls than the per-IP limit allows.
       .overrideProvider(ThrottlerStorage)
       .useValue({
@@ -664,6 +681,8 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
       deep: null,
     });
     const id = created.body.id as string;
+    // Written ahead in the background, before anyone unlocks it.
+    await vi.waitFor(() => expect(interpretations).toBe(1));
     const locked = await http
       .post(`/api/v1/tarot/readings/${id}/deep`)
       .set(auth)
@@ -760,6 +779,160 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
       .post(`/api/v1/tarot/readings/${premiumReading.body.id}/deep`)
       .set(auth)
       .expect(200);
+  });
+
+  it('interprets dreams privately: 1 free a day, then ads or Premium', async () => {
+    const { PrismaService } = await import('../src/prisma/prisma.service.js');
+    const prisma = app.get(PrismaService);
+    const { accessToken, userId } = await signIn();
+    const auth = { authorization: `Bearer ${accessToken}` };
+    const dream = 'Uçurdum, sonra dənizə düşdüm və qorxmadım.';
+
+    const first = await http
+      .post('/api/v1/insights')
+      .set(auth)
+      .send({ kind: 'dream', language: 'az', text: dream })
+      .expect(201);
+    expect(first.body).toMatchObject({
+      kind: 'dream',
+      unlocked: true,
+      unlockedBy: 'free',
+    });
+    const text = await http
+      .post(`/api/v1/insights/${first.body.id}/result`)
+      .set(auth)
+      .send({})
+      .expect(200);
+    expect(text.body.title).toBe('Yuxunun mənası');
+    expect(insightPrompts.at(-1)).toContain(dream);
+
+    // The second dream today is locked; 3 videos open it.
+    const second = await http
+      .post('/api/v1/insights')
+      .set(auth)
+      .send({ kind: 'dream', language: 'az', text: dream })
+      .expect(201);
+    expect(second.body).toMatchObject({ unlocked: false, adsRequired: 3 });
+    const id = second.body.id as string;
+    const locked = await http
+      .post(`/api/v1/insights/${id}/result`)
+      .set(auth)
+      .send({ text: dream })
+      .expect(403);
+    expect(locked.body).toMatchObject({ code: 'locked', adsWatched: 0 });
+    for (const tx of ['dream-tx-1', 'dream-tx-2', 'dream-tx-3'])
+      await http
+        .post(`/api/v1/insights/${id}/ad-reward`)
+        .set(auth)
+        .send({ transactionId: tx })
+        .expect(200);
+    await http
+      .post(`/api/v1/insights/${id}/result`)
+      .set(auth)
+      .send({ text: dream })
+      .expect(200);
+
+    // The dream is never stored.
+    const rows = await prisma.insight.findMany({ where: { userId } });
+    expect(JSON.stringify(rows)).not.toContain('dənizə');
+    expect(await prisma.insightText.count({ where: { kind: 'dream' } })).toBe(
+      0,
+    );
+
+    // Too short, someone else's.
+    await http
+      .post('/api/v1/insights')
+      .set(auth)
+      .send({ kind: 'dream', language: 'az', text: 'qısa' })
+      .expect(400);
+    const stranger = await signIn();
+    await http
+      .get(`/api/v1/insights/${id}`)
+      .set('authorization', `Bearer ${stranger.accessToken}`)
+      .expect(404);
+  });
+
+  it('shares compatibility, numerology and natal texts, written ahead', async () => {
+    const { accessToken, userId } = await signIn();
+    const auth = { authorization: `Bearer ${accessToken}` };
+    const ask = (body: object) =>
+      http
+        .post('/api/v1/insights')
+        .set(auth)
+        .send({ language: 'en', ...body });
+
+    const before = insightPrompts.length;
+    const compat = await ask({
+      kind: 'compatibility',
+      sign: 'leo',
+      partnerSign: 'scorpio',
+      mode: 'love',
+    }).expect(201);
+    expect(compat.body).toMatchObject({ unlocked: false, adsWatched: 0 });
+    // Asking again returns the same analysis (its unlock is kept).
+    const again = await ask({
+      kind: 'compatibility',
+      sign: 'leo',
+      partnerSign: 'scorpio',
+      mode: 'love',
+    }).expect(201);
+    expect(again.body.id).toBe(compat.body.id);
+    await vi.waitFor(() => expect(insightPrompts.length).toBe(before + 1));
+    expect(insightPrompts.at(-1)).toContain('Scorpio');
+
+    await ask({ kind: 'compatibility', sign: 'leo', mode: 'love' }).expect(400);
+    await ask({
+      kind: 'numerology',
+      lifePath: 10,
+      birthday: 3,
+      personalYear: 9,
+    }).expect(400);
+    const numbers = await ask({
+      kind: 'numerology',
+      lifePath: 22,
+      birthday: 3,
+      personalYear: 9,
+    }).expect(201);
+
+    // Natal needs a birth profile.
+    const { PrismaService } = await import('../src/prisma/prisma.service.js');
+    const prisma = app.get(PrismaService);
+    const natalTexts = () =>
+      prisma.insightText.count({ where: { kind: 'natal' } });
+    await vi.waitFor(async () => {
+      const n = await natalTexts();
+      await new Promise((r) => setTimeout(r, 100));
+      expect(await natalTexts()).toBe(n); // earlier tests' writes settled
+    });
+    const natalBefore = await natalTexts();
+    await ask({ kind: 'natal' }).expect(404);
+    await http
+      .put('/api/v1/me/profile')
+      .set(auth)
+      .send({ name: 'Ali', birthDate: '1997-11-14', language: 'en' })
+      .expect(200);
+    const natal = await ask({ kind: 'natal' }).expect(201);
+    expect(natal.body.kind).toBe('natal');
+    // Written once, ahead (profile save and the request share one write).
+    await vi.waitFor(async () =>
+      expect(await natalTexts()).toBe(natalBefore + 1),
+    );
+
+    // Premium opens them; the shared text is not written twice.
+    await prisma.entitlement.create({ data: { userId, premium: true } });
+    const count = insightPrompts.length;
+    const text = await http
+      .post(`/api/v1/insights/${numbers.body.id}/result`)
+      .set(auth)
+      .send({})
+      .expect(200);
+    expect(text.body.sections).toHaveLength(3);
+    await http
+      .post(`/api/v1/insights/${compat.body.id}/result`)
+      .set(auth)
+      .send({})
+      .expect(200);
+    expect(insightPrompts.length).toBe(count);
   });
 
   it('deletes the account and treats its token as signed out', async () => {

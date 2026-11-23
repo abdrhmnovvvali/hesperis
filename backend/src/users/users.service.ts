@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Profile } from '../generated/prisma/client.js';
 import { IdentityService } from '../auth/social/identity.service.js';
+import { InsightsService } from '../insights/insights.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { MeDto, ProfileDto, UpsertProfileDto } from './dto/profile.dto.js';
 
@@ -12,6 +13,7 @@ export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly identities: IdentityService,
+    private readonly insights: InsightsService,
   ) {}
 
   async me(userId: string): Promise<MeDto> {
@@ -51,6 +53,8 @@ export class UsersService {
       create: { userId, ...data },
       update: data,
     });
+    // The natal reading is written ahead, ready when it is opened.
+    void this.insights.warmNatal(userId, profile.language);
     return this.toDto(profile);
   }
 

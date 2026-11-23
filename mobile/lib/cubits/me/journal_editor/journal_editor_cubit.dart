@@ -2,9 +2,11 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/astro/moon_calculator.dart';
+import '../../../core/utils/stable_hash.dart';
 import '../../../data/contracts/journal/journal_contract.dart';
 import '../../../data/contracts/progress/progress_contract.dart';
 import '../../../data/contracts/tarot/tarot_contract.dart';
+import '../../../data/models/insight/insight_model.dart';
 import '../../../data/models/local/journal_entry_model.dart';
 
 /// Route input: `/me/journal/<id>` or
@@ -48,9 +50,14 @@ class JournalEditorState extends Equatable {
     this.prompt,
     this.cardId,
     this.cardName,
+    this.interpretation,
+    this.interpretationHash,
     this.dirty = false,
     this.status = JournalEditorStatus.editing,
   });
+
+  /// Identifies an interpreted dream text (see [interpretationIsCurrent]).
+  static int textHash(String text) => stableHash([text.trim()]);
 
   /// Null for a new entry.
   final String? id;
@@ -61,12 +68,20 @@ class JournalEditorState extends Equatable {
   final String? prompt;
   final String? cardId;
   final String? cardName;
+
+  /// Saved AI dream interpretation, if any.
+  final InsightResultModel? interpretation;
+  final int? interpretationHash;
   final DateTime createdAt;
   final MoonPhase moonPhase;
   final bool dirty;
   final JournalEditorStatus status;
 
   bool get isNew => id == null;
+
+  /// The saved interpretation belongs to the text as it is now.
+  bool get interpretationIsCurrent =>
+      interpretation != null && interpretationHash == textHash(body);
   bool get canSave =>
       (body.trim().isNotEmpty || title.trim().isNotEmpty) &&
       status == JournalEditorStatus.editing;
@@ -78,6 +93,8 @@ class JournalEditorState extends Equatable {
     String? body,
     int? mood,
     String? cardName,
+    InsightResultModel? interpretation,
+    int? interpretationHash,
     bool? dirty,
     JournalEditorStatus? status,
   }) => JournalEditorState(
@@ -89,6 +106,8 @@ class JournalEditorState extends Equatable {
     prompt: prompt,
     cardId: cardId,
     cardName: cardName ?? this.cardName,
+    interpretation: interpretation ?? this.interpretation,
+    interpretationHash: interpretationHash ?? this.interpretationHash,
     createdAt: createdAt,
     moonPhase: moonPhase,
     dirty: dirty ?? this.dirty,
@@ -105,6 +124,8 @@ class JournalEditorState extends Equatable {
     prompt,
     cardId,
     cardName,
+    interpretation,
+    interpretationHash,
     createdAt,
     moonPhase,
     dirty,
@@ -150,6 +171,8 @@ class JournalEditorCubit extends Cubit<JournalEditorState> {
         mood: e.mood,
         prompt: e.prompt,
         cardId: e.cardId,
+        interpretation: e.interpretation,
+        interpretationHash: e.interpretationHash,
         createdAt: e.createdAt,
         moonPhase:
             MoonPhase.values.asNameMap()[e.moonPhase] ??
@@ -201,6 +224,8 @@ class JournalEditorCubit extends Cubit<JournalEditorState> {
       prompt: s.prompt,
       cardId: s.cardId,
       moonPhase: s.moonPhase.name,
+      interpretation: s.interpretation,
+      interpretationHash: s.interpretationHash,
     );
     await _journal.save(entry);
     if (!isClosed) {
@@ -213,6 +238,31 @@ class JournalEditorCubit extends Cubit<JournalEditorState> {
       );
     }
     return true;
+  }
+
+  /// Keeps the AI interpretation of [text] with this entry: written to the
+  /// stored entry right away when it already exists (other unsaved edits
+  /// stay unsaved), otherwise saved together with the new entry.
+  Future<void> attachInterpretation(
+    InsightResultModel result,
+    String text,
+  ) async {
+    final hash = JournalEditorState.textHash(text);
+    final id = state.id;
+    final stored = id == null ? null : _journal.byId(id);
+    if (stored != null) {
+      await _journal.save(
+        stored.copyWith(interpretation: result, interpretationHash: hash),
+      );
+    }
+    if (isClosed) return;
+    emit(
+      state.copyWith(
+        interpretation: result,
+        interpretationHash: hash,
+        dirty: stored == null ? true : null,
+      ),
+    );
   }
 
   Future<void> delete() async {

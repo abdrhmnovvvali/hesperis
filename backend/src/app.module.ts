@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { validateEnv } from './config/env.validation.js';
 import { HealthController } from './health/health.controller.js';
 import { HoroscopesModule } from './horoscopes/horoscopes.module.js';
+import { InsightsModule } from './insights/insights.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PlacesModule } from './places/places.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -34,6 +35,7 @@ import { UsersModule } from './users/users.module.js';
     PlacesModule,
     NotificationsModule,
     TarotModule,
+    InsightsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

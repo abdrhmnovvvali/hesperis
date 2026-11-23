@@ -27,6 +27,7 @@ model User {
   notificationSettings NotificationSettings?
   tarotReadings        TarotReading[]
   adRewards            AdReward[]
+  insights             Insight[]
 }
 
 enum DevicePlatform {
@@ -210,6 +211,8 @@ model AdReward {
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   readingId     String?       @db.Uuid
   reading       TarotReading? @relation(fields: [readingId], references: [id], onDelete: SetNull)
+  insightId     String?       @db.Uuid
+  insight       Insight?      @relation(fields: [insightId], references: [id], onDelete: SetNull)
   /// The network's id for the view; a replayed callback is ignored.
   transactionId String        @unique
   /// "admob" | "dev"
@@ -217,4 +220,43 @@ model AdReward {
   createdAt     DateTime      @default(now())
 
   @@index([readingId])
+  @@index([insightId])
+}
+
+enum InsightKind {
+  dream
+  natal
+  compatibility
+  numerology
+}
+
+/// One AI analysis a user asked for, with its lock state. Holds no text:
+/// a dream is never stored (it lives only in memory while being read), and
+/// the other texts are shared in InsightText.
+model Insight {
+  id         String      @id @default(uuid()) @db.Uuid
+  userId     String      @db.Uuid
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       InsightKind
+  /// What it is about, e.g. "leo|scorpio|love" or "6|3|9"; a random id for dreams.
+  subject    String
+  language   String
+  /// "free" | "premium" | "ads"; null while locked.
+  unlockedBy String?
+  unlockedAt DateTime?
+  createdAt  DateTime    @default(now())
+  rewards    AdReward[]
+
+  @@index([userId, kind, subject, language])
+  @@index([userId, kind, createdAt])
+}
+
+/// AI texts shared by everyone asking the same thing (not dreams).
+model InsightText {
+  /// kind|subject|language
+  key       String      @id
+  kind      InsightKind
+  payload   Json
+  generator String
+  createdAt DateTime    @default(now())
 }

@@ -63,7 +63,27 @@ export class TarotService {
         language: asLanguage(dto.language),
       },
     });
+    // Start writing now: by the time the videos are watched (or a Premium
+    // reader taps "more") the text is ready. Still shown only once unlocked.
+    this.prepare(row);
     return this.view(row, await this.isPremium(userId), 0);
+  }
+
+  /** Writes the deep reading in the background (once per reading). */
+  private prepare(row: TarotReading): void {
+    if (!this.interpreter.enabled || this.inFlight.has(row.id)) return;
+    this.writeOnce(row).catch(() => {
+      // Logged in write(); the reader's request retries.
+    });
+  }
+
+  private writeOnce(row: TarotReading): Promise<DeepReading> {
+    let pending = this.inFlight.get(row.id);
+    if (!pending) {
+      pending = this.write(row).finally(() => this.inFlight.delete(row.id));
+      this.inFlight.set(row.id, pending);
+    }
+    return pending;
   }
 
   async get(userId: string, id: string): Promise<TarotReadingDto> {
@@ -95,13 +115,7 @@ export class TarotService {
       });
     }
     if (row.deep) return row.deep as unknown as DeepReadingDto;
-
-    let pending = this.inFlight.get(id);
-    if (!pending) {
-      pending = this.write(row).finally(() => this.inFlight.delete(id));
-      this.inFlight.set(id, pending);
-    }
-    return pending;
+    return this.writeOnce(row);
   }
 
   /**
@@ -148,6 +162,12 @@ export class TarotService {
   }
 
   private async write(row: TarotReading): Promise<DeepReading> {
+    // Written in the background meanwhile? Then it is stored already.
+    const stored = await this.prisma.tarotReading.findUnique({
+      where: { id: row.id },
+      select: { deep: true },
+    });
+    if (stored?.deep) return stored.deep as unknown as DeepReading;
     if (!this.interpreter.enabled) {
       throw new ServiceUnavailableException(
         'Readings are not available right now',

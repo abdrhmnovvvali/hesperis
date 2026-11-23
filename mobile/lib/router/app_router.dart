@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../core/helpers/app_global_keys.dart';
 import '../core/helpers/pager.dart';
+import '../cubits/insight/insight_args.dart';
 import '../presentation/pages/cosmos/cosmos_routes.dart';
+import '../presentation/pages/insight/insight_pager.dart';
 import '../presentation/pages/main_shell/main_shell_page.dart';
 import '../presentation/pages/me/me_routes.dart';
 import '../presentation/pages/onboarding/paywall/paywall_page.dart';
@@ -26,6 +28,9 @@ class AppRoutes {
 
   /// Paywall opened from anywhere in the app (pops when done).
   static const premium = '/premium';
+
+  /// Generic AI insight screen; its `InsightArgs` travel in `extra`.
+  static const insight = '/insight';
 
   // ── Today ──────────────────────────────────────────────────────────────
   static const today = '/today';
@@ -101,6 +106,15 @@ final GoRouter appRouter = GoRouter(
         _branch(AppRoutes.ritual, ritualRoot, ritualRoutes),
         _branch(AppRoutes.me, meRoot, meRoutes),
       ],
+    ),
+    GoRoute(
+      path: AppRoutes.insight,
+      // The request only travels in `extra`; without it there is nothing
+      // to show.
+      redirect: (_, state) =>
+          state.extra is InsightArgs ? null : AppRoutes.today,
+      pageBuilder: (_, state) =>
+          _fadePage(state, InsightPager.insight(state.extra! as InsightArgs)),
     ),
     GoRoute(
       path: AppRoutes.premium,

@@ -3,20 +3,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/locale_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../cubits/insight/insight_args.dart';
 import '../../../../cubits/me/journal_editor/journal_editor_cubit.dart';
+import '../../../../data/models/insight/insight_request.dart';
 import '../../../../data/models/local/journal_entry_model.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/astro/moon_phase_icon.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/background/star_background.dart';
 import '../../../widgets/buttons/circle_icon_button.dart';
+import '../../../widgets/buttons/hesperis_button.dart';
 import '../../../widgets/feedback/state_views.dart';
 import '../../../widgets/inputs/select_chip.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
+import '../../insight/widgets/insight_entry_card.dart';
 import '../widgets/me_dialogs.dart';
 import '../widgets/me_formatters.dart';
 import '../widgets/me_icons.dart';
@@ -247,6 +252,8 @@ class _EditorBody extends StatelessWidget {
               if (state.type == JournalType.dream) ...[
                 const SizedBox(height: 14),
                 _DreamHelper(body: state.body),
+                const SizedBox(height: 14),
+                _DreamInsight(state: state),
               ],
             ],
           ),
@@ -400,6 +407,74 @@ class _DreamHelper extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// AI dream interpretation: the saved one (opens offline) and/or the
+/// "Interpret with AI" button with its privacy line.
+class _DreamInsight extends StatelessWidget {
+  const _DreamInsight({required this.state});
+
+  final JournalEditorState state;
+
+  void _open(BuildContext context) {
+    final cubit = context.read<JournalEditorCubit>();
+    final text = state.body;
+    openInsight(
+      context,
+      InsightArgs(
+        request: DreamInsightRequest(text),
+        onResult: (result) => cubit.attachInterpretation(result, text),
+      ),
+    );
+  }
+
+  void _openSaved(BuildContext context) => openInsight(
+    context,
+    InsightArgs(
+      request: DreamInsightRequest(state.body),
+      cached: state.interpretation,
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final saved = state.interpretation;
+    final current = state.interpretationIsCurrent;
+    final enough = DreamInsightRequest.accepts(state.body);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.xs,
+      children: [
+        if (saved != null)
+          InsightEntryCard(
+            title: context.tr(LocaleKeys.insightsDreamSaved),
+            subtitle: saved.title.isNotEmpty
+                ? saved.title
+                : context.tr(LocaleKeys.insightsDreamSavedHint),
+            onTap: () => _openSaved(context),
+          ),
+        if (!current) ...[
+          HesperisButton.secondary(
+            label: context.tr(
+              saved == null
+                  ? LocaleKeys.insightsDreamButton
+                  : LocaleKeys.insightsDreamAgain,
+            ),
+            icon: AppIcons.sparkle,
+            onPressed: enough ? () => _open(context) : null,
+          ),
+          Text(
+            [
+              if (!enough) context.tr(LocaleKeys.insightsDreamMin),
+              context.tr(LocaleKeys.insightsDreamPrivacy),
+            ].join(' '),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, color: AppColors.textTertiary),
+          ),
+        ],
+      ],
     );
   }
 }

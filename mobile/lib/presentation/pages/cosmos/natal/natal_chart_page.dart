@@ -14,6 +14,8 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/zodiac_l10n.dart';
 import '../../../../cubits/cosmos/natal/natal_chart_cubit.dart';
 import '../../../../cubits/cosmos/selection_cubit.dart';
+import '../../../../cubits/insight/insight_args.dart';
+import '../../../../data/models/insight/insight_request.dart';
 import '../../../../router/app_router.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
@@ -21,6 +23,7 @@ import '../../../widgets/cards/list_row_tile.dart';
 import '../../../widgets/feedback/state_views.dart';
 import '../../../widgets/inputs/segmented_tabs.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
+import '../../insight/widgets/insight_entry_card.dart';
 import '../widgets/cosmos_l10n.dart';
 import '../widgets/cosmos_widgets.dart';
 import 'widgets/natal_wheel.dart';
@@ -107,6 +110,15 @@ class _Body extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           _ElementBars(balance: chart.elementBalance),
+          const SizedBox(height: 14),
+          InsightEntryCard(
+            title: context.tr(LocaleKeys.insightsNatalCardTitle),
+            subtitle: context.tr(LocaleKeys.insightsNatalCardSub),
+            onTap: () => openInsight(
+              context,
+              const InsightArgs(request: NatalInsightRequest()),
+            ),
+          ),
           const SizedBox(height: 14),
           Semantics(
             label: context.tr(LocaleKeys.cosmosNatalTabsSemantics),

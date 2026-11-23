@@ -11,6 +11,8 @@ import '../../../../core/constants/locale_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/zodiac_l10n.dart';
 import '../../../../cubits/cosmos/compatibility/compatibility_cubit.dart';
+import '../../../../cubits/insight/insight_args.dart';
+import '../../../../data/models/insight/insight_request.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/background/star_background.dart';
@@ -18,6 +20,7 @@ import '../../../widgets/inputs/segmented_tabs.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../../../widgets/progress/progress_ring.dart';
 import '../../../widgets/progress/rating_bar.dart';
+import '../../insight/widgets/insight_entry_card.dart';
 import '../widgets/cosmos_icons.dart';
 import '../widgets/cosmos_widgets.dart';
 
@@ -65,6 +68,25 @@ class CompatibilityPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 _Breakdown(result: r),
+                const SizedBox(height: 14),
+                InsightEntryCard(
+                  title: context.tr(LocaleKeys.insightsCompatCardTitle),
+                  subtitle: context.tr(LocaleKeys.insightsCompatCardSub).fill({
+                    'a': r.me.label(context),
+                    'b': r.partner.label(context),
+                    'mode': context.tr('cosmos_compat_mode_${r.mode.name}'),
+                  }),
+                  onTap: () => openInsight(
+                    context,
+                    InsightArgs(
+                      request: CompatibilityInsightRequest(
+                        sign: r.me,
+                        partnerSign: r.partner,
+                        mode: r.mode,
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.xl),
                 const _InviteCard(),
                 const SizedBox(height: AppSpacing.sm),

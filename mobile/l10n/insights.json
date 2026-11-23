@@ -1,0 +1,254 @@
+{
+  "insights_title_dream": {
+    "az": "Yuxu yozumu",
+    "en": "Dream interpretation",
+    "ru": "Толкование сна",
+    "tr": "Rüya yorumu"
+  },
+  "insights_title_natal": {
+    "az": "Xəritənin AI oxunuşu",
+    "en": "AI chart reading",
+    "ru": "ИИ-разбор карты",
+    "tr": "Haritanın AI yorumu"
+  },
+  "insights_title_compatibility": {
+    "az": "AI uyğunluq analizi",
+    "en": "AI compatibility analysis",
+    "ru": "ИИ-анализ совместимости",
+    "tr": "AI uyum analizi"
+  },
+  "insights_title_numerology": {
+    "az": "Rəqəmlərinin AI oxunuşu",
+    "en": "AI numbers reading",
+    "ru": "ИИ-разбор твоих чисел",
+    "tr": "Sayılarının AI yorumu"
+  },
+  "insights_eyebrow": {
+    "az": "Süni intellekt",
+    "en": "AI insight",
+    "ru": "Искусственный интеллект",
+    "tr": "Yapay zekâ"
+  },
+  "insights_writing_dream": {
+    "az": "Yuxunu oxuyuram…",
+    "en": "Reading your dream…",
+    "ru": "Читаю твой сон…",
+    "tr": "Rüyanı okuyorum…"
+  },
+  "insights_writing_natal": {
+    "az": "Xəritənə baxıram…",
+    "en": "Looking at your chart…",
+    "ru": "Смотрю на твою карту…",
+    "tr": "Haritana bakıyorum…"
+  },
+  "insights_writing_compatibility": {
+    "az": "İki bürcə baxıram…",
+    "en": "Looking at both signs…",
+    "ru": "Смотрю на оба знака…",
+    "tr": "İki burca bakıyorum…"
+  },
+  "insights_writing_numerology": {
+    "az": "Rəqəmlərinə baxıram…",
+    "en": "Looking at your numbers…",
+    "ru": "Смотрю на твои числа…",
+    "tr": "Sayılarına bakıyorum…"
+  },
+  "insights_writing_2": {
+    "az": "İşarələri bir-birinə bağlayıram…",
+    "en": "Connecting the threads…",
+    "ru": "Связываю нити между собой…",
+    "tr": "İşaretleri birbirine bağlıyorum…"
+  },
+  "insights_writing_3": {
+    "az": "Sənin üçün yazıram…",
+    "en": "Writing it for you…",
+    "ru": "Пишу для тебя…",
+    "tr": "Senin için yazıyorum…"
+  },
+  "insights_summary": {
+    "az": "Qısaca",
+    "en": "In short",
+    "ru": "Коротко",
+    "tr": "Kısaca"
+  },
+  "insights_advice": {
+    "az": "Məsləhət",
+    "en": "Advice",
+    "ru": "Совет",
+    "tr": "Tavsiye"
+  },
+  "insights_ai_note": {
+    "az": "Bu mətn süni intellekt tərəfindən yazılıb. Onu düşünmək üçün bir işarə kimi qəbul et.",
+    "en": "This was written by AI. Take it as a prompt for reflection.",
+    "ru": "Этот текст написан ИИ. Воспринимай его как повод для размышлений.",
+    "tr": "Bu metin yapay zekâ tarafından yazıldı. Onu düşünmek için bir işaret olarak al."
+  },
+  "insights_free_today": {
+    "az": "Bugünkü pulsuz yuxu yozumun",
+    "en": "Your free dream interpretation for today",
+    "ru": "Твоё бесплатное толкование сна на сегодня",
+    "tr": "Bugünkü ücretsiz rüya yorumun"
+  },
+  "insights_unlock_title": {
+    "az": "Bu oxunuşu aç",
+    "en": "Unlock this reading",
+    "ru": "Открой этот разбор",
+    "tr": "Bu yorumu aç"
+  },
+  "insights_unlock_body": {
+    "az": "3 qısa video — və AI sənin üçün yazdığı mətni açır.",
+    "en": "3 short videos — and the text AI wrote for you opens.",
+    "ru": "3 коротких видео — и откроется текст, который ИИ написал для тебя.",
+    "tr": "3 kısa video — ve yapay zekânın senin için yazdığı metin açılır."
+  },
+  "insights_unlock_note": {
+    "az": "Yalnız bu oxunuş üçün keçərlidir. Premium ilə bütün AI oxunuşları videosuz açılır.",
+    "en": "Valid for this reading only. With Premium every AI reading opens without videos.",
+    "ru": "Действует только для этого разбора. С Premium все ИИ-разборы открываются без видео.",
+    "tr": "Yalnızca bu yorum için geçerli. Premium ile tüm AI yorumları videosuz açılır."
+  },
+  "insights_watch": {
+    "az": "Video izlə ({n}/{total})",
+    "en": "Watch video ({n}/{total})",
+    "ru": "Смотреть видео ({n}/{total})",
+    "tr": "Video izle ({n}/{total})"
+  },
+  "insights_go_premium": {
+    "az": "Premium ilə aç",
+    "en": "Open with Premium",
+    "ru": "Открыть с Premium",
+    "tr": "Premium ile aç"
+  },
+  "insights_progress": {
+    "az": "{n}/{total} video izlənilib",
+    "en": "{n} of {total} videos watched",
+    "ru": "Просмотрено видео: {n} из {total}",
+    "tr": "{n}/{total} video izlendi"
+  },
+  "insights_err_no_ad": {
+    "az": "Hazırda göstəriləcək video yoxdur. Bir az sonra yenidən yoxla.",
+    "en": "No video is available right now. Try again a little later.",
+    "ru": "Сейчас нет доступного видео. Попробуй чуть позже.",
+    "tr": "Şu anda gösterilecek video yok. Biraz sonra tekrar dene."
+  },
+  "insights_err_dismissed": {
+    "az": "Video sona qədər izlənmədi, ona görə sayılmadı.",
+    "en": "The video was closed before the end, so it didn't count.",
+    "ru": "Видео закрыто до конца, поэтому не засчитано.",
+    "tr": "Video sonuna kadar izlenmedi, bu yüzden sayılmadı."
+  },
+  "insights_err_not_verified": {
+    "az": "Video hələ təsdiqlənməyib. Bir neçə saniyədən sonra yenidən aç.",
+    "en": "The video isn't confirmed yet. Open this again in a few seconds.",
+    "ru": "Видео ещё не подтверждено. Открой снова через несколько секунд.",
+    "tr": "Video henüz onaylanmadı. Birkaç saniye sonra tekrar aç."
+  },
+  "insights_locked_title": {
+    "az": "Oxunuşun hazırdır",
+    "en": "Your reading is ready",
+    "ru": "Твой разбор готов",
+    "tr": "Yorumun hazır"
+  },
+  "insights_locked_body": {
+    "az": "Onu 3 qısa videoya və ya Premium ilə aça bilərsən.",
+    "en": "Open it with 3 short videos or with Premium.",
+    "ru": "Открой его за 3 коротких видео или с Premium.",
+    "tr": "3 kısa video ya da Premium ile açabilirsin."
+  },
+  "insights_unlock_button": {
+    "az": "Aç",
+    "en": "Unlock",
+    "ru": "Открыть",
+    "tr": "Aç"
+  },
+  "insights_taking_longer": {
+    "az": "Bu dəfə yazmaq bir az uzun çəkir. Bir azdan yenidən yoxla.",
+    "en": "It's taking a bit longer than usual. Try again in a moment.",
+    "ru": "В этот раз пишется чуть дольше обычного. Попробуй чуть позже.",
+    "tr": "Bu sefer yazmak biraz uzun sürüyor. Birazdan tekrar dene."
+  },
+  "insights_err_locked": {
+    "az": "Bu oxunuş hələ bağlıdır.",
+    "en": "This reading is still locked.",
+    "ru": "Этот разбор пока закрыт.",
+    "tr": "Bu yorum henüz kilitli."
+  },
+  "insights_err_no_profile": {
+    "az": "Əvvəlcə doğum məlumatlarını əlavə et — xəritən onlardan qurulur.",
+    "en": "Add your birth details first — your chart is built from them.",
+    "ru": "Сначала добавь данные о рождении — карта строится по ним.",
+    "tr": "Önce doğum bilgilerini ekle — haritan onlardan oluşturuluyor."
+  },
+  "insights_dream_button": {
+    "az": "AI ilə yoz",
+    "en": "Interpret with AI",
+    "ru": "Истолковать с ИИ",
+    "tr": "AI ile yorumla"
+  },
+  "insights_dream_again": {
+    "az": "Yenidən yoz",
+    "en": "Interpret again",
+    "ru": "Истолковать заново",
+    "tr": "Tekrar yorumla"
+  },
+  "insights_dream_min": {
+    "az": "Yozum üçün yuxunu bir az ətraflı yaz.",
+    "en": "Write a little more about your dream to interpret it.",
+    "ru": "Опиши сон чуть подробнее, чтобы его истолковать.",
+    "tr": "Yorum için rüyanı biraz daha ayrıntılı yaz."
+  },
+  "insights_dream_privacy": {
+    "az": "Yalnız bu yuxu göndərilir və serverdə saxlanmır.",
+    "en": "Only this dream is sent, and it isn't stored on the server.",
+    "ru": "Отправляется только этот сон, и он не хранится на сервере.",
+    "tr": "Yalnızca bu rüya gönderilir ve sunucuda saklanmaz."
+  },
+  "insights_dream_saved": {
+    "az": "Yuxunun yozumu",
+    "en": "Your dream's interpretation",
+    "ru": "Толкование твоего сна",
+    "tr": "Rüyanın yorumu"
+  },
+  "insights_dream_saved_hint": {
+    "az": "Toxun və yenidən oxu",
+    "en": "Tap to read it again",
+    "ru": "Нажми, чтобы перечитать",
+    "tr": "Dokun ve tekrar oku"
+  },
+  "insights_natal_card_title": {
+    "az": "Xəritənin AI oxunuşu",
+    "en": "AI reading of your chart",
+    "ru": "ИИ-разбор твоей карты",
+    "tr": "Haritanın AI yorumu"
+  },
+  "insights_natal_card_sub": {
+    "az": "Planetlərin, evlərin və aspektlərin sənin haqqında nə deyir",
+    "en": "What your planets, houses and aspects say about you",
+    "ru": "Что говорят о тебе твои планеты, дома и аспекты",
+    "tr": "Gezegenlerin, evlerin ve açıların senin hakkında ne söylüyor"
+  },
+  "insights_compat_card_title": {
+    "az": "AI analizi",
+    "en": "AI analysis",
+    "ru": "ИИ-анализ",
+    "tr": "AI analizi"
+  },
+  "insights_compat_card_sub": {
+    "az": "{a} və {b} · {mode}",
+    "en": "{a} & {b} · {mode}",
+    "ru": "{a} и {b} · {mode}",
+    "tr": "{a} ve {b} · {mode}"
+  },
+  "insights_numerology_card_title": {
+    "az": "Rəqəmlərinin AI oxunuşu",
+    "en": "AI reading of your numbers",
+    "ru": "ИИ-разбор твоих чисел",
+    "tr": "Sayılarının AI yorumu"
+  },
+  "insights_numerology_card_sub": {
+    "az": "Həyat yolu {lp}, ad günü {bd}, şəxsi il {py}",
+    "en": "Life path {lp}, birthday {bd}, personal year {py}",
+    "ru": "Путь жизни {lp}, день рождения {bd}, личный год {py}",
+    "tr": "Yaşam yolu {lp}, doğum günü {bd}, kişisel yıl {py}"
+  }
+}

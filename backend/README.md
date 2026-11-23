@@ -50,6 +50,10 @@ API docs (Swagger): http://localhost:3000/docs (disabled in production).
 | GET | `/tarot/readings/:id` | Bearer | Lock state `{unlocked, unlockedBy, adsWatched, adsRequired, deep}` |
 | POST | `/tarot/readings/:id/deep` | Bearer | AI deep reading; 403 `code: locked`, 503 while being written |
 | POST | `/tarot/readings/:id/ad-reward` | Bearer | Dev only (`ADS_TRUST_CLIENT`): count a test rewarded ad |
+| POST | `/insights` | Bearer | AI analysis `{kind: dream\|natal\|compatibility\|numerology, language, …}`; writing starts at once → lock state |
+| GET | `/insights/:id` | Bearer | Lock state `{unlocked, unlockedBy, adsWatched, adsRequired}` |
+| POST | `/insights/:id/result` | Bearer | The text `{title, summary, sections, advice}` (dreams resend `{text}`); 403 `locked`, 503 while being written |
+| POST | `/insights/:id/ad-reward` | Bearer | Dev only (`ADS_TRUST_CLIENT`): count a test rewarded ad |
 | GET | `/ads/admob/ssv` | signed | AdMob rewarded-ad server-side verification callback |
 | GET | `/horoscopes/:sign?period=day\|week\|month&date=YYYY-MM-DD&lang=az` | Bearer | Cached horoscope |
 | POST | `/astro/natal` | Bearer | Natal chart for any birth data: planets, houses (Placidus), ascendant/MC, node, aspects |
@@ -114,6 +118,12 @@ A token for a deleted account gets **401** so the app drops its session.
 - **Rate limits:** 120 req/min/IP globally, 10 req/min on `/auth/*`.
 - **Not yet:** RevenueCat webhook → `Entitlement`,
   premium gating of week/month, personal (natal-based) AI readings.
+
+### Nobody waits for the AI
+- Horoscopes (12 signs × 4 languages × day/week/month) are written ahead by `HoroscopeWarmer` at startup and every 10 minutes — today, tomorrow, this week, this month (and the next week / month near the turn). Only missing texts are written; when Gemini is busy it stops and the next run continues.
+- A tarot deep reading starts being written when the spread is saved; it is still shown only after unlocking.
+- Insights start being written on request; natal readings already when the birth profile is saved. Compatibility, numerology and natal texts are shared in `InsightText` (one write per subject and language).
+- Dreams are private: the text and the interpretation stay in memory (2 h) and are never stored. One free interpretation per UTC day, then 3 rewarded videos or Premium (`custom_data = i:<insight id>` in the AdMob callback).
 
 ## Tests
 

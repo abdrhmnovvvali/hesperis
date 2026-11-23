@@ -10,11 +10,14 @@ import '../../../../core/constants/locale_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../cubits/cosmos/numerology/numerology_cubit.dart';
 import '../../../../cubits/cosmos/selection_cubit.dart';
+import '../../../../cubits/insight/insight_args.dart';
+import '../../../../data/models/insight/insight_request.dart';
 import '../../../../data/data_sources/local/cosmos/numerology_content_data_source.dart';
 import '../../../../data/models/cosmos/numerology_reading.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/feedback/state_views.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
+import '../../insight/widgets/insight_entry_card.dart';
 import '../widgets/cosmos_widgets.dart';
 
 /// Life path, personal numbers, strengths and angel numbers.
@@ -81,6 +84,8 @@ class _NumerologyPageState extends State<NumerologyPage> {
                     ),
                     children: [
                       _Hero(reading: data),
+                      const SizedBox(height: 14),
+                      _AiCard(birth: cubit.profile!.birthDate),
                       const SizedBox(height: 14),
                       _NumberTiles(reading: data),
                       const SizedBox(height: 14),
@@ -179,6 +184,27 @@ class _Hero extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// "AI reading of your numbers" (life path, birthday, personal year).
+class _AiCard extends StatelessWidget {
+  const _AiCard({required this.birth});
+
+  final DateTime birth;
+
+  @override
+  Widget build(BuildContext context) {
+    final request = NumerologyInsightRequest.fromBirth(birth, DateTime.now());
+    return InsightEntryCard(
+      title: context.tr(LocaleKeys.insightsNumerologyCardTitle),
+      subtitle: context.tr(LocaleKeys.insightsNumerologyCardSub).fill({
+        'lp': '${request.lifePath}',
+        'bd': '${request.birthday}',
+        'py': '${request.personalYear}',
+      }),
+      onTap: () => openInsight(context, InsightArgs(request: request)),
     );
   }
 }
