@@ -496,38 +496,48 @@ class _Row extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 52),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        child: Row(
-          spacing: 12,
-          children: [
-            Expanded(
-              child: Text(label, style: TextStyle(fontSize: 14, color: color)),
-            ),
-            if (value != null)
-              Flexible(
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            spacing: 12,
+            children: [
+              // The label takes the free space, so the value always sits
+              // at the right edge next to the chevron (up to ~half the row).
+              Expanded(
                 child: Text(
-                  value!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
+                  label,
+                  style: TextStyle(fontSize: 14, color: color),
                 ),
               ),
-            if (isSwitch)
-              HesperisSwitch(
-                value: toggle!,
-                semanticLabel: label,
-                onChanged: (v) => onToggle?.call(v),
-              )
-            else
-              const AppIcon(
-                AppIcons.chevron,
-                size: 16,
-                color: AppColors.textTertiary,
-              ),
-          ],
+              if (value != null)
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * 0.5,
+                  ),
+                  child: Text(
+                    value!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              if (isSwitch)
+                HesperisSwitch(
+                  value: toggle!,
+                  semanticLabel: label,
+                  onChanged: (v) => onToggle?.call(v),
+                )
+              else
+                const AppIcon(
+                  AppIcons.chevron,
+                  size: 16,
+                  color: AppColors.textTertiary,
+                ),
+            ],
+          ),
         ),
       ),
     );
