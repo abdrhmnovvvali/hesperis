@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Kart kitabxanası</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+input::placeholder{color:#8F87AD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="40" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Kart kitabxanası" eyebrow="78 kart" back="Tarot.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 24px">
+    <div style="position: relative">
+      <label for="search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Kart axtar</label>
+      <input id="search" type="search" placeholder="Kart və ya açar söz axtar" style="width: 100%; height: 48px; box-sizing: border-box; border-radius: 24px; border: 1px solid #2A2347; background: rgba(22,18,43,0.95); color: #F4F0FF; padding: 0 16px 0 44px; font: inherit; font-size: 15px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F87AD" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px; top: 15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    </div>
+
+    <div role="tablist" aria-label="Dəst" style="display: flex; gap: 6px; overflow: hidden">
+      <sc-for list="{{suits}}" as="s" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{s.selected}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="9">
+        <a href="{{c.href}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 158px; box-sizing: border-box; padding: 10px 6px; border-radius: 12px; background: linear-gradient(170deg, #241C47, #120F24); border: 1px solid {{c.border}}; text-decoration: none; color: #F4F0FF">
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; color: #E6C98A">{{c.num}}</span>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; color: {{c.symbolColor}}; line-height: 1">{{c.symbol}}</span>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14px; text-align: center; line-height: 1.1">{{c.name}}</span>
+          <sc-if value="{{c.locked}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; inset: 0; border-radius: 12px; background: rgba(11,10,26,0.55); display: flex; align-items: flex-start; justify-content: flex-end; padding: 8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C98A" stroke-width="2" stroke-linecap="round" aria-label="Premium"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            </span>
+          </sc-if>
+          <sc-if value="{{c.saved}}" hint-placeholder-val="{{ false }}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E6C98A" aria-label="Saxlanılıb" style="position: absolute; right: 8px; top: 8px"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>
+          </sc-if>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { suit: 'major' };
+  }
+  renderVals() {
+    const sets = {
+      major: [['0', 'Axmaq', '❀'], ['I', 'Sehrbaz', '∞'], ['II', 'Kahin qadın', '☽'], ['III', 'İmperatriça', '♀'], ['IV', 'İmperator', '♂'], ['V', 'Hierofant', '☧'], ['VI', 'Aşiqlər', '♡'], ['VII', 'Araba', '★'], ['VIII', 'Güc', '♌']],
+      cups: [['A', 'Kubokların Təki', '☕'], ['II', 'Kubokların İkilisi', '☕'], ['III', 'Kubokların Üçlüyü', '☕'], ['IV', 'Kubokların Dördlüyü', '☕'], ['V', 'Kubokların Beşliyi', '☕'], ['VI', 'Kubokların Altılığı', '☕'], ['VII', 'Kubokların Yeddiliyi', '☕'], ['VIII', 'Kubokların Səkkizliyi', '☕'], ['IX', 'Kubokların Doqquzluğu', '☕']],
+      swords: [['A', 'Qılıncların Təki', '⚔'], ['II', 'Qılıncların İkilisi', '⚔'], ['III', 'Qılıncların Üçlüyü', '⚔'], ['IV', 'Qılıncların Dördlüyü', '⚔'], ['V', 'Qılıncların Beşliyi', '⚔'], ['VI', 'Qılıncların Altılığı', '⚔'], ['VII', 'Qılıncların Yeddiliyi', '⚔'], ['VIII', 'Qılıncların Səkkizliyi', '⚔'], ['IX', 'Qılıncların Doqquzluğu', '⚔']],
+      wands: [['A', 'Dəyənəklərin Təki', '⚕'], ['II', 'Dəyənəklərin İkilisi', '⚕'], ['III', 'Dəyənəklərin Üçlüyü', '⚕'], ['IV', 'Dəyənəklərin Dördlüyü', '⚕'], ['V', 'Dəyənəklərin Beşliyi', '⚕'], ['VI', 'Dəyənəklərin Altılığı', '⚕'], ['VII', 'Dəyənəklərin Yeddiliyi', '⚕'], ['VIII', 'Dəyənəklərin Səkkizliyi', '⚕'], ['IX', 'Dəyənəklərin Doqquzluğu', '⚕']],
+      pentacles: [['A', 'Pentaklların Təki', '✡'], ['II', 'Pentaklların İkilisi', '✡'], ['III', 'Pentaklların Üçlüyü', '✡'], ['IV', 'Pentaklların Dördlüyü', '✡'], ['V', 'Pentaklların Beşliyi', '✡'], ['VI', 'Pentaklların Altılığı', '✡'], ['VII', 'Pentaklların Yeddiliyi', '✡'], ['VIII', 'Pentaklların Səkkizliyi', '✡'], ['IX', 'Pentaklların Doqquzluğu', '✡']]
+    };
+    const labels = { major: 'Böyük Arkana', cups: 'Kuboklar', swords: 'Qılınclar', wands: 'Dəyənəklər', pentacles: 'Pentakllar' };
+    const s = this.state.suit;
+    const chip = 'height: 36px; padding: 0 14px; border-radius: 18px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; ';
+    return {
+      suits: Object.keys(labels).map((id) => {
+        const on = id === s;
+        return { label: labels[id], selected: on ? 'true' : 'false', pick: () => this.setState({ suit: id }), style: chip + (on ? 'background: #1F1A3A; color: #E6C98A; border: 1px solid #E6C98A' : 'background: transparent; color: #C9B8F0; border: 1px solid #2A2347') };
+      }),
+      cards: sets[s].map(([num, name, sym], i) => {
+        const locked = s !== 'major' && i > 2;
+        return { num, name, symbol: sym + '︎', locked, saved: s === 'major' && (i === 1 || i === 6), href: locked ? 'Paywall.dc.html' : 'CardReveal.dc.html', border: s === 'major' && i === 1 ? '#E6C98A' : '#2E2650', symbolColor: locked ? '#4A4070' : '#E6C98A' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

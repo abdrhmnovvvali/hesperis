@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Tənzimləmələr</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="none" density="30" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Tənzimləmələr" back="Me.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 4px 20px 24px">
+    <a href="Paywall.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: linear-gradient(120deg, rgba(230,201,138,0.18), rgba(107,83,184,0.2)); border: 1px solid rgba(230,201,138,0.5); text-decoration: none; color: #F4F0FF">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="#E6C98A" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+        <span style="font-size: 15px; font-weight: 600">Pulsuz plan</span>
+        <span style="font-size: 12px; color: #A79FC2">Premium ilə tam xəritə və limitsiz tarot</span>
+      </span>
+      <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: #E6C98A; color: #0B0A1A; font-size: 12px; font-weight: 600; display: flex; align-items: center">Yüksəlt</span>
+    </a>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8F87AD; padding-left: 4px">{{g.title}}</span>
+        <div style="display: flex; flex-direction: column; border-radius: 18px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; padding: 0 14px">
+          <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: {{r.divider}}">
+              <span style="font-size: 14px; flex-grow: 1; color: {{r.color}}">{{r.label}}</span>
+              <sc-if value="{{r.hasValue}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #A79FC2">{{r.value}}</span></sc-if>
+              <sc-if value="{{r.isSwitch}}" hint-placeholder-val="{{ false }}">
+                <button type="button" role="switch" aria-checked="{{r.checked}}" aria-label="{{r.label}}" onClick="{{r.toggle}}" style="{{r.track}}"><span style="{{r.thumb}}"></span></button>
+              </sc-if>
+              <sc-if value="{{r.isLink}}" hint-placeholder-val="{{ true }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8F87AD" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8F87AD; padding-left: 4px">Dil</span>
+      <div role="radiogroup" aria-label="Tətbiq dili" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 20px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D">
+        <sc-for list="{{langs}}" as="l" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{l.checked}}" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+    <span style="text-align: center; font-size: 11px; color: #8F87AD">Hesperis 0.1.0 · Məzmun əyləncə və özünü dərketmə məqsədlidir</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'az', on: { moon: true, lock: false } };
+  }
+  renderVals() {
+    const on = this.state.on;
+    const row = (label, opts) => ({ label, value: '', hasValue: false, isSwitch: false, isLink: false, color: '#F4F0FF', checked: 'false', toggle: () => {}, track: '', thumb: '', ...opts });
+    const sw = (id) => ({
+      isSwitch: true,
+      checked: on[id] ? 'true' : 'false',
+      toggle: () => this.setState({ on: { ...on, [id]: !on[id] } }),
+      track: 'width: 46px; height: 28px; flex-shrink: 0; border-radius: 14px; border: none; padding: 3px; cursor: pointer; display: flex; ' + (on[id] ? 'background: #E6C98A; justify-content: flex-end' : 'background: #2A2347; justify-content: flex-start'),
+      thumb: 'width: 22px; height: 22px; border-radius: 11px; background: ' + (on[id] ? '#0B0A1A' : '#8F87AD')
+    });
+    const groups = [
+      { title: 'Profil', rows: [row('Doğum məlumatları', { value: '14.11.1997 · Bakı', hasValue: true, isLink: true }), row('Maraqlar', { value: '3 seçilib', hasValue: true, isLink: true })] },
+      { title: 'Bildirişlər', rows: [row('Səhər mesajı', { value: '08:30', hasValue: true, isLink: true }), row('Axşam bağlanışı', { value: '21:30', hasValue: true, isLink: true }), row('Yeni və Tam Ay', sw('moon'))] },
+      { title: 'Məxfilik', rows: [row('Jurnalı Face ID ilə kilidlə', sw('lock')), row('Məlumatlarımı ixrac et', { isLink: true }), row('Hesabı sil', { color: '#FF8A95', isLink: true })] }
+    ];
+    groups.forEach((g) => g.rows.forEach((r, i) => { r.divider = i < g.rows.length - 1 ? '1px solid #1F1A3A' : 'none'; }));
+    const seg = 'height: 36px; border-radius: 16px; border: none; font: inherit; font-size: 13px; cursor: pointer; ';
+    return {
+      groups,
+      langs: [['az', 'AZ'], ['en', 'EN'], ['ru', 'RU'], ['tr', 'TR']].map(([id, label]) => {
+        const sel = this.state.lang === id;
+        return { label, checked: sel ? 'true' : 'false', pick: () => this.setState({ lang: id }), style: seg + (sel ? 'background: #2A2347; color: #E6C98A; font-weight: 600' : 'background: transparent; color: #A79FC2') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,908 @@
+{
+  "cosmos_period_day": {
+    "az": "Gün",
+    "en": "Day",
+    "ru": "День",
+    "tr": "Gün"
+  },
+  "cosmos_period_week": {
+    "az": "Həftə",
+    "en": "Week",
+    "ru": "Неделя",
+    "tr": "Hafta"
+  },
+  "cosmos_period_month": {
+    "az": "Ay",
+    "en": "Month",
+    "ru": "Месяц",
+    "tr": "Ay"
+  },
+  "cosmos_period_semantics": {
+    "az": "Horoskop dövrü",
+    "en": "Horoscope period",
+    "ru": "Период гороскопа",
+    "tr": "Burç yorumu dönemi"
+  },
+  "cosmos_rating_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "cosmos_rating_career": {
+    "az": "Karyera",
+    "en": "Career",
+    "ru": "Карьера",
+    "tr": "Kariyer"
+  },
+  "cosmos_rating_health": {
+    "az": "Sağlamlıq",
+    "en": "Health",
+    "ru": "Здоровье",
+    "tr": "Sağlık"
+  },
+  "cosmos_rating_energy": {
+    "az": "Enerji",
+    "en": "Energy",
+    "ru": "Энергия",
+    "tr": "Enerji"
+  },
+  "cosmos_lucky_color": {
+    "az": "Uğurlu rəng",
+    "en": "Lucky colour",
+    "ru": "Цвет удачи",
+    "tr": "Şanslı renk"
+  },
+  "cosmos_lucky_number": {
+    "az": "Rəqəm",
+    "en": "Number",
+    "ru": "Число",
+    "tr": "Sayı"
+  },
+  "cosmos_lucky_time": {
+    "az": "Vaxt",
+    "en": "Time",
+    "ru": "Время",
+    "tr": "Saat"
+  },
+  "cosmos_open_horoscope": {
+    "az": "Horoskopu aç",
+    "en": "Open horoscope",
+    "ru": "Открыть гороскоп",
+    "tr": "Burç yorumunu aç"
+  },
+  "cosmos_retro_until": {
+    "az": "{planet} retroqradda · {date} tarixinədək",
+    "en": "{planet} retrograde · until {date}",
+    "ru": "{planet} в ретрограде · до {date}",
+    "tr": "{planet} retroda · {date} tarihine kadar"
+  },
+  "cosmos_retro_now": {
+    "az": "{planet} retroqradda",
+    "en": "{planet} retrograde",
+    "ru": "{planet} в ретрограде",
+    "tr": "{planet} retroda"
+  },
+  "cosmos_transit_what": {
+    "az": "Nə deməkdir?",
+    "en": "What does it mean?",
+    "ru": "Что это значит?",
+    "tr": "Ne anlama gelir?"
+  },
+  "cosmos_retro_explain": {
+    "az": "{planet} Yerdən baxanda geriyə hərəkət edir kimi görünür. Bu dövrdə köhnə mövzular yenidən üzə çıxır: tələsmə, planları yoxla, yazışmalara diqqət et.",
+    "en": "Seen from Earth, {planet} appears to move backwards. Old themes tend to resurface: slow down, review plans and double-check messages.",
+    "ru": "С Земли кажется, что {planet} движется назад. Старые темы возвращаются: не спеши, пересмотри планы и перепроверяй переписку.",
+    "tr": "Dünyadan bakıldığında {planet} geriye gidiyormuş gibi görünür. Eski konular yeniden gündeme gelir: acele etme, planları gözden geçir, yazışmaları kontrol et."
+  },
+  "cosmos_tool_natal": {
+    "az": "Natal xəritə",
+    "en": "Birth chart",
+    "ru": "Натальная карта",
+    "tr": "Doğum haritası"
+  },
+  "cosmos_tool_natal_sub": {
+    "az": "Planetlər və evlər",
+    "en": "Planets and houses",
+    "ru": "Планеты и дома",
+    "tr": "Gezegenler ve evler"
+  },
+  "cosmos_tool_compat": {
+    "az": "Uyğunluq",
+    "en": "Compatibility",
+    "ru": "Совместимость",
+    "tr": "Uyum"
+  },
+  "cosmos_tool_compat_sub": {
+    "az": "Dostunu dəvət et",
+    "en": "Invite a friend",
+    "ru": "Пригласи друга",
+    "tr": "Arkadaşını davet et"
+  },
+  "cosmos_tool_numerology": {
+    "az": "Numerologiya",
+    "en": "Numerology",
+    "ru": "Нумерология",
+    "tr": "Numeroloji"
+  },
+  "cosmos_tool_numerology_sub": {
+    "az": "Həyat yolu rəqəmi",
+    "en": "Life path number",
+    "ru": "Число жизненного пути",
+    "tr": "Yaşam yolu sayısı"
+  },
+  "cosmos_tool_angel": {
+    "az": "Mələk rəqəmləri",
+    "en": "Angel numbers",
+    "ru": "Числа ангелов",
+    "tr": "Melek sayıları"
+  },
+  "cosmos_tool_angel_sub": {
+    "az": "Təkrarlanan işarələr",
+    "en": "Repeating signs",
+    "ru": "Повторяющиеся знаки",
+    "tr": "Tekrarlayan işaretler"
+  },
+  "cosmos_months_short": {
+    "az": "yan,fev,mar,apr,may,iyn,iyl,avq,sen,okt,noy,dek",
+    "en": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+    "ru": "янв,фев,мар,апр,мая,июн,июл,авг,сен,окт,ноя,дек",
+    "tr": "Oca,Şub,Mar,Nis,May,Haz,Tem,Ağu,Eyl,Eki,Kas,Ara"
+  },
+  "cosmos_months_long": {
+    "az": "yanvar,fevral,mart,aprel,may,iyun,iyul,avqust,sentyabr,oktyabr,noyabr,dekabr",
+    "en": "January,February,March,April,May,June,July,August,September,October,November,December",
+    "ru": "января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря",
+    "tr": "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık"
+  },
+  "cosmos_date_format": {
+    "az": "{day} {month}",
+    "en": "{month} {day}",
+    "ru": "{day} {month}",
+    "tr": "{day} {month}"
+  },
+  "cosmos_no_profile_title": {
+    "az": "Doğum məlumatı yoxdur",
+    "en": "No birth data yet",
+    "ru": "Нет данных о рождении",
+    "tr": "Doğum bilgisi yok"
+  },
+  "cosmos_no_profile_message": {
+    "az": "Kosmos bölməsi üçün profildə doğum tarixini əlavə et.",
+    "en": "Add your birth date in your profile to unlock Cosmos.",
+    "ru": "Добавь дату рождения в профиле, чтобы открыть «Космос».",
+    "tr": "Kozmos bölümü için profiline doğum tarihini ekle."
+  },
+  "cosmos_horoscope_title_day": {
+    "az": "Bugünkü horoskop",
+    "en": "Today's horoscope",
+    "ru": "Гороскоп на сегодня",
+    "tr": "Bugünün burç yorumu"
+  },
+  "cosmos_horoscope_title_week": {
+    "az": "Həftəlik horoskop",
+    "en": "Weekly horoscope",
+    "ru": "Гороскоп на неделю",
+    "tr": "Haftalık burç yorumu"
+  },
+  "cosmos_horoscope_title_month": {
+    "az": "Aylıq horoskop",
+    "en": "Monthly horoscope",
+    "ru": "Гороскоп на месяц",
+    "tr": "Aylık burç yorumu"
+  },
+  "cosmos_category_semantics": {
+    "az": "Kateqoriya",
+    "en": "Category",
+    "ru": "Категория",
+    "tr": "Kategori"
+  },
+  "cosmos_cat_general": {
+    "az": "Ümumi",
+    "en": "General",
+    "ru": "Общее",
+    "tr": "Genel"
+  },
+  "cosmos_cat_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "cosmos_cat_career": {
+    "az": "Karyera",
+    "en": "Career",
+    "ru": "Карьера",
+    "tr": "Kariyer"
+  },
+  "cosmos_cat_money": {
+    "az": "Maliyyə",
+    "en": "Money",
+    "ru": "Финансы",
+    "tr": "Para"
+  },
+  "cosmos_cat_health": {
+    "az": "Rifah",
+    "en": "Wellbeing",
+    "ru": "Самочувствие",
+    "tr": "Esenlik"
+  },
+  "cosmos_energy_of": {
+    "az": "{category} enerjisi",
+    "en": "{category} energy",
+    "ru": "Энергия: {category}",
+    "tr": "{category} enerjisi"
+  },
+  "cosmos_score_semantics": {
+    "az": "{category} enerjisi: 100-dən {score}",
+    "en": "{category} energy: {score} of 100",
+    "ru": "Энергия ({category}): {score} из 100",
+    "tr": "{category} enerjisi: 100 üzerinden {score}"
+  },
+  "cosmos_dos_day": {
+    "az": "Bu gün et",
+    "en": "Do today",
+    "ru": "Сделай сегодня",
+    "tr": "Bugün yap"
+  },
+  "cosmos_dos_week": {
+    "az": "Bu həftə et",
+    "en": "Do this week",
+    "ru": "Сделай на неделе",
+    "tr": "Bu hafta yap"
+  },
+  "cosmos_dos_month": {
+    "az": "Bu ay et",
+    "en": "Do this month",
+    "ru": "Сделай в этом месяце",
+    "tr": "Bu ay yap"
+  },
+  "cosmos_donts": {
+    "az": "Bundan çəkin",
+    "en": "Avoid",
+    "ru": "Избегай",
+    "tr": "Kaçın"
+  },
+  "cosmos_transit_day": {
+    "az": "Günün tranziti",
+    "en": "Today's transit",
+    "ru": "Транзит дня",
+    "tr": "Günün transiti"
+  },
+  "cosmos_transit_week": {
+    "az": "Həftənin tranziti",
+    "en": "This week's transit",
+    "ru": "Транзит недели",
+    "tr": "Haftanın transiti"
+  },
+  "cosmos_transit_month": {
+    "az": "Ayın tranziti",
+    "en": "This month's transit",
+    "ru": "Транзит месяца",
+    "tr": "Ayın transiti"
+  },
+  "cosmos_teaser_title": {
+    "az": "Həftəlik dərin oxuma",
+    "en": "Weekly deep reading",
+    "ru": "Глубокий прогноз на неделю",
+    "tr": "Haftalık derin okuma"
+  },
+  "cosmos_teaser_sub": {
+    "az": "Vacib tarixlər və tranzitlər · Premium",
+    "en": "Key dates and transits · Premium",
+    "ru": "Важные даты и транзиты · Premium",
+    "tr": "Önemli tarihler ve transitler · Premium"
+  },
+  "cosmos_natal_title": {
+    "az": "Natal xəritə",
+    "en": "Birth chart",
+    "ru": "Натальная карта",
+    "tr": "Doğum haritası"
+  },
+  "cosmos_natal_semantics": {
+    "az": "Natal xəritə dairəsi: 12 bürc, planetlər və aspektlər",
+    "en": "Birth chart wheel: 12 signs, planets and aspects",
+    "ru": "Круг натальной карты: 12 знаков, планеты и аспекты",
+    "tr": "Doğum haritası çemberi: 12 burç, gezegenler ve açılar"
+  },
+  "cosmos_natal_tabs_semantics": {
+    "az": "Xəritə bölmələri",
+    "en": "Chart sections",
+    "ru": "Разделы карты",
+    "tr": "Harita bölümleri"
+  },
+  "cosmos_natal_tab_planets": {
+    "az": "Planetlər",
+    "en": "Planets",
+    "ru": "Планеты",
+    "tr": "Gezegenler"
+  },
+  "cosmos_natal_tab_houses": {
+    "az": "Evlər",
+    "en": "Houses",
+    "ru": "Дома",
+    "tr": "Evler"
+  },
+  "cosmos_natal_tab_aspects": {
+    "az": "Aspektlər",
+    "en": "Aspects",
+    "ru": "Аспекты",
+    "tr": "Açılar"
+  },
+  "cosmos_natal_houses_title": {
+    "az": "Evlər internetlə hesablanır",
+    "en": "Houses are calculated online",
+    "ru": "Дома рассчитываются онлайн",
+    "tr": "Evler çevrimiçi hesaplanır"
+  },
+  "cosmos_natal_houses_body": {
+    "az": "Evlər və yüksələn bürc serverdə dəqiq efemeridlə hesablanır. İnternetə qoşulanda burada görünəcək.",
+    "en": "Houses and the ascendant come from our precise ephemeris server. They will appear here once you are online.",
+    "ru": "Дома и асцендент рассчитывает наш сервер по точным эфемеридам. Они появятся здесь, когда будет интернет.",
+    "tr": "Evler ve yükselen burç, sunucumuzda kesin efemeris ile hesaplanır. İnternete bağlanınca burada görünecek."
+  },
+  "cosmos_natal_precision": {
+    "az": "Mövqelər cihazda təxmini hesablanır (±1–2°).",
+    "en": "Positions are approximated on your device (±1–2°).",
+    "ru": "Положения рассчитаны на устройстве приблизительно (±1–2°).",
+    "tr": "Konumlar cihazında yaklaşık olarak hesaplanır (±1–2°)."
+  },
+  "cosmos_natal_time_unknown": {
+    "az": "Doğum vaxtı bilinmir — günorta götürülüb, Ayın mövqeyi təxminidir.",
+    "en": "Birth time unknown — noon is used, so the Moon is approximate.",
+    "ru": "Время рождения неизвестно — взят полдень, положение Луны приблизительно.",
+    "tr": "Doğum saati bilinmiyor — öğle saati alındı, Ay konumu yaklaşıktır."
+  },
+  "cosmos_natal_retro": {
+    "az": "retroqrad",
+    "en": "retrograde",
+    "ru": "ретроградный",
+    "tr": "retro"
+  },
+  "cosmos_natal_no_aspects": {
+    "az": "Əsas aspekt tapılmadı",
+    "en": "No major aspects found",
+    "ru": "Основных аспектов не найдено",
+    "tr": "Ana açı bulunamadı"
+  },
+  "cosmos_locked": {
+    "az": "Premium ilə aç",
+    "en": "Unlock with Premium",
+    "ru": "Открыть с Premium",
+    "tr": "Premium ile aç"
+  },
+  "cosmos_element_balance": {
+    "az": "Element balansı",
+    "en": "Element balance",
+    "ru": "Баланс стихий",
+    "tr": "Element dengesi"
+  },
+  "cosmos_aspect_title": {
+    "az": "{a} {aspect} {b}",
+    "en": "{a} {aspect} {b}",
+    "ru": "{a} {aspect} {b}",
+    "tr": "{a} {aspect} {b}"
+  },
+  "cosmos_planet_sun": {
+    "az": "Günəş",
+    "en": "Sun",
+    "ru": "Солнце",
+    "tr": "Güneş"
+  },
+  "cosmos_planet_theme_sun": {
+    "az": "mənlik, iradə",
+    "en": "core self, will",
+    "ru": "суть, воля",
+    "tr": "öz benlik, irade"
+  },
+  "cosmos_planet_moon": {
+    "az": "Ay",
+    "en": "Moon",
+    "ru": "Луна",
+    "tr": "Ay"
+  },
+  "cosmos_planet_theme_moon": {
+    "az": "emosiyalar, intuisiya",
+    "en": "emotions, intuition",
+    "ru": "эмоции, интуиция",
+    "tr": "duygular, sezgi"
+  },
+  "cosmos_planet_mercury": {
+    "az": "Merkuri",
+    "en": "Mercury",
+    "ru": "Меркурий",
+    "tr": "Merkür"
+  },
+  "cosmos_planet_theme_mercury": {
+    "az": "ünsiyyət tərzin",
+    "en": "how you communicate",
+    "ru": "стиль общения",
+    "tr": "iletişim tarzın"
+  },
+  "cosmos_planet_venus": {
+    "az": "Venera",
+    "en": "Venus",
+    "ru": "Венера",
+    "tr": "Venüs"
+  },
+  "cosmos_planet_theme_venus": {
+    "az": "sevgi və dəyərlər",
+    "en": "love and values",
+    "ru": "любовь и ценности",
+    "tr": "aşk ve değerler"
+  },
+  "cosmos_planet_mars": {
+    "az": "Mars",
+    "en": "Mars",
+    "ru": "Марс",
+    "tr": "Mars"
+  },
+  "cosmos_planet_theme_mars": {
+    "az": "enerji, cəsarət",
+    "en": "drive, courage",
+    "ru": "энергия, смелость",
+    "tr": "enerji, cesaret"
+  },
+  "cosmos_planet_jupiter": {
+    "az": "Yupiter",
+    "en": "Jupiter",
+    "ru": "Юпитер",
+    "tr": "Jüpiter"
+  },
+  "cosmos_planet_theme_jupiter": {
+    "az": "böyümə, şans",
+    "en": "growth, luck",
+    "ru": "рост, удача",
+    "tr": "büyüme, şans"
+  },
+  "cosmos_planet_saturn": {
+    "az": "Saturn",
+    "en": "Saturn",
+    "ru": "Сатурн",
+    "tr": "Satürn"
+  },
+  "cosmos_planet_theme_saturn": {
+    "az": "intizam, dərslər",
+    "en": "discipline, lessons",
+    "ru": "дисциплина, уроки",
+    "tr": "disiplin, dersler"
+  },
+  "cosmos_planet_uranus": {
+    "az": "Uran",
+    "en": "Uranus",
+    "ru": "Уран",
+    "tr": "Uranüs"
+  },
+  "cosmos_planet_theme_uranus": {
+    "az": "dəyişim, azadlıq",
+    "en": "change, freedom",
+    "ru": "перемены, свобода",
+    "tr": "değişim, özgürlük"
+  },
+  "cosmos_planet_neptune": {
+    "az": "Neptun",
+    "en": "Neptune",
+    "ru": "Нептун",
+    "tr": "Neptün"
+  },
+  "cosmos_planet_theme_neptune": {
+    "az": "xəyallar, ilham",
+    "en": "dreams, inspiration",
+    "ru": "мечты, вдохновение",
+    "tr": "hayaller, ilham"
+  },
+  "cosmos_planet_pluto": {
+    "az": "Pluton",
+    "en": "Pluto",
+    "ru": "Плутон",
+    "tr": "Plüton"
+  },
+  "cosmos_planet_theme_pluto": {
+    "az": "transformasiya, gizli güc",
+    "en": "transformation, hidden power",
+    "ru": "трансформация, скрытая сила",
+    "tr": "dönüşüm, gizli güç"
+  },
+  "cosmos_aspect_conjunction": {
+    "az": "birləşmə",
+    "en": "conjunct",
+    "ru": "соединение",
+    "tr": "kavuşum"
+  },
+  "cosmos_aspect_theme_conjunction": {
+    "az": "Enerjilər birləşir və güclənir",
+    "en": "Energies merge and intensify",
+    "ru": "Энергии сливаются и усиливаются",
+    "tr": "Enerjiler birleşir ve güçlenir"
+  },
+  "cosmos_aspect_sextile": {
+    "az": "sekstil",
+    "en": "sextile",
+    "ru": "секстиль",
+    "tr": "sekstil"
+  },
+  "cosmos_aspect_theme_sextile": {
+    "az": "Asan imkanlar, yumşaq dəstək",
+    "en": "Easy openings, gentle support",
+    "ru": "Лёгкие возможности, мягкая поддержка",
+    "tr": "Kolay fırsatlar, yumuşak destek"
+  },
+  "cosmos_aspect_square": {
+    "az": "kvadrat",
+    "en": "square",
+    "ru": "квадрат",
+    "tr": "kare"
+  },
+  "cosmos_aspect_theme_square": {
+    "az": "Gərginlik böyüməyə çağırır",
+    "en": "Tension that pushes growth",
+    "ru": "Напряжение, которое толкает к росту",
+    "tr": "Büyümeye iten gerilim"
+  },
+  "cosmos_aspect_trine": {
+    "az": "trin",
+    "en": "trine",
+    "ru": "трин",
+    "tr": "üçgen"
+  },
+  "cosmos_aspect_theme_trine": {
+    "az": "Ahəngdar axın, təbii istedad",
+    "en": "Harmonious flow, natural talent",
+    "ru": "Гармоничный поток, природный талант",
+    "tr": "Uyumlu akış, doğal yetenek"
+  },
+  "cosmos_aspect_opposition": {
+    "az": "opozisiya",
+    "en": "opposite",
+    "ru": "оппозиция",
+    "tr": "karşıt"
+  },
+  "cosmos_aspect_theme_opposition": {
+    "az": "Qütblər arasında balans axtarışı",
+    "en": "Seeking balance between poles",
+    "ru": "Поиск баланса между полюсами",
+    "tr": "Kutuplar arasında denge arayışı"
+  },
+  "cosmos_compat_title": {
+    "az": "Uyğunluq",
+    "en": "Compatibility",
+    "ru": "Совместимость",
+    "tr": "Uyum"
+  },
+  "cosmos_compat_you": {
+    "az": "Sən · {sign}",
+    "en": "You · {sign}",
+    "ru": "Ты · {sign}",
+    "tr": "Sen · {sign}"
+  },
+  "cosmos_compat_pick": {
+    "az": "Qarşı tərəfin bürcü",
+    "en": "Their sign",
+    "ru": "Знак партнёра",
+    "tr": "Karşı tarafın burcu"
+  },
+  "cosmos_compat_modes_semantics": {
+    "az": "Uyğunluq növü",
+    "en": "Compatibility type",
+    "ru": "Тип совместимости",
+    "tr": "Uyum türü"
+  },
+  "cosmos_compat_mode_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "cosmos_compat_mode_friendship": {
+    "az": "Dostluq",
+    "en": "Friendship",
+    "ru": "Дружба",
+    "tr": "Arkadaşlık"
+  },
+  "cosmos_compat_mode_work": {
+    "az": "İş",
+    "en": "Work",
+    "ru": "Работа",
+    "tr": "İş"
+  },
+  "cosmos_compat_score_semantics": {
+    "az": "Uyğunluq {score} faiz",
+    "en": "Compatibility {score} percent",
+    "ru": "Совместимость {score} процентов",
+    "tr": "Uyum yüzde {score}"
+  },
+  "cosmos_compat_part_love_1": {
+    "az": "Emosional bağ",
+    "en": "Emotional bond",
+    "ru": "Эмоциональная связь",
+    "tr": "Duygusal bağ"
+  },
+  "cosmos_compat_part_love_2": {
+    "az": "Ehtiras",
+    "en": "Passion",
+    "ru": "Страсть",
+    "tr": "Tutku"
+  },
+  "cosmos_compat_part_love_3": {
+    "az": "Ünsiyyət",
+    "en": "Communication",
+    "ru": "Общение",
+    "tr": "İletişim"
+  },
+  "cosmos_compat_part_love_4": {
+    "az": "Dəyərlər",
+    "en": "Values",
+    "ru": "Ценности",
+    "tr": "Değerler"
+  },
+  "cosmos_compat_part_friendship_1": {
+    "az": "Etibar",
+    "en": "Trust",
+    "ru": "Доверие",
+    "tr": "Güven"
+  },
+  "cosmos_compat_part_friendship_2": {
+    "az": "Əyləncə",
+    "en": "Fun",
+    "ru": "Веселье",
+    "tr": "Eğlence"
+  },
+  "cosmos_compat_part_friendship_3": {
+    "az": "Ünsiyyət",
+    "en": "Communication",
+    "ru": "Общение",
+    "tr": "İletişim"
+  },
+  "cosmos_compat_part_friendship_4": {
+    "az": "Dəstək",
+    "en": "Support",
+    "ru": "Поддержка",
+    "tr": "Destek"
+  },
+  "cosmos_compat_part_work_1": {
+    "az": "Məqsəd",
+    "en": "Goals",
+    "ru": "Цели",
+    "tr": "Hedef"
+  },
+  "cosmos_compat_part_work_2": {
+    "az": "Temp",
+    "en": "Pace",
+    "ru": "Темп",
+    "tr": "Tempo"
+  },
+  "cosmos_compat_part_work_3": {
+    "az": "Ünsiyyət",
+    "en": "Communication",
+    "ru": "Общение",
+    "tr": "İletişim"
+  },
+  "cosmos_compat_part_work_4": {
+    "az": "Məsuliyyət",
+    "en": "Responsibility",
+    "ru": "Ответственность",
+    "tr": "Sorumluluk"
+  },
+  "cosmos_compat_invite_title": {
+    "az": "Dostunu dəvət et",
+    "en": "Invite a friend",
+    "ru": "Пригласи друга",
+    "tr": "Arkadaşını davet et"
+  },
+  "cosmos_compat_invite_sub": {
+    "az": "Real natal xəritələrlə dəqiq uyğunluq",
+    "en": "Precise match from real birth charts",
+    "ru": "Точная совместимость по реальным картам",
+    "tr": "Gerçek doğum haritalarıyla kesin uyum"
+  },
+  "cosmos_compat_invite_soon": {
+    "az": "Dəvətlər tezliklə — hesab sinxronizasiyası ilə gələcək.",
+    "en": "Invites are coming soon, together with account sync.",
+    "ru": "Приглашения скоро появятся вместе с синхронизацией аккаунта.",
+    "tr": "Davetler yakında, hesap senkronizasyonuyla birlikte geliyor."
+  },
+  "cosmos_compat_disclaimer": {
+    "az": "Faiz simvolik və əyləncə məqsədlidir.",
+    "en": "The percentage is symbolic and for fun.",
+    "ru": "Процент символический и для развлечения.",
+    "tr": "Yüzde semboliktir ve eğlence amaçlıdır."
+  },
+  "cosmos_compat_sum_same_fire": {
+    "az": "Eyni odun qığılcımları: enerjiniz bir-birini alovlandırır. Diqqət — iki lider bəzən eyni anda sükanı istəyir.",
+    "en": "Sparks of the same fire: you ignite each other. Careful — two leaders sometimes reach for the wheel at once.",
+    "ru": "Искры одного огня: вы зажигаете друг друга. Осторожно — два лидера иногда одновременно тянутся к рулю.",
+    "tr": "Aynı ateşin kıvılcımları: birbirinizi alevlendiriyorsunuz. Dikkat — iki lider bazen aynı anda dümeni ister."
+  },
+  "cosmos_compat_sum_same_earth": {
+    "az": "Eyni torpağın kökləri: sabitlik və etibar sizi birləşdirir. Arada bir rutini birlikdə sındırın.",
+    "en": "Roots in the same soil: stability and trust bind you. Break the routine together now and then.",
+    "ru": "Корни в одной почве: вас объединяют стабильность и доверие. Иногда вместе ломайте рутину.",
+    "tr": "Aynı toprağın kökleri: istikrar ve güven sizi birleştiriyor. Ara sıra rutini birlikte kırın."
+  },
+  "cosmos_compat_sum_same_air": {
+    "az": "Eyni küləyin nəfəsi: söhbətləriniz bitmir, fikirlər uçuşur. Hissləri də sözlər qədər paylaşın.",
+    "en": "Breath of the same wind: endless talks, ideas in flight. Share feelings as freely as words.",
+    "ru": "Дыхание одного ветра: бесконечные разговоры, полёт идей. Делитесь чувствами так же легко, как словами.",
+    "tr": "Aynı rüzgârın nefesi: sohbetleriniz bitmiyor, fikirler uçuşuyor. Duyguları da kelimeler kadar paylaşın."
+  },
+  "cosmos_compat_sum_same_water": {
+    "az": "Eyni elementin övladları: bir-birinizi sözsüz anlayırsınız. Diqqət — emosiyalar bəzən dalğa kimi böyüyə bilər.",
+    "en": "Children of the same element: you understand each other without words. Careful — emotions can swell like waves.",
+    "ru": "Дети одной стихии: вы понимаете друг друга без слов. Осторожно — эмоции могут нарастать, как волны.",
+    "tr": "Aynı elementin çocukları: birbirinizi sözsüz anlıyorsunuz. Dikkat — duygular bazen dalga gibi büyüyebilir."
+  },
+  "cosmos_compat_sum_air_fire": {
+    "az": "Hava odu qidalandırır: biriniz ilham, digəri hərəkət gətirir. Birlikdə cəsarətli planlar qurursunuz.",
+    "en": "Air feeds fire: one brings ideas, the other action. Together you make bold plans.",
+    "ru": "Воздух питает огонь: один приносит идеи, другой — действие. Вместе вы строите смелые планы.",
+    "tr": "Hava ateşi besler: biriniz ilham, diğeri hareket getirir. Birlikte cesur planlar kurarsınız."
+  },
+  "cosmos_compat_sum_earth_water": {
+    "az": "Su və torpaq bir-birini qidalandırır: biri dərinlik, digəri dayaq gətirir. Səbirlə güclü bağ qurula bilər.",
+    "en": "Water and earth nourish each other: one brings depth, the other support. Patience builds a strong bond.",
+    "ru": "Вода и земля питают друг друга: один приносит глубину, другой — опору. Терпение создаёт крепкую связь.",
+    "tr": "Su ve toprak birbirini besler: biri derinlik, diğeri destek getirir. Sabırla güçlü bir bağ kurulabilir."
+  },
+  "cosmos_compat_sum_earth_fire": {
+    "az": "Od tələsir, torpaq gözləyir. Fərqli templər həm cazibə, həm sürtünmə yaradır — ortaq ritm tapın.",
+    "en": "Fire rushes, earth waits. Different speeds create both pull and friction — find a shared rhythm.",
+    "ru": "Огонь спешит, земля ждёт. Разный темп создаёт и притяжение, и трение — найдите общий ритм.",
+    "tr": "Ateş acele eder, toprak bekler. Farklı tempolar hem çekim hem sürtüşme yaratır — ortak ritim bulun."
+  },
+  "cosmos_compat_sum_fire_water": {
+    "az": "Od və su: güclü cazibə, amma buxar da yarana bilər. Açıq ünsiyyət bu cütlüyün açarıdır.",
+    "en": "Fire and water: strong attraction, but steam can rise. Open communication is this pair's key.",
+    "ru": "Огонь и вода: сильное притяжение, но может подняться пар. Открытое общение — ключ к этой паре.",
+    "tr": "Ateş ve su: güçlü çekim, ama buhar da oluşabilir. Açık iletişim bu çiftin anahtarıdır."
+  },
+  "cosmos_compat_sum_air_earth": {
+    "az": "Hava fikir, torpaq forma verir. Bir-birinizin dilini öyrənsəniz, xəyallar reallığa çevrilir.",
+    "en": "Air brings ideas, earth gives them form. Learn each other's language and dreams become real.",
+    "ru": "Воздух даёт идеи, земля — форму. Выучите язык друг друга, и мечты станут реальностью.",
+    "tr": "Hava fikir, toprak biçim verir. Birbirinizin dilini öğrenirseniz hayaller gerçeğe dönüşür."
+  },
+  "cosmos_compat_sum_air_water": {
+    "az": "Hava məntiq, su hiss danışır. Fərqli dillər maraq yaradır — səbirlə körpü qurun.",
+    "en": "Air speaks logic, water speaks feeling. Different languages spark curiosity — build a bridge with patience.",
+    "ru": "Воздух говорит логикой, вода — чувствами. Разные языки вызывают интерес — стройте мост терпеливо.",
+    "tr": "Hava mantık, su duygu konuşur. Farklı diller merak uyandırır — sabırla köprü kurun."
+  },
+  "cosmos_numerology_title": {
+    "az": "Numerologiya",
+    "en": "Numerology",
+    "ru": "Нумерология",
+    "tr": "Numeroloji"
+  },
+  "cosmos_life_path": {
+    "az": "Həyat yolu rəqəmi",
+    "en": "Life path number",
+    "ru": "Число жизненного пути",
+    "tr": "Yaşam yolu sayısı"
+  },
+  "cosmos_master_number": {
+    "az": "Ustad rəqəm {number}",
+    "en": "Master number {number}",
+    "ru": "Мастер-число {number}",
+    "tr": "Usta sayı {number}"
+  },
+  "cosmos_personal_year": {
+    "az": "Şəxsi il",
+    "en": "Personal year",
+    "ru": "Личный год",
+    "tr": "Kişisel yıl"
+  },
+  "cosmos_birthday_number": {
+    "az": "Doğum günü",
+    "en": "Birthday",
+    "ru": "День рождения",
+    "tr": "Doğum günü"
+  },
+  "cosmos_personal_day": {
+    "az": "Şəxsi gün",
+    "en": "Personal day",
+    "ru": "Личный день",
+    "tr": "Kişisel gün"
+  },
+  "cosmos_strengths": {
+    "az": "Güclü tərəflərin",
+    "en": "Your strengths",
+    "ru": "Твои сильные стороны",
+    "tr": "Güçlü yönlerin"
+  },
+  "cosmos_angel_title": {
+    "az": "Mələk rəqəmləri",
+    "en": "Angel numbers",
+    "ru": "Числа ангелов",
+    "tr": "Melek sayıları"
+  },
+  "cosmos_angel_hint": {
+    "az": "Hansını görürsən?",
+    "en": "Which one do you see?",
+    "ru": "Какое ты видишь?",
+    "tr": "Hangisini görüyorsun?"
+  },
+  "cosmos_natal_houses_need_title": {
+    "az": "Evlər üçün doğum saatı və yeri lazımdır",
+    "en": "Houses need your birth time and place",
+    "ru": "Для домов нужны время и место рождения",
+    "tr": "Evler için doğum saati ve yeri gerekir"
+  },
+  "cosmos_natal_houses_need_body": {
+    "az": "Mən → Ayarlar → Doğum məlumatlarında dəqiq saatı və şəhəri seç — yüksələn bürc və 12 ev hesablanacaq.",
+    "en": "Add your exact time and pick your city in Me → Settings → Birth details to see your rising sign and the 12 houses.",
+    "ru": "Укажите точное время и выберите город в «Я → Настройки → Данные рождения», чтобы увидеть асцендент и 12 домов.",
+    "tr": "Ben → Ayarlar → Doğum bilgileri bölümünde kesin saati ve şehri seç — yükselen burç ve 12 ev hesaplanacak."
+  },
+  "cosmos_natal_precision_exact": {
+    "az": "Mövqelər dəqiq efemeridlə hesablanıb.",
+    "en": "Positions are calculated from a precise ephemeris.",
+    "ru": "Положения рассчитаны по точным эфемеридам.",
+    "tr": "Konumlar kesin efemeris ile hesaplandı."
+  },
+  "cosmos_natal_ascendant": {
+    "az": "Yüksələn (ASC)",
+    "en": "Ascendant (ASC)",
+    "ru": "Асцендент (ASC)",
+    "tr": "Yükselen (ASC)"
+  },
+  "cosmos_natal_ascendant_theme": {
+    "az": "İlk təəssürat, xarici görünüş",
+    "en": "First impression, outward style",
+    "ru": "Первое впечатление, внешний стиль",
+    "tr": "İlk izlenim, dış görünüş"
+  },
+  "cosmos_natal_midheaven": {
+    "az": "Göyün ortası (MC)",
+    "en": "Midheaven (MC)",
+    "ru": "Середина неба (MC)",
+    "tr": "Gökyüzü ortası (MC)"
+  },
+  "cosmos_natal_midheaven_theme": {
+    "az": "Karyera, ictimai yol",
+    "en": "Career, public path",
+    "ru": "Карьера, общественный путь",
+    "tr": "Kariyer, toplumsal yol"
+  },
+  "cosmos_natal_house": {
+    "az": "{n}. ev",
+    "en": "House {n}",
+    "ru": "{n}-й дом",
+    "tr": "{n}. ev"
+  },
+  "cosmos_natal_in_house": {
+    "az": "{n}. evdə",
+    "en": "house {n}",
+    "ru": "{n}-й дом",
+    "tr": "{n}. evde"
+  },
+  "cosmos_natal_house_empty": {
+    "az": "Planet yoxdur",
+    "en": "No planets",
+    "ru": "Нет планет",
+    "tr": "Gezegen yok"
+  },
+  "cosmos_transit_ingress": {
+    "az": "{planet} {sign} bürcünə keçir · {date}",
+    "en": "{planet} enters {sign} · {date}",
+    "ru": "{planet} входит в знак {sign} · {date}",
+    "tr": "{planet} {sign} burcuna geçiyor · {date}"
+  },
+  "cosmos_transit_planet_in": {
+    "az": "{planet} {sign} bürcündə",
+    "en": "{planet} in {sign}",
+    "ru": "{planet} в знаке {sign}",
+    "tr": "{planet} {sign} burcunda"
+  },
+  "horoscope_preparing": {
+    "az": "Ulduzlar sənin üçün yazılır — bir neçə saniyə sonra yenidən yoxla.",
+    "en": "Your reading is being written from today's sky — try again in a few seconds.",
+    "ru": "Твой гороскоп составляется по сегодняшнему небу — попробуй ещё раз через несколько секунд.",
+    "tr": "Yorumun bugünün gökyüzünden yazılıyor — birkaç saniye sonra tekrar dene."
+  },
+  "horoscope_offline": {
+    "az": "Horoskopu görmək üçün internet lazımdır.",
+    "en": "You need an internet connection to see your horoscope.",
+    "ru": "Чтобы увидеть гороскоп, нужно подключение к интернету.",
+    "tr": "Burç yorumunu görmek için internet bağlantısı gerekiyor."
+  }
+}

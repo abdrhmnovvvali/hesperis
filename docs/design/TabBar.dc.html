@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>TabBar — alt menyu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<nav aria-label="Əsas menyu" style="width: 390px; height: 84px; box-sizing: border-box; position: relative; display: flex; padding: 0 6px 22px; background: rgba(15,12,30,0.94); backdrop-filter: blur(16px); font-family: Inter, system-ui, sans-serif; color: #F4F0FF">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(230,201,138,0), rgba(230,201,138,0.35), rgba(230,201,138,0))"></div>
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+    <a href="{{t.href}}" aria-current="{{t.current}}" style="{{t.style}}">
+      <span style="{{t.dot}}"></span>
+      <sc-if value="{{t.isToday}}" hint-placeholder-val="{{ false }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M6 15a6 6 0 0 1 12 0M12 5v3M5 8.5l2 2M19 8.5l-2 2"></path></svg>
+      </sc-if>
+      <sc-if value="{{t.isCosmos}}" hint-placeholder-val="{{ false }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"></path></svg>
+      </sc-if>
+      <sc-if value="{{t.isTarot}}" hint-placeholder-val="{{ false }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="11" height="16" rx="2"></rect><path d="M5 7v12a2 2 0 0 0 2 2h8M13.5 8l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>
+      </sc-if>
+      <sc-if value="{{t.isRitual}}" hint-placeholder-val="{{ false }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+      </sc-if>
+      <sc-if value="{{t.isMe}}" hint-placeholder-val="{{ false }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+      </sc-if>
+      <span>{{t.label}}</span>
+    </a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["today","cosmos","tarot","ritual","me"],"default":"today"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'today';
+    const tabs = [
+      ['today', 'Bu gün', 'Today.dc.html'],
+      ['cosmos', 'Kosmos', 'Cosmos.dc.html'],
+      ['tarot', 'Tarot', 'Tarot.dc.html'],
+      ['ritual', 'Ritual', 'Ritual.dc.html'],
+      ['me', 'Mən', 'Me.dc.html']
+    ];
+    const base = 'flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; min-height: 56px; ';
+    return {
+      tabs: tabs.map(([id, label, href]) => {
+        const on = id === active;
+        return {
+          label, href,
+          current: on ? 'page' : 'false',
+          isToday: id === 'today', isCosmos: id === 'cosmos', isTarot: id === 'tarot', isRitual: id === 'ritual', isMe: id === 'me',
+          style: base + (on ? 'color: #E6C98A; font-weight: 600' : 'color: #8F87AD; font-weight: 500'),
+          dot: 'width: 4px; height: 4px; border-radius: 2px; margin-bottom: 2px; background: ' + (on ? '#E6C98A; box-shadow: 0 0 8px #E6C98A' : 'transparent')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

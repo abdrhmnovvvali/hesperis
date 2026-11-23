@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Premium</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="60" hint-size="390px,844px"></dc-import></div>
+
+  <div style="position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 48px 22px 24px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="#" style="height: 44px; display: flex; align-items: center; color: #8F87AD; font-size: 13px; text-decoration: none">Bərpa et</a>
+      <a href="OnboardNotify.dc.html" aria-label="Bağla" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #8F87AD">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </a>
+    </div>
+
+    <div style="display: flex; justify-content: center; height: 118px; position: relative" aria-hidden="true">
+      <div style="position: absolute; left: 110px; top: 14px; width: 64px; height: 100px; border-radius: 10px; background: #16122B; border: 1px solid rgba(230,201,138,0.5); transform: rotate(-14deg)"></div>
+      <div style="position: absolute; left: 216px; top: 14px; width: 64px; height: 100px; border-radius: 10px; background: #16122B; border: 1px solid rgba(230,201,138,0.5); transform: rotate(14deg)"></div>
+      <div style="position: absolute; left: 160px; top: 0; width: 70px; height: 110px; border-radius: 10px; background: linear-gradient(160deg, #2A2150, #16122B); border: 1px solid #E6C98A; box-shadow: 0 0 36px rgba(230,201,138,0.35); display: flex; align-items: center; justify-content: center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#E6C98A"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px; text-align: center; align-items: center">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #E6C98A">Hesperis Premium</div>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">Kainatın <span style="font-style: italic; color: #E6C98A">tam</span> mesajını oxu</h1>
+    </div>
+
+    <div role="table" aria-label="Pulsuz və Premium müqayisəsi" style="display: flex; flex-direction: column; border-radius: 18px; background: rgba(18,15,36,0.9); border: 1px solid #221C3D; padding: 6px 14px">
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 56px 64px; align-items: center; height: 30px; font-size: 11px; color: #8F87AD">
+        <span role="columnheader"></span><span role="columnheader" style="text-align: center">Pulsuz</span><span role="columnheader" style="text-align: center; color: #E6C98A; font-weight: 600">Premium</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 56px 64px; align-items: center; min-height: 34px; border-top: 1px solid #1F1A3A">
+          <span role="cell" style="font-size: 13px; color: #E9E4F7">{{r.label}}</span>
+          <span role="cell" style="text-align: center; font-size: 12px; color: #8F87AD">{{r.free}}</span>
+          <span role="cell" style="display: flex; justify-content: center; color: #E6C98A">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="var"><path d="M5 12l5 5 9-10"></path></svg>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div role="radiogroup" aria-label="Plan seçimi" style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{plans}}" as="plan" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{plan.checked}}" onClick="{{plan.pick}}" style="{{plan.style}}">
+          <span style="{{plan.radio}}"><span style="{{plan.radioDot}}"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; text-align: left; flex-grow: 1">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #F4F0FF">{{plan.name}}
+              <sc-if value="{{plan.best}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 8px; border-radius: 10px; background: #E6C98A; color: #0B0A1A; font-size: 10px; font-weight: 700; display: flex; align-items: center">ƏN SƏRFƏLİ</span></sc-if>
+            </span>
+            <span style="font-size: 12px; color: #A79FC2">{{plan.sub}}</span>
+          </span>
+          <span style="font-size: 14px; font-weight: 600; color: #F4F0FF">{{plan.price}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <a href="OnboardNotify.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #E6C98A; color: #0B0A1A; font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: 0 10px 30px rgba(230,201,138,0.3)">{{cta}}</a>
+      <p style="margin: 0; text-align: center; font-size: 11px; line-height: 1.5; color: #8F87AD">İstənilən vaxt ləğv et · Trial bitməzdən 1 gün əvvəl xatırladırıq<br><a href="#" style="color: #8F87AD">Şərtlər</a> · <a href="#" style="color: #8F87AD">Məxfilik</a></p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plan: 'year' };
+  }
+  renderVals() {
+    const base = 'display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-radius: 18px; font: inherit; cursor: pointer; ';
+    const plans = [
+      { id: 'year', name: 'İllik', sub: '7 gün pulsuz, sonra [İLLİK QİYMƏT]/il', price: '[AYLIQ EKV.]/ay', best: true },
+      { id: 'week', name: 'Həftəlik', sub: 'Trial yoxdur', price: '[QİYMƏT]/həftə', best: false }
+    ];
+    return {
+      rows: [
+        { label: 'Gündəlik horoskop və kart', free: '1 / gün' },
+        { label: 'Tam natal xəritə', free: 'Big 3' },
+        { label: 'Tarot açılışları', free: '2 növ' },
+        { label: 'Ay dövrü yolu, 369 / 555', free: 'Əsas' },
+        { label: 'Reklamsız təcrübə', free: '—' }
+      ],
+      cta: this.state.plan === 'year' ? '7 gün pulsuz başla' : 'Abunə ol',
+      plans: plans.map((p) => {
+        const on = this.state.plan === p.id;
+        return {
+          ...p,
+          checked: on ? 'true' : 'false',
+          style: base + (on ? 'background: #1F1A3A; border: 1.5px solid #E6C98A; box-shadow: 0 0 24px rgba(230,201,138,0.15)' : 'background: rgba(18,15,36,0.9); border: 1px solid #2A2347'),
+          radio: 'width: 22px; height: 22px; flex-shrink: 0; border-radius: 11px; display: flex; align-items: center; justify-content: center; border: 1.5px solid ' + (on ? '#E6C98A' : '#4A4070'),
+          radioDot: 'width: 10px; height: 10px; border-radius: 5px; background: ' + (on ? '#E6C98A' : 'transparent'),
+          pick: () => this.setState({ plan: p.id })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

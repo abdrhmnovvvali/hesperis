@@ -1,0 +1,794 @@
+{
+  "tab_today": {
+    "az": "Bu gün",
+    "en": "Today",
+    "ru": "Сегодня",
+    "tr": "Bugün"
+  },
+  "tab_cosmos": {
+    "az": "Kosmos",
+    "en": "Cosmos",
+    "ru": "Космос",
+    "tr": "Kozmos"
+  },
+  "tab_tarot": {
+    "az": "Tarot",
+    "en": "Tarot",
+    "ru": "Таро",
+    "tr": "Tarot"
+  },
+  "tab_ritual": {
+    "az": "Ritual",
+    "en": "Ritual",
+    "ru": "Ритуал",
+    "tr": "Ritüel"
+  },
+  "tab_me": {
+    "az": "Mən",
+    "en": "Me",
+    "ru": "Я",
+    "tr": "Ben"
+  },
+  "coming_soon": {
+    "az": "Tezliklə",
+    "en": "Coming soon",
+    "ru": "Скоро",
+    "tr": "Yakında"
+  },
+  "error_generic": {
+    "az": "Xəta baş verdi",
+    "en": "Something went wrong",
+    "ru": "Что-то пошло не так",
+    "tr": "Bir hata oluştu"
+  },
+  "error_network": {
+    "az": "İnternet yoxdur. Saxlanmış məzmun göstərilir.",
+    "en": "No internet. Showing saved content.",
+    "ru": "Нет интернета. Показан сохранённый контент.",
+    "tr": "İnternet yok. Kayıtlı içerik gösteriliyor."
+  },
+  "retry": {
+    "az": "Yenidən cəhd et",
+    "en": "Try again",
+    "ru": "Повторить",
+    "tr": "Tekrar dene"
+  },
+  "no_connection": {
+    "az": "Bağlantı yoxdur",
+    "en": "No connection",
+    "ru": "Нет соединения",
+    "tr": "Bağlantı yok"
+  },
+  "continue_label": {
+    "az": "Davam et",
+    "en": "Continue",
+    "ru": "Продолжить",
+    "tr": "Devam et"
+  },
+  "optional": {
+    "az": "istəyə bağlı",
+    "en": "optional",
+    "ru": "необязательно",
+    "tr": "isteğe bağlı"
+  },
+  "disclaimer": {
+    "az": "Məzmun əyləncə və özünü dərketmə məqsədlidir.",
+    "en": "Content is for entertainment and self-reflection.",
+    "ru": "Контент предназначен для развлечения и самопознания.",
+    "tr": "İçerik eğlence ve öz farkındalık amaçlıdır."
+  },
+  "privacy_note": {
+    "az": "Məlumatların şifrələnir və heç kimlə paylaşılmır",
+    "en": "Your data is encrypted and never shared",
+    "ru": "Твои данные зашифрованы и никому не передаются",
+    "tr": "Verilerin şifrelenir ve kimseyle paylaşılmaz"
+  },
+  "welcome_title": {
+    "az": "Özünü kəşf et,\n*kainatını* anla",
+    "en": "Discover yourself,\nunderstand your *universe*",
+    "ru": "Познай себя,\nпойми свою *вселенную*",
+    "tr": "Kendini keşfet,\n*evrenini* anla"
+  },
+  "welcome_subtitle": {
+    "az": "Astrologiya, tarot, Ay enerjisi və niyyətlər — hər səhər sənin üçün bir ritualda.",
+    "en": "Astrology, tarot, moon energy and intentions — one ritual for you every morning.",
+    "ru": "Астрология, таро, энергия Луны и намерения — каждое утро в одном ритуале.",
+    "tr": "Astroloji, tarot, Ay enerjisi ve niyetler — her sabah senin için tek bir ritüelde."
+  },
+  "welcome_cta": {
+    "az": "Səyahətə başla",
+    "en": "Begin the journey",
+    "ru": "Начать путешествие",
+    "tr": "Yolculuğa başla"
+  },
+  "welcome_have_account": {
+    "az": "Hesabım var ·",
+    "en": "I have an account ·",
+    "ru": "У меня есть аккаунт ·",
+    "tr": "Hesabım var ·"
+  },
+  "welcome_sign_in": {
+    "az": "Daxil ol",
+    "en": "Sign in",
+    "ru": "Войти",
+    "tr": "Giriş yap"
+  },
+  "birth_title": {
+    "az": "Ulduzların xəritəsi\n*səndən* başlayır",
+    "en": "The map of the stars\nbegins with *you*",
+    "ru": "Карта звёзд\nначинается с *тебя*",
+    "tr": "Yıldızların haritası\n*seninle* başlar"
+  },
+  "birth_subtitle": {
+    "az": "Doğum vaxtı və yeri Ay və Yüksələn bürcünü dəqiq hesablamağa kömək edir.",
+    "en": "Birth time and place help calculate your Moon and Rising signs precisely.",
+    "ru": "Время и место рождения помогают точно рассчитать Луну и Асцендент.",
+    "tr": "Doğum saati ve yeri Ay ve Yükselen burcunu doğru hesaplamaya yardımcı olur."
+  },
+  "birth_name_label": {
+    "az": "Sənə necə müraciət edək?",
+    "en": "What should we call you?",
+    "ru": "Как к тебе обращаться?",
+    "tr": "Sana nasıl hitap edelim?"
+  },
+  "birth_name_hint": {
+    "az": "Adın",
+    "en": "Your name",
+    "ru": "Твоё имя",
+    "tr": "Adın"
+  },
+  "birth_date_label": {
+    "az": "Doğum tarixi",
+    "en": "Date of birth",
+    "ru": "Дата рождения",
+    "tr": "Doğum tarihi"
+  },
+  "birth_sun": {
+    "az": "Günəş",
+    "en": "Sun",
+    "ru": "Солнце",
+    "tr": "Güneş"
+  },
+  "birth_time_label": {
+    "az": "Doğum saatı",
+    "en": "Birth time",
+    "ru": "Время рождения",
+    "tr": "Doğum saati"
+  },
+  "birth_place_label": {
+    "az": "Doğum yeri",
+    "en": "Birthplace",
+    "ru": "Место рождения",
+    "tr": "Doğum yeri"
+  },
+  "birth_place_hint": {
+    "az": "Şəhər",
+    "en": "City",
+    "ru": "Город",
+    "tr": "Şehir"
+  },
+  "birth_time_unknown": {
+    "az": "Doğum saatımı bilmirəm — günortanı götür",
+    "en": "I don't know my birth time — use noon",
+    "ru": "Не знаю время рождения — взять полдень",
+    "tr": "Doğum saatimi bilmiyorum — öğleni al"
+  },
+  "interests_title": {
+    "az": "Hansı sahədə\n*işıq* axtarırsan?",
+    "en": "Where are you\nseeking *light*?",
+    "ru": "В чём ты ищешь\n*свет*?",
+    "tr": "Hangi alanda\n*ışık* arıyorsun?"
+  },
+  "interests_subtitle": {
+    "az": "Bir neçəsini seç — gündəlik mesajın buna görə formalaşacaq.",
+    "en": "Pick a few — your daily message will be shaped by them.",
+    "ru": "Выбери несколько — от этого зависит твоё ежедневное послание.",
+    "tr": "Birkaç tane seç — günlük mesajın buna göre şekillenecek."
+  },
+  "interest_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "interest_career": {
+    "az": "Karyera",
+    "en": "Career",
+    "ru": "Карьера",
+    "tr": "Kariyer"
+  },
+  "interest_money": {
+    "az": "Bolluq",
+    "en": "Abundance",
+    "ru": "Изобилие",
+    "tr": "Bolluk"
+  },
+  "interest_growth": {
+    "az": "Şəxsi inkişaf",
+    "en": "Personal growth",
+    "ru": "Личный рост",
+    "tr": "Kişisel gelişim"
+  },
+  "interest_spirit": {
+    "az": "Ruhani yol",
+    "en": "Spiritual path",
+    "ru": "Духовный путь",
+    "tr": "Ruhsal yol"
+  },
+  "interest_calm": {
+    "az": "Sakitlik",
+    "en": "Calm",
+    "ru": "Спокойствие",
+    "tr": "Huzur"
+  },
+  "relationship_label": {
+    "az": "Münasibət statusu",
+    "en": "Relationship status",
+    "ru": "Статус отношений",
+    "tr": "İlişki durumu"
+  },
+  "rel_single": {
+    "az": "Subay",
+    "en": "Single",
+    "ru": "Свободна",
+    "tr": "Bekar"
+  },
+  "rel_dating": {
+    "az": "Tanışlıq",
+    "en": "Dating",
+    "ru": "Знакомлюсь",
+    "tr": "Flört"
+  },
+  "rel_partner": {
+    "az": "Münasibətdə",
+    "en": "In a relationship",
+    "ru": "В отношениях",
+    "tr": "İlişkide"
+  },
+  "rel_complex": {
+    "az": "Mürəkkəb",
+    "en": "It's complicated",
+    "ru": "Всё сложно",
+    "tr": "Karışık"
+  },
+  "calculate_chart": {
+    "az": "Xəritəmi hesabla",
+    "en": "Calculate my chart",
+    "ru": "Рассчитать карту",
+    "tr": "Haritamı hesapla"
+  },
+  "reveal_kicker": {
+    "az": "{name}, bu sənsən",
+    "en": "{name}, this is you",
+    "ru": "{name}, это ты",
+    "tr": "{name}, bu sensin"
+  },
+  "reveal_title_fire": {
+    "az": "Cəsarətli, *alovlu* ruh",
+    "en": "A bold, *fiery* soul",
+    "ru": "Смелая, *огненная* душа",
+    "tr": "Cesur, *ateşli* bir ruh"
+  },
+  "reveal_title_earth": {
+    "az": "Sabit, *dərin köklü* ruh",
+    "en": "A steady, *deep-rooted* soul",
+    "ru": "Устойчивая, *глубокая* душа",
+    "tr": "Dengeli, *köklü* bir ruh"
+  },
+  "reveal_title_air": {
+    "az": "Maraqlı, *azad* ruh",
+    "en": "A curious, *free* soul",
+    "ru": "Любопытная, *свободная* душа",
+    "tr": "Meraklı, *özgür* bir ruh"
+  },
+  "reveal_title_water": {
+    "az": "Dərin hiss edən,\n*intuitiv* ruh",
+    "en": "A deeply feeling,\n*intuitive* soul",
+    "ru": "Глубоко чувствующая,\n*интуитивная* душа",
+    "tr": "Derin hisseden,\n*sezgisel* bir ruh"
+  },
+  "role_sun": {
+    "az": "Günəş · mahiyyətin",
+    "en": "Sun · your essence",
+    "ru": "Солнце · твоя суть",
+    "tr": "Güneş · özün"
+  },
+  "role_moon": {
+    "az": "Ay · emosiyaların",
+    "en": "Moon · your emotions",
+    "ru": "Луна · твои эмоции",
+    "tr": "Ay · duyguların"
+  },
+  "role_rising": {
+    "az": "Yüksələn · ilk təəssüratın",
+    "en": "Rising · your first impression",
+    "ru": "Асцендент · первое впечатление",
+    "tr": "Yükselen · ilk izlenimin"
+  },
+  "rising_pending": {
+    "az": "Doğum yeri ilə tam xəritədə dəqiqləşir",
+    "en": "Refined in your full chart with birthplace",
+    "ru": "Уточняется в полной карте по месту рождения",
+    "tr": "Doğum yeriyle tam haritada netleşir"
+  },
+  "element_fire": {
+    "az": "Od",
+    "en": "Fire",
+    "ru": "Огонь",
+    "tr": "Ateş"
+  },
+  "element_earth": {
+    "az": "Torpaq",
+    "en": "Earth",
+    "ru": "Земля",
+    "tr": "Toprak"
+  },
+  "element_air": {
+    "az": "Hava",
+    "en": "Air",
+    "ru": "Воздух",
+    "tr": "Hava"
+  },
+  "element_water": {
+    "az": "Su",
+    "en": "Water",
+    "ru": "Вода",
+    "tr": "Su"
+  },
+  "open_full_chart": {
+    "az": "Tam xəritəmi aç",
+    "en": "Open my full chart",
+    "ru": "Открыть полную карту",
+    "tr": "Tam haritamı aç"
+  },
+  "sign_aries": {
+    "az": "Qoç",
+    "en": "Aries",
+    "ru": "Овен",
+    "tr": "Koç"
+  },
+  "sign_taurus": {
+    "az": "Buğa",
+    "en": "Taurus",
+    "ru": "Телец",
+    "tr": "Boğa"
+  },
+  "sign_gemini": {
+    "az": "Əkizlər",
+    "en": "Gemini",
+    "ru": "Близнецы",
+    "tr": "İkizler"
+  },
+  "sign_cancer": {
+    "az": "Xərçəng",
+    "en": "Cancer",
+    "ru": "Рак",
+    "tr": "Yengeç"
+  },
+  "sign_leo": {
+    "az": "Şir",
+    "en": "Leo",
+    "ru": "Лев",
+    "tr": "Aslan"
+  },
+  "sign_virgo": {
+    "az": "Qız",
+    "en": "Virgo",
+    "ru": "Дева",
+    "tr": "Başak"
+  },
+  "sign_libra": {
+    "az": "Tərəzi",
+    "en": "Libra",
+    "ru": "Весы",
+    "tr": "Terazi"
+  },
+  "sign_scorpio": {
+    "az": "Əqrəb",
+    "en": "Scorpio",
+    "ru": "Скорпион",
+    "tr": "Akrep"
+  },
+  "sign_sagittarius": {
+    "az": "Oxatan",
+    "en": "Sagittarius",
+    "ru": "Стрелец",
+    "tr": "Yay"
+  },
+  "sign_capricorn": {
+    "az": "Oğlaq",
+    "en": "Capricorn",
+    "ru": "Козерог",
+    "tr": "Oğlak"
+  },
+  "sign_aquarius": {
+    "az": "Dolça",
+    "en": "Aquarius",
+    "ru": "Водолей",
+    "tr": "Kova"
+  },
+  "sign_pisces": {
+    "az": "Balıqlar",
+    "en": "Pisces",
+    "ru": "Рыбы",
+    "tr": "Balık"
+  },
+  "trait_aries": {
+    "az": "Cəsur, enerjili, birbaşa",
+    "en": "Brave, energetic, direct",
+    "ru": "Смелый, энергичный, прямой",
+    "tr": "Cesur, enerjik, dolaysız"
+  },
+  "trait_taurus": {
+    "az": "Səbirli, sadiq, həssas",
+    "en": "Patient, loyal, sensual",
+    "ru": "Терпеливый, верный, чувственный",
+    "tr": "Sabırlı, sadık, duyusal"
+  },
+  "trait_gemini": {
+    "az": "Maraqlı, çevik, ünsiyyətcil",
+    "en": "Curious, quick, sociable",
+    "ru": "Любопытный, гибкий, общительный",
+    "tr": "Meraklı, çevik, sosyal"
+  },
+  "trait_cancer": {
+    "az": "Qayğıkeş, intuitiv, qoruyucu",
+    "en": "Caring, intuitive, protective",
+    "ru": "Заботливый, интуитивный, защищающий",
+    "tr": "Şefkatli, sezgisel, koruyucu"
+  },
+  "trait_leo": {
+    "az": "İsti, yaradıcı, səxavətli",
+    "en": "Warm, creative, generous",
+    "ru": "Тёплый, творческий, щедрый",
+    "tr": "Sıcak, yaratıcı, cömert"
+  },
+  "trait_virgo": {
+    "az": "Diqqətli, düşüncəli, faydalı",
+    "en": "Attentive, thoughtful, helpful",
+    "ru": "Внимательный, вдумчивый, полезный",
+    "tr": "Dikkatli, düşünceli, yardımsever"
+  },
+  "trait_libra": {
+    "az": "Ahəngdar, ədalətli, zərif",
+    "en": "Harmonious, fair, graceful",
+    "ru": "Гармоничный, справедливый, изящный",
+    "tr": "Uyumlu, adil, zarif"
+  },
+  "trait_scorpio": {
+    "az": "Güclü intuisiya, dərin sədaqət",
+    "en": "Strong intuition, deep loyalty",
+    "ru": "Сильная интуиция, глубокая верность",
+    "tr": "Güçlü sezgi, derin sadakat"
+  },
+  "trait_sagittarius": {
+    "az": "Açıq, macəraçı, səmimi",
+    "en": "Open, adventurous, sincere",
+    "ru": "Открытый, авантюрный, искренний",
+    "tr": "Açık, maceracı, içten"
+  },
+  "trait_capricorn": {
+    "az": "Məqsədyönlü, məsuliyyətli, səbirli",
+    "en": "Driven, responsible, patient",
+    "ru": "Целеустремлённый, ответственный, терпеливый",
+    "tr": "Hırslı, sorumlu, sabırlı"
+  },
+  "trait_aquarius": {
+    "az": "Orijinal, azad, humanist",
+    "en": "Original, free, humane",
+    "ru": "Оригинальный, свободный, гуманный",
+    "tr": "Özgün, özgür, insancıl"
+  },
+  "trait_pisces": {
+    "az": "Həssas, xəyalpərəst, empatik",
+    "en": "Sensitive, dreamy, empathic",
+    "ru": "Чуткий, мечтательный, эмпатичный",
+    "tr": "Hassas, hayalperest, empatik"
+  },
+  "premium_name": {
+    "az": "Hesperis Premium",
+    "en": "Hesperis Premium",
+    "ru": "Hesperis Premium",
+    "tr": "Hesperis Premium"
+  },
+  "paywall_title": {
+    "az": "Kainatın *tam*\nmesajını oxu",
+    "en": "Read the universe's\n*full* message",
+    "ru": "Прочитай *полное*\nпослание Вселенной",
+    "tr": "Evrenin *tam*\nmesajını oku"
+  },
+  "restore": {
+    "az": "Bərpa et",
+    "en": "Restore",
+    "ru": "Восстановить",
+    "tr": "Geri yükle"
+  },
+  "plan_free": {
+    "az": "Pulsuz",
+    "en": "Free",
+    "ru": "Бесплатно",
+    "tr": "Ücretsiz"
+  },
+  "paywall_row_daily": {
+    "az": "Gündəlik horoskop və kart",
+    "en": "Daily horoscope & card",
+    "ru": "Ежедневный гороскоп и карта",
+    "tr": "Günlük burç ve kart"
+  },
+  "paywall_row_daily_free": {
+    "az": "1 / gün",
+    "en": "1 / day",
+    "ru": "1 / день",
+    "tr": "1 / gün"
+  },
+  "paywall_row_chart": {
+    "az": "Tam natal xəritə",
+    "en": "Full natal chart",
+    "ru": "Полная натальная карта",
+    "tr": "Tam doğum haritası"
+  },
+  "paywall_row_chart_free": {
+    "az": "Big 3",
+    "en": "Big 3",
+    "ru": "Big 3",
+    "tr": "Big 3"
+  },
+  "paywall_row_spreads": {
+    "az": "Tarot açılışları",
+    "en": "Tarot spreads",
+    "ru": "Расклады таро",
+    "tr": "Tarot açılımları"
+  },
+  "paywall_row_spreads_free": {
+    "az": "2 növ",
+    "en": "2 types",
+    "ru": "2 вида",
+    "tr": "2 tür"
+  },
+  "paywall_row_ritual": {
+    "az": "Ay dövrü yolu, 369 / 555",
+    "en": "Moon cycle path, 369 / 555",
+    "ru": "Лунный путь, 369 / 555",
+    "tr": "Ay döngüsü yolu, 369 / 555"
+  },
+  "paywall_row_ritual_free": {
+    "az": "Əsas",
+    "en": "Basic",
+    "ru": "Базово",
+    "tr": "Temel"
+  },
+  "paywall_row_ads": {
+    "az": "Reklamsız təcrübə",
+    "en": "Ad-free experience",
+    "ru": "Без рекламы",
+    "tr": "Reklamsız deneyim"
+  },
+  "plan_year": {
+    "az": "İllik",
+    "en": "Yearly",
+    "ru": "Годовой",
+    "tr": "Yıllık"
+  },
+  "plan_year_sub": {
+    "az": "7 gün pulsuz, sonra {price}/il",
+    "en": "7 days free, then {price}/year",
+    "ru": "7 дней бесплатно, затем {price}/год",
+    "tr": "7 gün ücretsiz, sonra {price}/yıl"
+  },
+  "plan_week": {
+    "az": "Həftəlik",
+    "en": "Weekly",
+    "ru": "Недельный",
+    "tr": "Haftalık"
+  },
+  "plan_week_sub": {
+    "az": "Trial yoxdur",
+    "en": "No trial",
+    "ru": "Без пробного периода",
+    "tr": "Deneme yok"
+  },
+  "best_value": {
+    "az": "ƏN SƏRFƏLİ",
+    "en": "BEST VALUE",
+    "ru": "ВЫГОДНЕЕ",
+    "tr": "EN AVANTAJLI"
+  },
+  "per_month": {
+    "az": "/ay",
+    "en": "/mo",
+    "ru": "/мес",
+    "tr": "/ay"
+  },
+  "per_week": {
+    "az": "/həftə",
+    "en": "/week",
+    "ru": "/нед",
+    "tr": "/hafta"
+  },
+  "cta_trial": {
+    "az": "7 gün pulsuz başla",
+    "en": "Start 7-day free trial",
+    "ru": "Начать 7 дней бесплатно",
+    "tr": "7 gün ücretsiz başla"
+  },
+  "cta_subscribe": {
+    "az": "Abunə ol",
+    "en": "Subscribe",
+    "ru": "Подписаться",
+    "tr": "Abone ol"
+  },
+  "paywall_footer": {
+    "az": "İstənilən vaxt ləğv et · Trial bitməzdən 1 gün əvvəl xatırladırıq",
+    "en": "Cancel anytime · We remind you 1 day before the trial ends",
+    "ru": "Отмена в любой момент · Напомним за день до конца пробного периода",
+    "tr": "İstediğin zaman iptal et · Deneme bitmeden 1 gün önce hatırlatırız"
+  },
+  "terms": {
+    "az": "Şərtlər",
+    "en": "Terms",
+    "ru": "Условия",
+    "tr": "Şartlar"
+  },
+  "privacy": {
+    "az": "Məxfilik",
+    "en": "Privacy",
+    "ru": "Конфиденциальность",
+    "tr": "Gizlilik"
+  },
+  "notify_title": {
+    "az": "Kainat sənə\n*vaxtında* pıçıldasın",
+    "en": "Let the universe whisper\nto you *on time*",
+    "ru": "Пусть Вселенная шепчет\nтебе *вовремя*",
+    "tr": "Evren sana\n*zamanında* fısıldasın"
+  },
+  "notify_subtitle": {
+    "az": "Gündə ən çox iki yumşaq xatırlatma. İstədiyin vaxt dəyişə bilərsən.",
+    "en": "At most two gentle reminders a day. Change them anytime.",
+    "ru": "Не больше двух мягких напоминаний в день. Можно изменить в любой момент.",
+    "tr": "Günde en fazla iki nazik hatırlatma. İstediğin zaman değiştirebilirsin."
+  },
+  "notif_morning": {
+    "az": "Səhər mesajı",
+    "en": "Morning message",
+    "ru": "Утреннее послание",
+    "tr": "Sabah mesajı"
+  },
+  "notif_morning_sub": {
+    "az": "08:30 · horoskop və günün kartı",
+    "en": "08:30 · horoscope and card of the day",
+    "ru": "08:30 · гороскоп и карта дня",
+    "tr": "08:30 · burç ve günün kartı"
+  },
+  "notif_evening": {
+    "az": "Axşam bağlanışı",
+    "en": "Evening close",
+    "ru": "Вечернее завершение",
+    "tr": "Akşam kapanışı"
+  },
+  "notif_evening_sub": {
+    "az": "21:30 · minnətdarlıq və sual",
+    "en": "21:30 · gratitude and a question",
+    "ru": "21:30 · благодарность и вопрос",
+    "tr": "21:30 · şükran ve soru"
+  },
+  "notif_moon": {
+    "az": "Yeni və Tam Ay",
+    "en": "New and Full Moon",
+    "ru": "Новолуние и полнолуние",
+    "tr": "Yeni ve Dolunay"
+  },
+  "notif_moon_sub": {
+    "az": "Ritual və niyyət xatırlatması",
+    "en": "Ritual and intention reminder",
+    "ru": "Напоминание о ритуале и намерении",
+    "tr": "Ritüel ve niyet hatırlatması"
+  },
+  "notif_retro": {
+    "az": "Retroqrad xəbərdarlığı",
+    "en": "Retrograde alerts",
+    "ru": "Оповещения о ретроградах",
+    "tr": "Retro uyarıları"
+  },
+  "notif_retro_sub": {
+    "az": "Merkuri, Venera, Mars",
+    "en": "Mercury, Venus, Mars",
+    "ru": "Меркурий, Венера, Марс",
+    "tr": "Merkür, Venüs, Mars"
+  },
+  "notif_preview_1_title": {
+    "az": "Səhər mesajın hazırdır",
+    "en": "Your morning message is ready",
+    "ru": "Утреннее послание готово",
+    "tr": "Sabah mesajın hazır"
+  },
+  "notif_preview_1_body": {
+    "az": "{name}, bu gün Ulduz kartı sənə ümid gətirir.",
+    "en": "{name}, today the Star card brings you hope.",
+    "ru": "{name}, сегодня карта Звезда несёт тебе надежду.",
+    "tr": "{name}, bugün Yıldız kartı sana umut getiriyor."
+  },
+  "notif_preview_2_title": {
+    "az": "Tam Ay 3 gün sonra",
+    "en": "Full Moon in 3 days",
+    "ru": "Полнолуние через 3 дня",
+    "tr": "Dolunay 3 gün sonra"
+  },
+  "notif_preview_2_body": {
+    "az": "Buraxmağa hazır olduğun nə var?",
+    "en": "What are you ready to release?",
+    "ru": "Что ты готова отпустить?",
+    "tr": "Bırakmaya hazır olduğun ne var?"
+  },
+  "notif_preview_3_title": {
+    "az": "Günü bağla",
+    "en": "Close the day",
+    "ru": "Заверши день",
+    "tr": "Günü kapat"
+  },
+  "notif_preview_3_body": {
+    "az": "Bu gün minnətdar olduğun 3 şey?",
+    "en": "3 things you're grateful for today?",
+    "ru": "3 вещи, за которые ты благодарна сегодня?",
+    "tr": "Bugün minnettar olduğun 3 şey?"
+  },
+  "allow_notifications": {
+    "az": "Bildirişlərə icazə ver",
+    "en": "Allow notifications",
+    "ru": "Разрешить уведомления",
+    "tr": "Bildirimlere izin ver"
+  },
+  "later": {
+    "az": "Sonra",
+    "en": "Later",
+    "ru": "Позже",
+    "tr": "Sonra"
+  },
+  "now": {
+    "az": "indi",
+    "en": "now",
+    "ru": "сейчас",
+    "tr": "şimdi"
+  },
+  "yesterday": {
+    "az": "dünən",
+    "en": "yesterday",
+    "ru": "вчера",
+    "tr": "dün"
+  },
+  "birth_place_search_hint": {
+    "az": "Şəhəri axtar",
+    "en": "Search for a city",
+    "ru": "Найдите город",
+    "tr": "Şehir ara"
+  },
+  "birth_place_no_results": {
+    "az": "Heç nə tapılmadı. Yazılışı yoxla və ya şəhəri olduğu kimi saxla.",
+    "en": "Nothing found. Check the spelling or keep the city as typed.",
+    "ru": "Ничего не найдено. Проверьте написание или оставьте город как есть.",
+    "tr": "Hiçbir şey bulunamadı. Yazımı kontrol et ya da şehri yazdığın gibi kaydet."
+  },
+  "birth_place_offline": {
+    "az": "İnternet yoxdur — şəhəri yazdığın kimi saxlaya bilərsən.",
+    "en": "No internet — you can keep the city as typed.",
+    "ru": "Нет интернета — можно сохранить город как есть.",
+    "tr": "İnternet yok — şehri yazdığın gibi kaydedebilirsin."
+  },
+  "birth_place_keep_typed": {
+    "az": "“{city}” kimi saxla",
+    "en": "Keep “{city}”",
+    "ru": "Оставить «{city}»",
+    "tr": "“{city}” olarak kaydet"
+  },
+  "birth_place_keep_hint": {
+    "az": "Koordinatsız — yüksələn bürc hesablanmayacaq",
+    "en": "Without coordinates — no rising sign",
+    "ru": "Без координат — асцендент не рассчитать",
+    "tr": "Koordinatsız — yükselen burç hesaplanmaz"
+  },
+  "rising_need_time": {
+    "az": "Dəqiq doğum saatı ilə hesablanır",
+    "en": "Needs your exact birth time",
+    "ru": "Нужно точное время рождения",
+    "tr": "Kesin doğum saati gerekir"
+  }
+}

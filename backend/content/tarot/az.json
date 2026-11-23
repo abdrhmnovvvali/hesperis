@@ -1,0 +1,531 @@
+{
+ "major": [
+  {
+   "id": "major_00",
+   "number": 0,
+   "name": "Axmaq",
+   "keywords": [
+    "Başlanğıc",
+    "Azadlıq",
+    "Cəsarət"
+   ],
+   "upright": "Yeni bir yolun astanasındasan. Qorxunu deyil, marağını dinlə — ilk addım ən vacibidir.",
+   "reversed": "Tələskənlik və diqqətsizlik. Atılmadan əvvəl yerə bir dəfə də bax.",
+   "love": "Münasibətdə yüngüllük və yeni macəra enerjisi.",
+   "career": "Yeni layihə və ya istiqamət üçün cəsarətli an.",
+   "question": "Bu gün hansı yeni şeyə “bəli” deyə bilərsən?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_01",
+   "number": 1,
+   "name": "Sehrbaz",
+   "keywords": [
+    "İradə",
+    "Bacarıq",
+    "Təzahür"
+   ],
+   "upright": "Lazım olan hər şey əlindədir. Niyyətini aydın qoy və hərəkətə keç.",
+   "reversed": "Enerjinin səpələnməsi və ya manipulyasiya. Niyyətini yoxla.",
+   "love": "Cazibə güclüdür — sözlərinlə yox, əməllərinlə göstər.",
+   "career": "Bacarıqlarını göstərmək və təşəbbüs götürmək vaxtı.",
+   "question": "Bu gün hansı bacarığını işə salacaqsan?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_02",
+   "number": 2,
+   "name": "Kahin qadın",
+   "keywords": [
+    "İntuisiya",
+    "Sirr",
+    "Daxili səs"
+   ],
+   "upright": "Cavab içindədir. Səs-küydən uzaqlaş və intuisiyana qulaq as.",
+   "reversed": "Daxili səsini susdurursan. Gizli olan nəyisə görməzdən gəlmə.",
+   "love": "Deyilməyən hisslər var — səbirlə dinlə.",
+   "career": "Hələ hamısı görünmür; məlumat topla, tələsmə.",
+   "question": "İntuisiyan sənə bu gün nə pıçıldayır?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_03",
+   "number": 3,
+   "name": "İmperatriça",
+   "keywords": [
+    "Bolluq",
+    "Qayğı",
+    "Yaradıcılıq"
+   ],
+   "upright": "Böyümə və bolluq dövrü. Özünə və ətrafına qayğı göstər — çiçəklənəcək.",
+   "reversed": "Özünü unudub başqalarına həddindən çox verirsən.",
+   "love": "Nəvazişli, isti və dəstəkləyici bir enerji.",
+   "career": "Yaradıcı layihələr bəhrə verir.",
+   "question": "Bu gün özünü necə bəsləyəcəksən?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_04",
+   "number": 4,
+   "name": "İmperator",
+   "keywords": [
+    "Struktur",
+    "Nizam",
+    "Liderlik"
+   ],
+   "upright": "Möhkəm təməl qurmaq vaxtıdır. Sərhəd qoy və planla hərəkət et.",
+   "reversed": "Həddindən artıq nəzarət və sərtlik. Bir az yumşal.",
+   "love": "Sabitlik və etibar axtarışı.",
+   "career": "Liderlik və məsuliyyət sənə uğur gətirir.",
+   "question": "Həyatında hansı sahə daha çox nizam istəyir?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_05",
+   "number": 5,
+   "name": "Hierofant",
+   "keywords": [
+    "Ənənə",
+    "Öyrənmə",
+    "Dəyərlər"
+   ],
+   "upright": "Sınanmış yollar və müdrik bələdçilər bu gün sənə kömək edir.",
+   "reversed": "Qaydalar səni sıxır — öz yolunu axtarmaq vaxtıdır.",
+   "love": "Ortaq dəyərlər əlaqəni gücləndirir.",
+   "career": "Mentordan və ya təcrübəli insandan məsləhət al.",
+   "question": "Hansı dəyər sənə həqiqətən aiddir?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_06",
+   "number": 6,
+   "name": "Aşiqlər",
+   "keywords": [
+    "Sevgi",
+    "Seçim",
+    "Ahəng"
+   ],
+   "upright": "Ürəyinlə dəyərlərin bir xətt üzrədir. Səmimi seçim et.",
+   "reversed": "Daxili ziddiyyət və ya balanssız münasibət.",
+   "love": "Dərin əlaqə və qarşılıqlı cazibə.",
+   "career": "Dəyərlərinə uyğun seçim et.",
+   "question": "Ürəyin hansı seçimi edir?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_07",
+   "number": 7,
+   "name": "Araba",
+   "keywords": [
+    "İrəliləyiş",
+    "İradə",
+    "Qələbə"
+   ],
+   "upright": "Fokuslan və irəli get — qələbə qərarlılığındadır.",
+   "reversed": "İstiqamət itirilib; idarəni geri al.",
+   "love": "Birlikdə eyni istiqamətə baxmaq vaxtı.",
+   "career": "Məqsədə doğru sürətli irəliləyiş.",
+   "question": "Bu gün nəyə doğru qərarlı addım atacaqsan?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_08",
+   "number": 8,
+   "name": "Güc",
+   "keywords": [
+    "Cəsarət",
+    "Səbir",
+    "Daxili qüvvə"
+   ],
+   "upright": "Əsl güc yumşaqlıqdadır. Səbir və şəfqətlə çətinliyi aş.",
+   "reversed": "Özünə şübhə; daxili gücünü xatırla.",
+   "love": "Səbirli, dərin və etibarlı bağ.",
+   "career": "Sakit inam nəticə verir.",
+   "question": "Bu gün hansı qorxunu yumşaqlıqla qarşılayacaqsan?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_09",
+   "number": 9,
+   "name": "Zahid",
+   "keywords": [
+    "Tənhalıq",
+    "Düşüncə",
+    "Müdriklik"
+   ],
+   "upright": "İçə dönmək vaxtıdır. Sükutda cavablar görünür.",
+   "reversed": "Təcrid olunmaq səni yorur; insanlara qayıt.",
+   "love": "Özünü tanımaq yeni münasibətdən öncə gəlir.",
+   "career": "Strategiyanı sakit şəkildə yenidən düşün.",
+   "question": "Sükutda nəyi eşidirsən?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_10",
+   "number": 10,
+   "name": "Tale çarxı",
+   "keywords": [
+    "Dəyişim",
+    "Tale",
+    "Dövrlər"
+   ],
+   "upright": "Çarx dönür — dəyişim xeyrinə işləyir. Axına güvən.",
+   "reversed": "Gözlənilməz gecikmə; nəzarət edə bilmədiyini burax.",
+   "love": "Taleyin gətirdiyi təsadüfi görüşlər.",
+   "career": "Yeni imkan qəfil görünə bilər.",
+   "question": "Hansı dəyişimə müqavimət göstərirsən?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_11",
+   "number": 11,
+   "name": "Ədalət",
+   "keywords": [
+    "Həqiqət",
+    "Balans",
+    "Məsuliyyət"
+   ],
+   "upright": "Hər şey öz yerinə düşür. Dürüst ol və qərarını ədalətlə ver.",
+   "reversed": "Haqsızlıq hissi və ya məsuliyyətdən qaçmaq.",
+   "love": "Bərabər tərəfdaşlıq və dürüst söhbət.",
+   "career": "Müqavilələr və qərarlar üçün aydınlıq.",
+   "question": "Bu vəziyyətdə ədalətli olan nədir?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_12",
+   "number": 12,
+   "name": "Asılmış adam",
+   "keywords": [
+    "Gözləmə",
+    "Təslim",
+    "Yeni baxış"
+   ],
+   "upright": "Fasilə ver və vəziyyətə başqa bucaqdan bax.",
+   "reversed": "Mənasız gözləmə; qərar vermək vaxtıdır.",
+   "love": "Səbr münasibəti dərinləşdirir.",
+   "career": "Tələsmə — yeni perspektiv gəlir.",
+   "question": "Bu vəziyyətə tərsinə baxsan, nə görərsən?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_13",
+   "number": 13,
+   "name": "Ölüm",
+   "keywords": [
+    "Bitiş",
+    "Transformasiya",
+    "Yenilənmə"
+   ],
+   "upright": "Bir fəsil bağlanır ki, yenisi açılsın. Köhnəni rahat burax.",
+   "reversed": "Dəyişimdən qorxu səni yerində saxlayır.",
+   "love": "Münasibətdə köklü dəyişim və ya yeni mərhələ.",
+   "career": "Köhnə rol bitir, yenisi başlayır.",
+   "question": "Nəyi buraxmağa hazırsan?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_14",
+   "number": 14,
+   "name": "Mötədillik",
+   "keywords": [
+    "Balans",
+    "Səbir",
+    "Ahəng"
+   ],
+   "upright": "Ölçülü ol. Ziddiyyətləri birləşdirəndə şəfa gəlir.",
+   "reversed": "Həddindən artıqlıq; ritmini tap.",
+   "love": "Sakit, balanslı və şəfalı bağ.",
+   "career": "Səbirli əməkdaşlıq uğur gətirir.",
+   "question": "Bu gün balansı harada bərpa edə bilərsən?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_15",
+   "number": 15,
+   "name": "Şeytan",
+   "keywords": [
+    "Asılılıq",
+    "Kölgə",
+    "Vəsvəsə"
+   ],
+   "upright": "Səni bağlayan zəncirlərə bax — çoxu öz əlindədir.",
+   "reversed": "Azadlığa doğru ilk addım; qandal boşalır.",
+   "love": "Ehtiras güclüdür, amma asılılıqdan qoru.",
+   "career": "Sağlam olmayan öhdəliklərə diqqət et.",
+   "question": "Səni nə geri saxlayır?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_16",
+   "number": 16,
+   "name": "Qüllə",
+   "keywords": [
+    "Sarsıntı",
+    "Oyanış",
+    "Həqiqət"
+   ],
+   "upright": "Ani dəyişim yalanı dağıdır ki, həqiqət görünsün.",
+   "reversed": "Qaçılmaz dəyişimi gecikdirirsən.",
+   "love": "Gizli olan üzə çıxır — dürüstlük azad edir.",
+   "career": "Planlar dəyişə bilər; çevik ol.",
+   "question": "Hansı həqiqət üzə çıxmaq istəyir?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_17",
+   "number": 17,
+   "name": "Ulduz",
+   "keywords": [
+    "Ümid",
+    "Şəfa",
+    "İlham"
+   ],
+   "upright": "Çətin dövr arxada qalır. Ulduz sənə xatırladır ki, yaralar sağalır və işıq yenidən yolunu tapır.",
+   "reversed": "Ümidini itirmisən; kiçik işıqlara diqqət et.",
+   "love": "Şəfalı, ümidverici bir yaxınlıq.",
+   "career": "İlham və yeni vizyon.",
+   "question": "Bu gün nəyə ümid etməyə cəsarət edirsən?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_18",
+   "number": 18,
+   "name": "Ay",
+   "keywords": [
+    "İllüziya",
+    "Qorxu",
+    "Yuxular"
+   ],
+   "upright": "Hər şey göründüyü kimi deyil. Qorxunu intuisiyandan ayır.",
+   "reversed": "Duman çəkilir; həqiqət aydınlaşır.",
+   "love": "Qeyri-müəyyənlik — fərziyyələr qurma, soruş.",
+   "career": "Detalları yoxla, gizli məsələlər ola bilər.",
+   "question": "Hansı qorxu reallıq kimi görünür?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_19",
+   "number": 19,
+   "name": "Günəş",
+   "keywords": [
+    "Sevinc",
+    "Uğur",
+    "Aydınlıq"
+   ],
+   "upright": "Aydınlıq və səmimiyyət günü. Niyyətin təmizdirsə, ilk addımı atmaqdan çəkinmə.",
+   "reversed": "Sevinc bir az gecikir, amma gəlir.",
+   "love": "İsti, açıq və xoşbəxt münasibət.",
+   "career": "Uğur və tanınma.",
+   "question": "Bu gün səni nə sevindirir?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_20",
+   "number": 20,
+   "name": "Məhkəmə",
+   "keywords": [
+    "Oyanış",
+    "Bağışlama",
+    "Çağırış"
+   ],
+   "upright": "Daxili çağırışı eşit. Keçmişi bağışla və yenidən doğul.",
+   "reversed": "Özünü mühakimə etmək səni saxlayır.",
+   "love": "Köhnə münasibətə yeni gözlə baxmaq.",
+   "career": "Həqiqi çağırışına doğru addım.",
+   "question": "Səni hansı çağırış oyadır?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_21",
+   "number": 21,
+   "name": "Dünya",
+   "keywords": [
+    "Tamamlanma",
+    "Bütövlük",
+    "Səyahət"
+   ],
+   "upright": "Bir dövr uğurla tamamlanır. Bütövlüyü qeyd et və genişlən.",
+   "reversed": "Az qalıb — son addımı at.",
+   "love": "Tamlıq və harmoniya.",
+   "career": "Məqsədə çatmaq və yeni üfüqlər.",
+   "question": "Hansı dövrü tamamlamağa hazırsan?",
+   "yes_no": "yes"
+  }
+ ],
+ "suits": {
+  "cups": {
+   "name": "Kubokların",
+   "theme": "emosiyalar və münasibətlər"
+  },
+  "swords": {
+   "name": "Qılıncların",
+   "theme": "düşüncələr və qərarlar"
+  },
+  "wands": {
+   "name": "Dəyənəklərin",
+   "theme": "ehtiras və yaradıcılıq"
+  },
+  "pentacles": {
+   "name": "Pentaklların",
+   "theme": "pul, iş və bədən"
+  }
+ },
+ "ranks": [
+  {
+   "rank": 1,
+   "name": "Təki",
+   "keywords": [
+    "Başlanğıc",
+    "Potensial"
+   ],
+   "upright": "{theme} sahəsində yeni başlanğıc və təzə potensial.",
+   "reversed": "{theme} sahəsində fürsət gecikir.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 2,
+   "name": "İkilisi",
+   "keywords": [
+    "Seçim",
+    "Tərəfdaşlıq"
+   ],
+   "upright": "{theme} sahəsində balans və ya seçim anı.",
+   "reversed": "{theme} sahəsində qərarsızlıq.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 3,
+   "name": "Üçlüyü",
+   "keywords": [
+    "Böyümə",
+    "Əməkdaşlıq"
+   ],
+   "upright": "{theme} sahəsində böyümə və birgə iş.",
+   "reversed": "{theme} sahəsində uyğunsuzluq.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 4,
+   "name": "Dördlüyü",
+   "keywords": [
+    "Sabitlik",
+    "Dincəlmə"
+   ],
+   "upright": "{theme} sahəsində sabitlik və dincəlmə.",
+   "reversed": "{theme} sahəsində durğunluq.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 5,
+   "name": "Beşliyi",
+   "keywords": [
+    "Çətinlik",
+    "Sınaq"
+   ],
+   "upright": "{theme} sahəsində sınaq və itki hissi.",
+   "reversed": "{theme} sahəsində bərpa başlayır.",
+   "yes_no": "no"
+  },
+  {
+   "rank": 6,
+   "name": "Altılığı",
+   "keywords": [
+    "Harmoniya",
+    "Paylaşmaq"
+   ],
+   "upright": "{theme} sahəsində harmoniya və paylaşmaq.",
+   "reversed": "{theme} sahəsində keçmişə ilişib qalmaq.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 7,
+   "name": "Yeddiliyi",
+   "keywords": [
+    "Qiymətləndirmə",
+    "Seçim"
+   ],
+   "upright": "{theme} sahəsində seçimləri dəyərləndir.",
+   "reversed": "{theme} sahəsində illüziyalar.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 8,
+   "name": "Səkkizliyi",
+   "keywords": [
+    "Hərəkət",
+    "Ustalıq"
+   ],
+   "upright": "{theme} sahəsində sürətli hərəkət və ustalıq.",
+   "reversed": "{theme} sahəsində yorğunluq.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 9,
+   "name": "Doqquzluğu",
+   "keywords": [
+    "Nailiyyət",
+    "Dözüm"
+   ],
+   "upright": "{theme} sahəsində demək olar ki, hədəfdəsən.",
+   "reversed": "{theme} sahəsində narahatlıq.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 10,
+   "name": "Onluğu",
+   "keywords": [
+    "Tamamlanma",
+    "Yük"
+   ],
+   "upright": "{theme} sahəsində bir dövrün tamamlanması.",
+   "reversed": "{theme} sahəsində ağır yük.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 11,
+   "name": "Səhifəsi",
+   "keywords": [
+    "Xəbər",
+    "Maraq"
+   ],
+   "upright": "{theme} sahəsində yeni xəbər və öyrənmə.",
+   "reversed": "{theme} sahəsində yetkinləşməmiş fikirlər.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 12,
+   "name": "Cəngavəri",
+   "keywords": [
+    "Hərəkət",
+    "Macəra"
+   ],
+   "upright": "{theme} sahəsində cəsarətli hərəkət.",
+   "reversed": "{theme} sahəsində tələskənlik.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 13,
+   "name": "Kraliçası",
+   "keywords": [
+    "Qayğı",
+    "İntuisiya"
+   ],
+   "upright": "{theme} sahəsində müdrik qayğı və intuisiya.",
+   "reversed": "{theme} sahəsində özünü unutmaq.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 14,
+   "name": "Kralı",
+   "keywords": [
+    "Ustalıq",
+    "Nəzarət"
+   ],
+   "upright": "{theme} sahəsində yetkin liderlik.",
+   "reversed": "{theme} sahəsində sərtlik.",
+   "yes_no": "yes"
+  }
+ ],
+ "minor_question": "Bu kart {theme} haqqında sənə nə deyir?"
+}

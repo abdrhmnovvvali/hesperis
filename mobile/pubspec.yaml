@@ -1,0 +1,50 @@
+name: hesperis
+description: "Hesperis — astrology, tarot, manifestation and self-discovery."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  connectivity_plus: ^7.3.2
+  crypto: ^3.0.8
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.5.0
+  flutter_timezone: ^5.1.1
+  get_it: ^9.3.0
+  go_router: ^18.1.4
+  google_fonts: ^9.0.0
+  google_mobile_ads: ^9.2.0
+  google_sign_in: ^7.2.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
+  intl: ^0.20.3
+  rxdart: ^0.28.0
+  sentry_flutter: ^10.6.0
+  sign_in_with_apple: ^8.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lang/
+    - assets/content/tarot/
+    - assets/images/
+    - assets/icons/
+    - assets/lotties/

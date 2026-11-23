@@ -1,0 +1,122 @@
+{
+  "tarot_deep_button": {
+    "az": "Daha geniş şərh",
+    "en": "Deeper reading",
+    "ru": "Подробное толкование",
+    "tr": "Daha derin yorum"
+  },
+  "tarot_deep_title": {
+    "az": "Geniş şərh",
+    "en": "Deeper reading",
+    "ru": "Подробное толкование",
+    "tr": "Derin yorum"
+  },
+  "tarot_deep_unlock_title": {
+    "az": "Geniş şərhi aç",
+    "en": "Unlock the deeper reading",
+    "ru": "Открой подробное толкование",
+    "tr": "Derin yorumu aç"
+  },
+  "tarot_deep_unlock_body": {
+    "az": "3 qısa video — bu oxunuşun geniş şərhi açılır.",
+    "en": "3 short videos — and this reading's deeper interpretation opens.",
+    "ru": "3 коротких видео — и откроется подробное толкование этого расклада.",
+    "tr": "3 kısa video — bu açılımın derin yorumu açılır."
+  },
+  "tarot_deep_unlock_note": {
+    "az": "Yalnız bu oxunuş üçün keçərlidir. Premium ilə bütün geniş şərhlər videosuz açılır.",
+    "en": "Valid for this reading only. With Premium every deeper reading opens without videos.",
+    "ru": "Действует только для этого расклада. С Premium все подробные толкования открываются без видео.",
+    "tr": "Yalnızca bu açılım için geçerli. Premium ile tüm derin yorumlar videosuz açılır."
+  },
+  "tarot_deep_watch": {
+    "az": "Video izlə ({n}/{total})",
+    "en": "Watch video ({n}/{total})",
+    "ru": "Смотреть видео ({n}/{total})",
+    "tr": "Video izle ({n}/{total})"
+  },
+  "tarot_deep_go_premium": {
+    "az": "Premium-a keç",
+    "en": "Go Premium",
+    "ru": "Перейти на Premium",
+    "tr": "Premium'a geç"
+  },
+  "tarot_deep_progress": {
+    "az": "{n}/{total} video izlənilib",
+    "en": "{n} of {total} videos watched",
+    "ru": "Просмотрено видео: {n} из {total}",
+    "tr": "{n}/{total} video izlendi"
+  },
+  "tarot_deep_err_no_ad": {
+    "az": "Hazırda göstəriləcək video yoxdur. Bir az sonra yenidən yoxla.",
+    "en": "No video is available right now. Try again a little later.",
+    "ru": "Сейчас нет доступного видео. Попробуй чуть позже.",
+    "tr": "Şu anda gösterilecek video yok. Biraz sonra tekrar dene."
+  },
+  "tarot_deep_err_dismissed": {
+    "az": "Video sona qədər izlənmədi, ona görə sayılmadı.",
+    "en": "The video was closed before the end, so it didn't count.",
+    "ru": "Видео закрыто до конца, поэтому не засчитано.",
+    "tr": "Video sonuna kadar izlenmedi, bu yüzden sayılmadı."
+  },
+  "tarot_deep_err_not_verified": {
+    "az": "Video hələ təsdiqlənməyib. Bir neçə saniyədən sonra bu pəncərəni yenidən aç.",
+    "en": "The video isn't confirmed yet. Reopen this in a few seconds.",
+    "ru": "Видео ещё не подтверждено. Открой это окно снова через несколько секунд.",
+    "tr": "Video henüz onaylanmadı. Birkaç saniye sonra bu pencereyi tekrar aç."
+  },
+  "tarot_deep_preparing": {
+    "az": "Geniş şərhin hələ yazılır. Bir az sonra yenidən yoxla.",
+    "en": "Your deeper reading is still being written. Try again in a moment.",
+    "ru": "Твоё подробное толкование ещё пишется. Попробуй чуть позже.",
+    "tr": "Derin yorumun hâlâ yazılıyor. Biraz sonra tekrar dene."
+  },
+  "tarot_deep_locked": {
+    "az": "Bu oxunuşun geniş şərhi hələ bağlıdır.",
+    "en": "This reading's deeper interpretation is still locked.",
+    "ru": "Подробное толкование этого расклада пока закрыто.",
+    "tr": "Bu açılımın derin yorumu henüz kilitli."
+  },
+  "tarot_deep_writing_1": {
+    "az": "Kartlarına baxıram…",
+    "en": "Looking at your cards…",
+    "ru": "Смотрю на твои карты…",
+    "tr": "Kartlarına bakıyorum…"
+  },
+  "tarot_deep_writing_2": {
+    "az": "Mövqeləri bir-birinə bağlayıram…",
+    "en": "Weaving the positions together…",
+    "ru": "Связываю позиции между собой…",
+    "tr": "Pozisyonları birbirine bağlıyorum…"
+  },
+  "tarot_deep_writing_3": {
+    "az": "Sənin üçün yazıram…",
+    "en": "Writing it for you…",
+    "ru": "Пишу для тебя…",
+    "tr": "Senin için yazıyorum…"
+  },
+  "tarot_deep_overview": {
+    "az": "Ümumi mənzərə",
+    "en": "The big picture",
+    "ru": "Общая картина",
+    "tr": "Genel tablo"
+  },
+  "tarot_deep_answer": {
+    "az": "Sualına cavab",
+    "en": "On your question",
+    "ru": "О твоём вопросе",
+    "tr": "Sorunun cevabı"
+  },
+  "tarot_deep_advice": {
+    "az": "Məsləhət",
+    "en": "Advice",
+    "ru": "Совет",
+    "tr": "Tavsiye"
+  },
+  "tarot_deep_ai_note": {
+    "az": "Bu şərh süni intellekt tərəfindən sənin kartlarına əsasən yazılıb. Onu düşünmək üçün bir işarə kimi qəbul et.",
+    "en": "This reading was written by AI from your cards. Take it as a prompt for reflection.",
+    "ru": "Это толкование написано ИИ на основе твоих карт. Воспринимай его как повод для размышлений.",
+    "tr": "Bu yorum yapay zekâ tarafından kartlarına göre yazıldı. Onu düşünmek için bir işaret olarak al."
+  }
+}

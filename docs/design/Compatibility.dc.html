@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Uyğunluq</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="center" density="50" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Uyğunluq" back="Cosmos.dc.html" action="share" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 24px">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <span style="width: 72px; height: 72px; border-radius: 36px; background: radial-gradient(circle, #2A2150, #16122B); border: 1px solid #E6C98A; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; color: #E6C98A">&#9807;&#65038;</span>
+        <span style="font-size: 13px; font-weight: 600">Sən · Əqrəb</span>
+      </div>
+      <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="{{scoreLabel}}">
+        <circle cx="48" cy="48" r="40" fill="none" stroke="#2A2347" stroke-width="5"></circle>
+        <circle cx="48" cy="48" r="40" fill="none" stroke="#E6C98A" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{dash}}" transform="rotate(-90 48 48)"></circle>
+        <text x="48" y="54" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="26" fill="#F4F0FF">{{score}}%</text>
+      </svg>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <span style="width: 72px; height: 72px; border-radius: 36px; background: radial-gradient(circle, #2A2150, #16122B); border: 1px solid #C9B8F0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; color: #C9B8F0">{{partnerGlyph}}</span>
+        <span style="font-size: 13px; font-weight: 600">{{partnerName}}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span id="pick" style="font-size: 13px; color: #A79FC2">Qarşı tərəfin bürcü</span>
+      <div role="radiogroup" aria-labelledby="pick" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{signs}}" as="s" hint-placeholder-count="12">
+          <button type="button" role="radio" aria-checked="{{s.checked}}" aria-label="{{s.name}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.glyph}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div role="tablist" aria-label="Uyğunluq növü" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 20px; background: rgba(22,18,43,0.95); border: 1px solid #221C3D">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{m.selected}}" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, #241C47 0%, #16122B 65%); border: 1px solid #2E2650">
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #A79FC2"><span>{{p.label}}</span><span style="color: #F4F0FF">{{p.value}}%</span></div>
+          <div style="height: 5px; border-radius: 3px; background: #2A2347"><div style="{{p.bar}}"></div></div>
+        </div>
+      </sc-for>
+      <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #E9E4F7">{{summary}}</p>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+
+    <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: rgba(18,15,36,0.92); border: 1px dashed rgba(230,201,138,0.5); text-decoration: none; color: #F4F0FF">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: #E6C98A; color: #0B0A1A; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"></path></svg>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+        <span style="font-size: 14px; font-weight: 600">Dostunu dəvət et</span>
+        <span style="font-size: 12px; color: #A79FC2">Real natal xəritələrlə dəqiq uyğunluq</span>
+      </span>
+    </a>
+    <p style="margin: 0; text-align: center; font-size: 11px; color: #8F87AD">Faiz simvolik və əyləncə məqsədlidir.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sign: 3, mode: 'love' };
+  }
+  renderVals() {
+    const names = ['Qoç', 'Buğa', 'Əkizlər', 'Xərçəng', 'Şir', 'Qız', 'Tərəzi', 'Əqrəb', 'Oxatan', 'Oğlaq', 'Dolça', 'Balıqlar'];
+    const glyphs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((g) => g + '︎');
+    const element = (i) => ['fire', 'earth', 'air', 'water'][i % 4];
+    const me = 7;
+    const s = this.state.sign;
+    const same = element(s) === element(me);
+    const friendly = { water: 'earth', earth: 'water', fire: 'air', air: 'fire' }[element(me)] === element(s);
+    const base = same ? 88 : friendly ? 79 : 58;
+    const shift = { love: 0, friend: 4, work: -6 }[this.state.mode];
+    const score = Math.max(30, Math.min(97, base + shift + (s % 3)));
+    const c = 2 * Math.PI * 40;
+    const labelsBy = { love: ['Emosional bağ', 'Ehtiras', 'Ünsiyyət', 'Dəyərlər'], friend: ['Etibar', 'Əyləncə', 'Ünsiyyət', 'Dəstək'], work: ['Məqsəd', 'Tempo', 'Ünsiyyət', 'Məsuliyyət'] };
+    const offsets = [6, -8, -3, 2];
+    const tab = 'height: 36px; border-radius: 18px; border: none; font: inherit; font-size: 13px; cursor: pointer; ';
+    return {
+      score,
+      scoreLabel: 'Uyğunluq ' + score + ' faiz',
+      dash: (c * score / 100).toFixed(1) + ' ' + c.toFixed(1),
+      partnerGlyph: glyphs[s],
+      partnerName: names[s],
+      summary: same ? 'Eyni elementin övladları: bir-birinizi sözsüz anlayırsınız. Diqqət — emosiyalar bəzən dalğa kimi böyüyə bilər.' : friendly ? 'Su və torpaq bir-birini qidalandırır: sən dərinlik, o isə dayaq gətirir. Səbirlə güclü bağ qurula bilər.' : 'Fərqli ritmlər həm cazibə, həm də sürtünmə yaradır. Açıq ünsiyyət bu cütlüyün açarıdır.',
+      parts: labelsBy[this.state.mode].map((label, i) => {
+        const v = Math.max(25, Math.min(98, score + offsets[i]));
+        return { label, value: v, bar: 'height: 5px; border-radius: 3px; background: linear-gradient(90deg, #B8995A, #E6C98A); width: ' + v + '%' };
+      }),
+      modes: [['love', 'Sevgi'], ['friend', 'Dostluq'], ['work', 'İş']].map(([id, label]) => {
+        const on = this.state.mode === id;
+        return { label, selected: on ? 'true' : 'false', pick: () => this.setState({ mode: id }), style: tab + (on ? 'background: #2A2347; color: #E6C98A; font-weight: 600' : 'background: transparent; color: #A79FC2') };
+      }),
+      signs: names.map((name, i) => {
+        const on = i === s;
+        return { name, glyph: glyphs[i], checked: on ? 'true' : 'false', pick: () => this.setState({ sign: i }), style: 'height: 44px; border-radius: 14px; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 20px; cursor: pointer; ' + (on ? 'background: #1F1A3A; color: #C9B8F0; border: 1.5px solid #C9B8F0' : 'background: rgba(18,15,36,0.9); color: #A79FC2; border: 1px solid #221C3D') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

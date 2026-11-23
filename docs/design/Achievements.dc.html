@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Seriya və nailiyyətlər</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="60" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Seriya və nailiyyətlər" back="Today.dc.html" action="share" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 8px 20px 24px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0">
+      <div style="width: 110px; height: 110px; border-radius: 55px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(230,201,138,0.28) 0%, rgba(230,201,138,0) 70%)">
+        <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.2 1.8 1 2.8 2 3.1C10.5 8 11 5 12 2z" fill="#E6C98A"></path><path d="M12 13c.5 1.6 2 2.2 2 4a2 2 0 0 1-4 0c0-1 .5-1.6 1-2 .1.6.4 1 1 1-.2-1.2-.3-2 0-3z" fill="#FBEFD2"></path></svg>
+      </div>
+      <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 1">13 gün</div>
+      <div style="font-size: 13px; color: #A79FC2">Ən uzun seriyan: 21 gün</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: rgba(18,15,36,0.9); border: 1px solid #221C3D">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="font-size: 11px; color: #8F87AD">{{d.label}}</span>
+            <span style="{{d.dot}}">
+              <sc-if value="{{d.done}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B0A1A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1F1A3A; padding-top: 10px">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #E9E4F7">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9B8F0" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M2 12h20"></path></svg>
+          Seriya dondurması
+        </span>
+        <span style="font-size: 13px; color: #C9B8F0">2 qalıb · bu ay</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Nişanlar</h2>
+        <span style="font-size: 13px; color: #A79FC2">5 / 12</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{badges}}" as="b" hint-placeholder-count="6">
+          <div style="{{b.card}}">
+            <span style="{{b.medal}}">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>
+            </span>
+            <span style="font-size: 12px; font-weight: 600; text-align: center; line-height: 1.25">{{b.name}}</span>
+            <span style="font-size: 11px; color: #8F87AD; text-align: center">{{b.sub}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [['B.e', true], ['Ç.a', true], ['Ç', true], ['C.a', 'freeze'], ['C', true], ['Ş', 'today'], ['B', false]];
+    const dot = 'width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; ';
+    const badges = [
+      { name: 'İlk Ay dövrü', sub: 'Qazanıldı', earned: true, icon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' },
+      { name: '7 gün ritual', sub: 'Qazanıldı', earned: true, icon: 'M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.2 1.8 1 2.8 2 3.1C10.5 8 11 5 12 2z' },
+      { name: '22 kart açılıb', sub: 'Qazanıldı', earned: true, icon: 'M8 3h11v16H8zM5 7v12a2 2 0 0 0 2 2h8' },
+      { name: '369 ustası', sub: 'Qazanıldı', earned: true, icon: 'M4 19h16M6 15l3-8 3 5 3-9 3 12' },
+      { name: 'Minnətdar ürək', sub: 'Qazanıldı', earned: true, icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' },
+      { name: '30 gün ritual', sub: '13 / 30', earned: false, icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' }
+    ];
+    return {
+      week: days.map(([label, s]) => ({
+        label,
+        done: s === true,
+        dot: dot + (s === true ? 'background: #E6C98A' : s === 'freeze' ? 'background: #3B2A6B; border: 1px solid #C9B8F0' : s === 'today' ? 'border: 1.5px dashed #E6C98A' : 'border: 1px solid #2A2347')
+      })),
+      badges: badges.map((b) => ({
+        ...b,
+        card: 'display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 18px; ' + (b.earned ? 'background: rgba(22,18,43,0.95); border: 1px solid #2E2650' : 'background: rgba(18,15,36,0.6); border: 1px dashed #2A2347; opacity: 0.75'),
+        medal: 'width: 52px; height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; ' + (b.earned ? 'background: radial-gradient(circle at 35% 30%, #FBEFD2, #E6C98A 55%, #B8995A); color: #0B0A1A; box-shadow: 0 0 18px rgba(230,201,138,0.3)' : 'background: #1F1A3A; color: #8F87AD')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

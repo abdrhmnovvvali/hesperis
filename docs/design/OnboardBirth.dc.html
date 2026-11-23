@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Doğum məlumatları</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+input::placeholder{color:#8F87AD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="40" hint-size="390px,844px"></dc-import></div>
+
+  <div style="position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 52px 24px 32px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <a href="Main.dc.html" aria-label="Geri" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: rgba(31,26,58,0.8); border: 1px solid #2A2347; color: #F4F0FF">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </a>
+      <div style="flex-grow: 1; display: flex; gap: 6px" aria-label="Addım 1 / 4">
+        <div style="flex: 1; height: 3px; border-radius: 2px; background: #E6C98A"></div>
+        <div style="flex: 1; height: 3px; border-radius: 2px; background: #2A2347"></div>
+        <div style="flex: 1; height: 3px; border-radius: 2px; background: #2A2347"></div>
+        <div style="flex: 1; height: 3px; border-radius: 2px; background: #2A2347"></div>
+      </div>
+      <span style="font-size: 12px; color: #8F87AD">1/4</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.1">Ulduzların xəritəsi<br><span style="font-style: italic; color: #E6C98A">səndən</span> başlayır</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #A79FC2">Doğum vaxtı və yeri Ay və Yüksələn bürcünü dəqiq hesablamağa kömək edir.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="name" style="font-size: 13px; color: #A79FC2">Sənə necə müraciət edək?</label>
+      <input id="name" type="text" value="Nərmin" style="height: 52px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.9); color: #F4F0FF; padding: 0 16px; font: inherit; font-size: 16px">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span id="dob" style="font-size: 13px; color: #A79FC2">Doğum tarixi</span>
+        <span style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: #1F1A3A; font-size: 12px; color: #E6C98A"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px">&#9807;&#65038;</span>Günəş: Əqrəb</span>
+      </div>
+      <div role="group" aria-labelledby="dob" style="position: relative; display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; height: 150px; border-radius: 18px; background: rgba(22,18,43,0.9); border: 1px solid #2A2347; overflow: hidden">
+        <div aria-hidden="true" style="position: absolute; left: 10px; right: 10px; top: 53px; height: 44px; border-radius: 12px; background: #1F1A3A; border: 1px solid rgba(230,201,138,0.4)"></div>
+        <sc-for list="{{wheels}}" as="w" hint-placeholder-count="3">
+          <div style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+            <sc-for list="{{w.items}}" as="it" hint-placeholder-count="5">
+              <span style="{{it.style}}">{{it.text}}</span>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="time" style="font-size: 13px; color: #A79FC2">Doğum saatı</label>
+        <div style="position: relative">
+          <input id="time" type="text" value="06:40" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.9); color: #F4F0FF; padding: 0 16px 0 44px; font: inherit; font-size: 16px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F87AD" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px; top: 17px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="place" style="font-size: 13px; color: #A79FC2">Doğum yeri</label>
+        <div style="position: relative">
+          <input id="place" type="text" value="Bakı" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.9); color: #F4F0FF; padding: 0 16px 0 44px; font: inherit; font-size: 16px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F87AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 16px; top: 17px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+        </div>
+      </div>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #A79FC2; min-height: 44px; margin-top: -6px">
+      <input type="checkbox" style="width: 20px; height: 20px; accent-color: #E6C98A">
+      Doğum saatımı bilmirəm — günortanı götür
+    </label>
+
+    <div style="flex-grow: 1"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #8F87AD">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        Məlumatların şifrələnir və heç kimlə paylaşılmır
+      </div>
+      <a href="OnboardInterests.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #E6C98A; color: #0B0A1A; font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: 0 10px 30px rgba(230,201,138,0.25)">Davam et</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const col = (values) => ({
+      items: values.map((text, i) => {
+        const d = Math.abs(i - 2);
+        const style = 'height: ' + (d === 0 ? 44 : 26) + 'px; display: flex; align-items: center; font-size: ' + (d === 0 ? 18 : 15) + 'px; ' +
+          (d === 0 ? 'color: #F4F0FF; font-weight: 600' : 'color: #8F87AD; opacity: ' + (d === 1 ? 0.8 : 0.4));
+        return { text, style };
+      })
+    });
+    return {
+      wheels: [
+        col(['12', '13', '14', '15', '16']),
+        col(['sentyabr', 'oktyabr', 'noyabr', 'dekabr', 'yanvar']),
+        col(['1995', '1996', '1997', '1998', '1999'])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

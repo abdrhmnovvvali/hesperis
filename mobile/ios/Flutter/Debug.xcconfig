@@ -1,0 +1,5 @@
+#include "Generated.xcconfig"
+
+// Google Sign-In (iOS): reversed iOS OAuth client id, used as the URL scheme
+// in Info.plist (CFBundleURLTypes). Must match Configs.googleIosClientId.
+GOOGLE_REVERSED_CLIENT_ID=com.googleusercontent.apps.884752023506-ujhtehbgfjdt3pfv4cdmgrdnssinlnii

@@ -1,0 +1,220 @@
+// Hesperis API data model. Journal content never reaches the server
+// (see docs/BACKEND_VS_APP.md); only account, profile and shared content.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// An account. Starts anonymous (device), can later be linked to Apple/Google.
+model User {
+  id                   String                @id @default(uuid()) @db.Uuid
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  /// Install that created the anonymous account (for support/debugging).
+  deviceId             String?
+  profile              Profile?
+  sessions             Session[]
+  entitlement          Entitlement?
+  identities           AuthIdentity[]
+  devices              PushDevice[]
+  notificationSettings NotificationSettings?
+  tarotReadings        TarotReading[]
+  adRewards            AdReward[]
+}
+
+enum DevicePlatform {
+  ios
+  android
+}
+
+/// One install's FCM registration token. Tokens rotate; the app re-registers
+/// on launch and on refresh. Moving to another account reassigns the row.
+model PushDevice {
+  id        String         @id @default(uuid()) @db.Uuid
+  userId    String         @db.Uuid
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String         @unique
+  platform  DevicePlatform
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([userId])
+}
+
+/// What to push and when, in the user's own time zone.
+model NotificationSettings {
+  userId        String    @id @db.Uuid
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  morning       Boolean   @default(true)
+  /// "HH:mm" local time.
+  morningTime   String    @default("08:30")
+  evening       Boolean   @default(true)
+  eveningTime   String    @default("21:30")
+  /// New / Full Moon (sent at the morning time).
+  moon          Boolean   @default(true)
+  /// Mercury / Venus / Mars stations (sent at the morning time).
+  retrograde    Boolean   @default(false)
+  /// IANA zone of the device.
+  timezone      String    @default("UTC")
+  language      String    @default("az")
+  /// Local dates already handled, so each push goes out once per day.
+  lastMorningOn DateTime? @db.Date
+  lastEveningOn DateTime? @db.Date
+  lastEventsOn  DateTime? @db.Date
+  updatedAt     DateTime  @updatedAt
+}
+
+enum AuthProvider {
+  apple
+  google
+}
+
+/// An Apple or Google account linked to a User. Signing in with it on any
+/// device returns that User (profile + premium). One per provider per user.
+model AuthIdentity {
+  id                String       @id @default(uuid()) @db.Uuid
+  userId            String       @db.Uuid
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider          AuthProvider
+  /// The provider's stable user id (`sub` claim).
+  subject           String
+  /// For display only; Apple may give a private relay address or none.
+  email             String?
+  /// Apple refresh token, kept only to revoke access when the account is
+  /// deleted or unlinked (App Store guideline 5.1.1(v)).
+  appleRefreshToken String?
+  createdAt         DateTime     @default(now())
+
+  @@unique([provider, subject])
+  @@unique([userId, provider])
+}
+
+/// Birth data and preferences collected in onboarding.
+model Profile {
+  userId       String   @id @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  /// Calendar date only.
+  birthDate    DateTime @db.Date
+  /// "HH:mm" local time; null when unknown.
+  birthTime    String?
+  birthPlace   String?
+  latitude     Float?
+  longitude    Float?
+  /// IANA zone, e.g. "Asia/Baku".
+  timezone     String?
+  interests    String[]
+  relationship String?
+  language     String   @default("az")
+  updatedAt    DateTime @updatedAt
+}
+
+/// One refresh token. Only its SHA-256 hash is stored. Rotating a token
+/// keeps the familyId; presenting a revoked token revokes the whole family.
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  familyId  String    @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  userAgent String?
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+/// Premium access, written by the RevenueCat webhook (not yet wired).
+model Entitlement {
+  userId    String    @id @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  premium   Boolean   @default(false)
+  expiresAt DateTime?
+  source    String?
+  updatedAt DateTime  @updatedAt
+}
+
+/// Generated horoscope, cached per sign + period + start date + language.
+model HoroscopeReading {
+  id          String   @id @default(uuid()) @db.Uuid
+  sign        String
+  period      String
+  periodStart DateTime @db.Date
+  language    String
+  payload     Json
+  /// Which generator produced it ("sample", later "ai:<model>").
+  generator   String
+  createdAt   DateTime @default(now())
+
+  @@unique([sign, period, periodStart, language])
+}
+
+/// Birth-place gazetteer imported from GeoNames cities1000 (CC BY 4.0)
+/// by `npm run places:import`.
+model Place {
+  /// GeoNames id.
+  id         Int      @id
+  name       String
+  /// Latin and Cyrillic alternate names ("Bakı", "Баку", ...).
+  aliases    String[]
+  /// Normalized names joined as "|baku|baki|баку|" for prefix search.
+  search     String
+  country    String   @db.Char(2)
+  admin1     String?
+  latitude   Float
+  longitude  Float
+  /// IANA zone, e.g. "Asia/Baku".
+  timezone   String
+  population Int
+
+  @@index([population(sort: Desc)])
+  @@index([search(ops: raw("gin_trgm_ops"))], type: Gin, map: "Place_search_trgm_idx")
+}
+
+/// A drawn spread. Its deep (AI) interpretation opens for Premium users or
+/// after 3 rewarded videos watched for this reading.
+model TarotReading {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @db.Uuid
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// "ppf" | "mbs" | "love" | "career"
+  spread     String
+  /// [{ id: "major_00" | "cups_01" ..., reversed: boolean }] in position order.
+  cards      Json
+  question   String?
+  language   String
+  /// "premium" | "ads"; null while locked.
+  unlockedBy String?
+  unlockedAt DateTime?
+  /// The AI interpretation, written once.
+  deep       Json?
+  createdAt  DateTime   @default(now())
+  rewards    AdReward[]
+
+  @@index([userId, createdAt])
+}
+
+/// One rewarded video the ad network confirmed (server-side verification).
+model AdReward {
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @db.Uuid
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  readingId     String?       @db.Uuid
+  reading       TarotReading? @relation(fields: [readingId], references: [id], onDelete: SetNull)
+  /// The network's id for the view; a replayed callback is ignored.
+  transactionId String        @unique
+  /// "admob" | "dev"
+  source        String
+  createdAt     DateTime      @default(now())
+
+  @@index([readingId])
+}

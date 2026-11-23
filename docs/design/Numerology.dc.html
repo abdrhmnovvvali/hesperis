@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Numerologiya</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="50" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Numerologiya" back="Cosmos.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 24px">
+    <div style="display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: 24px; background: linear-gradient(160deg, #241C47 0%, #16122B 65%); border: 1px solid #2E2650">
+      <div style="width: 92px; height: 92px; flex-shrink: 0; border-radius: 46px; border: 1px solid rgba(230,201,138,0.6); background: radial-gradient(circle, rgba(230,201,138,0.22), rgba(230,201,138,0) 70%); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 56px; color: #E6C98A; line-height: 1">6</div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #E6C98A">Həyat yolu rəqəmi</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.1">Qayğıkeş, şəfaverən</span>
+        <span style="font-size: 12px; color: #A79FC2; font-variant-numeric: tabular-nums">1+4+1+1+1+9+9+7 = 33 → 3+3 = 6</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{nums}}" as="n" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 18px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D">
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: #E6C98A; line-height: 1">{{n.value}}</span>
+          <span style="font-size: 12px; font-weight: 600">{{n.label}}</span>
+          <span style="font-size: 11px; color: #A79FC2; line-height: 1.35">{{n.sub}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Güclü tərəflərin</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{traits}}" as="t" hint-placeholder-count="4"><span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #1F1A3A; color: #C9B8F0; font-size: 12px; display: flex; align-items: center">{{t}}</span></sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 22px">Mələk rəqəmləri</h2>
+        <span style="font-size: 12px; color: #8F87AD">Hansını görürsən?</span>
+      </div>
+      <div role="radiogroup" aria-label="Mələk rəqəmi" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{angels}}" as="a" hint-placeholder-count="8">
+          <button type="button" role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="{{a.style}}">{{a.n}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #1F1A3A; padding-top: 10px">
+        <span style="font-size: 14px; font-weight: 600; color: #E6C98A">{{angelTitle}}</span>
+        <span style="font-size: 13px; line-height: 1.5; color: #E9E4F7">{{angelText}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { angel: '444' };
+  }
+  renderVals() {
+    const meanings = {
+      '111': ['Yeni başlanğıclar', 'Fikirlərin sürətlə reallığa çevrilir. Bu gün niyyətini aydın yaz.'],
+      '222': ['Balans və ahəng', 'Münasibətlərdə səbir və əməkdaşlıq vaxtıdır.'],
+      '333': ['Böyümə və yaradıcılıq', 'Özünü ifadə et — ilham yanındadır.'],
+      '444': ['Sabitlik və qoruma', 'Düzgün yoldasan. Qurduğun təməl möhkəmdir, davam et.'],
+      '555': ['Dəyişim', 'Köhnə nəyisə buraxmaq yeniyə yer açır.'],
+      '777': ['Ruhani refleksiya', 'Daxili səsini dinlə; cavab içindədir.'],
+      '888': ['Bolluq', 'Səyinin bəhrəsi yaxınlaşır — qəbul etməyə açıq ol.'],
+      '999': ['Tamamlanma', 'Bir fəsil bağlanır, yenisi üçün hazırlaş.']
+    };
+    const a = this.state.angel;
+    const chip = 'height: 42px; border-radius: 14px; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 19px; cursor: pointer; ';
+    return {
+      nums: [
+        { value: '8', label: 'Şəxsi il', sub: '2026 · güc və nailiyyət' },
+        { value: '5', label: 'Doğum günü', sub: 'Azadlıq, maraq' },
+        { value: '7', label: 'Şəxsi gün', sub: 'Daxili səs, sükut' }
+      ],
+      traits: ['Empatiya', 'Məsuliyyət', 'Estetik duyğu', 'Qoruyuculuq'],
+      angelTitle: a + ' · ' + meanings[a][0],
+      angelText: meanings[a][1],
+      angels: Object.keys(meanings).map((n) => {
+        const on = n === a;
+        return { n, checked: on ? 'true' : 'false', pick: () => this.setState({ angel: n }), style: chip + (on ? 'background: #1F1A3A; color: #E6C98A; border: 1.5px solid #E6C98A' : 'background: transparent; color: #C9B8F0; border: 1px solid #2A2347') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

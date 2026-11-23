@@ -1,0 +1,920 @@
+{
+  "me_guest": {
+    "az": "Qonaq",
+    "en": "Guest",
+    "ru": "Гость",
+    "tr": "Misafir"
+  },
+  "me_settings_title": {
+    "az": "Tənzimləmələr",
+    "en": "Settings",
+    "ru": "Настройки",
+    "tr": "Ayarlar"
+  },
+  "me_mood_title": {
+    "az": "Əhvalın və Ay",
+    "en": "Your mood & the Moon",
+    "ru": "Настроение и Луна",
+    "tr": "Ruh halın ve Ay"
+  },
+  "me_mood_last7": {
+    "az": "Son 7 gün",
+    "en": "Last 7 days",
+    "ru": "Последние 7 дней",
+    "tr": "Son 7 gün"
+  },
+  "me_mood_chart_a11y": {
+    "az": "Son 7 günün əhval qrafiki",
+    "en": "Mood chart for the last 7 days",
+    "ru": "График настроения за 7 дней",
+    "tr": "Son 7 günün ruh hali grafiği"
+  },
+  "me_insight_empty": {
+    "az": "Əhvalını qeyd etdikcə burada Ay ilə əlaqəni görəcəksən.",
+    "en": "Log your mood and you'll see its link with the Moon here.",
+    "ru": "Отмечай настроение — здесь появится его связь с Луной.",
+    "tr": "Ruh halını kaydettikçe burada Ay ile bağını göreceksin."
+  },
+  "me_insight_rising_waxing": {
+    "az": "Ay böyüdükcə enerjin də artır — {days} gündür yüksəlişdəsən.",
+    "en": "As the Moon grows, so does your energy — rising for {days} days.",
+    "ru": "Луна растёт, и твоя энергия тоже — подъём уже {days} дн.",
+    "tr": "Ay büyüdükçe enerjin de artıyor — {days} gündür yükseliştesin."
+  },
+  "me_insight_rising_waning": {
+    "az": "Ay azalsa da, enerjin {days} gündür artır.",
+    "en": "The Moon is waning, yet your energy has risen for {days} days.",
+    "ru": "Луна убывает, но твоя энергия растёт уже {days} дн.",
+    "tr": "Ay küçülse de enerjin {days} gündür artıyor."
+  },
+  "me_insight_falling": {
+    "az": "Enerjin {days} gündür enir — özünə qarşı yumşaq ol.",
+    "en": "Your energy has dipped for {days} days — be gentle with yourself.",
+    "ru": "Энергия снижается уже {days} дн. — будь бережна к себе.",
+    "tr": "Enerjin {days} gündür düşüyor — kendine nazik ol."
+  },
+  "me_insight_steady": {
+    "az": "Bu həftə enerjin sabitdir — orta hesabla {avg}/10.",
+    "en": "Your energy is steady this week — {avg}/10 on average.",
+    "ru": "На этой неделе энергия ровная — в среднем {avg}/10.",
+    "tr": "Bu hafta enerjin dengeli — ortalama {avg}/10."
+  },
+  "me_shadow_title": {
+    "az": "Shadow work",
+    "en": "Shadow work",
+    "ru": "Работа с тенью",
+    "tr": "Gölge çalışması"
+  },
+  "me_shadow_progress": {
+    "az": "Mövzu {n} / {total} · {topic}",
+    "en": "Topic {n} / {total} · {topic}",
+    "ru": "Тема {n} / {total} · {topic}",
+    "tr": "Konu {n} / {total} · {topic}"
+  },
+  "me_shadow_all_done": {
+    "az": "Bütün mövzular tamamlandı",
+    "en": "All topics complete",
+    "ru": "Все темы пройдены",
+    "tr": "Tüm konular tamamlandı"
+  },
+  "me_tests_title": {
+    "az": "Testlər",
+    "en": "Tests",
+    "ru": "Тесты",
+    "tr": "Testler"
+  },
+  "me_tests_new": {
+    "az": "Sevgi dili · yeni",
+    "en": "Love language · new",
+    "ru": "Язык любви · новое",
+    "tr": "Sevgi dili · yeni"
+  },
+  "me_tests_result": {
+    "az": "Sevgi dili · {result}",
+    "en": "Love language · {result}",
+    "ru": "Язык любви · {result}",
+    "tr": "Sevgi dili · {result}"
+  },
+  "me_journal_title": {
+    "az": "Jurnalım",
+    "en": "My journal",
+    "ru": "Мой дневник",
+    "tr": "Günlüğüm"
+  },
+  "me_journal_private": {
+    "az": "Yalnız səninlə",
+    "en": "Only with you",
+    "ru": "Только для тебя",
+    "tr": "Sadece seninle"
+  },
+  "me_filter_all": {
+    "az": "Hamısı",
+    "en": "All",
+    "ru": "Все",
+    "tr": "Tümü"
+  },
+  "me_type_daily": {
+    "az": "Gündəlik",
+    "en": "Daily",
+    "ru": "Дневник",
+    "tr": "Günlük"
+  },
+  "me_type_gratitude": {
+    "az": "Minnətdarlıq",
+    "en": "Gratitude",
+    "ru": "Благодарность",
+    "tr": "Şükran"
+  },
+  "me_type_dream": {
+    "az": "Yuxu",
+    "en": "Dream",
+    "ru": "Сон",
+    "tr": "Rüya"
+  },
+  "me_type_shadow": {
+    "az": "Shadow",
+    "en": "Shadow",
+    "ru": "Тень",
+    "tr": "Gölge"
+  },
+  "me_type_intention": {
+    "az": "Niyyət",
+    "en": "Intention",
+    "ru": "Намерение",
+    "tr": "Niyet"
+  },
+  "me_type_tarot": {
+    "az": "Tarot",
+    "en": "Tarot",
+    "ru": "Таро",
+    "tr": "Tarot"
+  },
+  "me_journal_empty_title": {
+    "az": "Hələ qeyd yoxdur",
+    "en": "No entries yet",
+    "ru": "Записей пока нет",
+    "tr": "Henüz kayıt yok"
+  },
+  "me_journal_empty_body": {
+    "az": "İlk fikrini yaz — burada yalnız sən oxuyacaqsan.",
+    "en": "Write your first thought — only you will read it here.",
+    "ru": "Запиши первую мысль — здесь её прочтёшь только ты.",
+    "tr": "İlk düşünceni yaz — burada yalnızca sen okuyacaksın."
+  },
+  "me_new_entry": {
+    "az": "Yeni qeyd",
+    "en": "New entry",
+    "ru": "Новая запись",
+    "tr": "Yeni kayıt"
+  },
+  "me_entry_title": {
+    "az": "Qeyd",
+    "en": "Entry",
+    "ru": "Запись",
+    "tr": "Kayıt"
+  },
+  "me_today": {
+    "az": "Bu gün",
+    "en": "Today",
+    "ru": "Сегодня",
+    "tr": "Bugün"
+  },
+  "me_yesterday": {
+    "az": "Dünən",
+    "en": "Yesterday",
+    "ru": "Вчера",
+    "tr": "Dün"
+  },
+  "me_month_1": {
+    "az": "yan",
+    "en": "Jan",
+    "ru": "янв",
+    "tr": "Oca"
+  },
+  "me_month_2": {
+    "az": "fev",
+    "en": "Feb",
+    "ru": "фев",
+    "tr": "Şub"
+  },
+  "me_month_3": {
+    "az": "mar",
+    "en": "Mar",
+    "ru": "мар",
+    "tr": "Mar"
+  },
+  "me_month_4": {
+    "az": "apr",
+    "en": "Apr",
+    "ru": "апр",
+    "tr": "Nis"
+  },
+  "me_month_5": {
+    "az": "may",
+    "en": "May",
+    "ru": "мая",
+    "tr": "May"
+  },
+  "me_month_6": {
+    "az": "iyn",
+    "en": "Jun",
+    "ru": "июн",
+    "tr": "Haz"
+  },
+  "me_month_7": {
+    "az": "iyl",
+    "en": "Jul",
+    "ru": "июл",
+    "tr": "Tem"
+  },
+  "me_month_8": {
+    "az": "avq",
+    "en": "Aug",
+    "ru": "авг",
+    "tr": "Ağu"
+  },
+  "me_month_9": {
+    "az": "sen",
+    "en": "Sep",
+    "ru": "сен",
+    "tr": "Eyl"
+  },
+  "me_month_10": {
+    "az": "okt",
+    "en": "Oct",
+    "ru": "окт",
+    "tr": "Eki"
+  },
+  "me_month_11": {
+    "az": "noy",
+    "en": "Nov",
+    "ru": "ноя",
+    "tr": "Kas"
+  },
+  "me_month_12": {
+    "az": "dek",
+    "en": "Dec",
+    "ru": "дек",
+    "tr": "Ara"
+  },
+  "me_wd_1": {
+    "az": "B.e",
+    "en": "Mo",
+    "ru": "Пн",
+    "tr": "Pzt"
+  },
+  "me_wd_2": {
+    "az": "Ç.a",
+    "en": "Tu",
+    "ru": "Вт",
+    "tr": "Sal"
+  },
+  "me_wd_3": {
+    "az": "Ç",
+    "en": "We",
+    "ru": "Ср",
+    "tr": "Çar"
+  },
+  "me_wd_4": {
+    "az": "C.a",
+    "en": "Th",
+    "ru": "Чт",
+    "tr": "Per"
+  },
+  "me_wd_5": {
+    "az": "C",
+    "en": "Fr",
+    "ru": "Пт",
+    "tr": "Cum"
+  },
+  "me_wd_6": {
+    "az": "Ş",
+    "en": "Sa",
+    "ru": "Сб",
+    "tr": "Cmt"
+  },
+  "me_wd_7": {
+    "az": "B",
+    "en": "Su",
+    "ru": "Вс",
+    "tr": "Paz"
+  },
+  "me_phase_new_moon": {
+    "az": "Yeni Ay",
+    "en": "New Moon",
+    "ru": "Новолуние",
+    "tr": "Yeni Ay"
+  },
+  "me_phase_waxing_crescent": {
+    "az": "Böyüyən aypara",
+    "en": "Waxing crescent",
+    "ru": "Растущий серп",
+    "tr": "Büyüyen hilal"
+  },
+  "me_phase_first_quarter": {
+    "az": "İlk rüb",
+    "en": "First quarter",
+    "ru": "Первая четверть",
+    "tr": "İlk dördün"
+  },
+  "me_phase_waxing_gibbous": {
+    "az": "Böyüyən Ay",
+    "en": "Waxing Moon",
+    "ru": "Растущая Луна",
+    "tr": "Büyüyen Ay"
+  },
+  "me_phase_full_moon": {
+    "az": "Tam Ay",
+    "en": "Full Moon",
+    "ru": "Полнолуние",
+    "tr": "Dolunay"
+  },
+  "me_phase_waning_gibbous": {
+    "az": "Azalan Ay",
+    "en": "Waning Moon",
+    "ru": "Убывающая Луна",
+    "tr": "Küçülen Ay"
+  },
+  "me_phase_last_quarter": {
+    "az": "Son rüb",
+    "en": "Last quarter",
+    "ru": "Последняя четверть",
+    "tr": "Son dördün"
+  },
+  "me_phase_waning_crescent": {
+    "az": "Azalan aypara",
+    "en": "Waning crescent",
+    "ru": "Убывающий серп",
+    "tr": "Küçülen hilal"
+  },
+  "me_editor_types_a11y": {
+    "az": "Qeyd növü",
+    "en": "Entry type",
+    "ru": "Тип записи",
+    "tr": "Kayıt türü"
+  },
+  "me_card_chip": {
+    "az": "Kart: {name}",
+    "en": "Card: {name}",
+    "ru": "Карта: {name}",
+    "tr": "Kart: {name}"
+  },
+  "me_prompt_daily": {
+    "az": "Bu gün sənə nə öyrətdi?",
+    "en": "What did today teach you?",
+    "ru": "Чему тебя научил этот день?",
+    "tr": "Bugün sana ne öğretti?"
+  },
+  "me_prompt_gratitude": {
+    "az": "Nəyə görə minnətdarsan?",
+    "en": "What are you grateful for?",
+    "ru": "За что ты благодарна?",
+    "tr": "Neye minnettarsın?"
+  },
+  "me_prompt_dream": {
+    "az": "Bu gecə nə gördün?",
+    "en": "What did you see tonight?",
+    "ru": "Что тебе приснилось?",
+    "tr": "Bu gece ne gördün?"
+  },
+  "me_prompt_shadow": {
+    "az": "Səni nə tətikləyir?",
+    "en": "What triggers you?",
+    "ru": "Что тебя задевает?",
+    "tr": "Seni ne tetikliyor?"
+  },
+  "me_prompt_intention": {
+    "az": "Bu Ay dövründə nəyi böyütmək istəyirsən?",
+    "en": "What do you want to grow this lunar cycle?",
+    "ru": "Что ты хочешь взрастить в этом лунном цикле?",
+    "tr": "Bu Ay döngüsünde neyi büyütmek istiyorsun?"
+  },
+  "me_prompt_tarot": {
+    "az": "Kart sənə nə pıçıldadı?",
+    "en": "What did the card whisper to you?",
+    "ru": "Что прошептала тебе карта?",
+    "tr": "Kart sana ne fısıldadı?"
+  },
+  "me_placeholder_daily": {
+    "az": "Fikirlərini sərbəst yaz…",
+    "en": "Write freely…",
+    "ru": "Пиши свободно…",
+    "tr": "Özgürce yaz…"
+  },
+  "me_placeholder_gratitude": {
+    "az": "1. …\n2. …\n3. …",
+    "en": "1. …\n2. …\n3. …",
+    "ru": "1. …\n2. …\n3. …",
+    "tr": "1. …\n2. …\n3. …"
+  },
+  "me_placeholder_dream": {
+    "az": "Yadında qalan rənglər, yerlər, insanlar…",
+    "en": "Colours, places, people you remember…",
+    "ru": "Цвета, места, люди, что запомнились…",
+    "tr": "Aklında kalan renkler, yerler, insanlar…"
+  },
+  "me_placeholder_shadow": {
+    "az": "Dürüst ol — burada heç kim oxumur…",
+    "en": "Be honest — no one else reads this…",
+    "ru": "Будь честна — здесь никто не читает…",
+    "tr": "Dürüst ol — burayı kimse okumuyor…"
+  },
+  "me_placeholder_intention": {
+    "az": "Mən …",
+    "en": "I …",
+    "ru": "Я …",
+    "tr": "Ben …"
+  },
+  "me_placeholder_tarot": {
+    "az": "Kartın simvolları, hisslərin, ilk fikrin…",
+    "en": "The card's symbols, your feelings, first thoughts…",
+    "ru": "Символы карты, твои чувства, первая мысль…",
+    "tr": "Kartın sembolleri, hislerin, ilk düşüncen…"
+  },
+  "me_title_hint": {
+    "az": "Başlıq (istəyə bağlı)",
+    "en": "Title (optional)",
+    "ru": "Заголовок (необязательно)",
+    "tr": "Başlık (isteğe bağlı)"
+  },
+  "me_body_a11y": {
+    "az": "Qeyd mətni",
+    "en": "Entry text",
+    "ru": "Текст записи",
+    "tr": "Kayıt metni"
+  },
+  "me_dream_helper": {
+    "az": "Simvolları yoz: {symbols}",
+    "en": "Interpret symbols: {symbols}",
+    "ru": "Толковать символы: {symbols}",
+    "tr": "Sembolleri yorumla: {symbols}"
+  },
+  "me_dream_helper_empty": {
+    "az": "Yuxu simvollarını yoz",
+    "en": "Interpret dream symbols",
+    "ru": "Толковать символы сна",
+    "tr": "Rüya sembollerini yorumla"
+  },
+  "me_entertainment": {
+    "az": "əyləncə",
+    "en": "for fun",
+    "ru": "для развлечения",
+    "tr": "eğlence"
+  },
+  "me_mood": {
+    "az": "Əhval",
+    "en": "Mood",
+    "ru": "Настроение",
+    "tr": "Ruh hali"
+  },
+  "me_mood_0": {
+    "az": "Ağır",
+    "en": "Heavy",
+    "ru": "Тяжело",
+    "tr": "Ağır"
+  },
+  "me_mood_1": {
+    "az": "Yorğun",
+    "en": "Tired",
+    "ru": "Устало",
+    "tr": "Yorgun"
+  },
+  "me_mood_2": {
+    "az": "Sakit",
+    "en": "Calm",
+    "ru": "Спокойно",
+    "tr": "Sakin"
+  },
+  "me_mood_3": {
+    "az": "Yaxşı",
+    "en": "Good",
+    "ru": "Хорошо",
+    "tr": "İyi"
+  },
+  "me_mood_4": {
+    "az": "Parlaq",
+    "en": "Bright",
+    "ru": "Ярко",
+    "tr": "Parlak"
+  },
+  "me_save": {
+    "az": "Saxla",
+    "en": "Save",
+    "ru": "Сохранить",
+    "tr": "Kaydet"
+  },
+  "me_delete": {
+    "az": "Sil",
+    "en": "Delete",
+    "ru": "Удалить",
+    "tr": "Sil"
+  },
+  "me_more": {
+    "az": "Daha çox",
+    "en": "More",
+    "ru": "Ещё",
+    "tr": "Daha fazla"
+  },
+  "me_cancel": {
+    "az": "Ləğv et",
+    "en": "Cancel",
+    "ru": "Отмена",
+    "tr": "İptal"
+  },
+  "me_delete_entry_title": {
+    "az": "Qeyd silinsin?",
+    "en": "Delete this entry?",
+    "ru": "Удалить запись?",
+    "tr": "Kayıt silinsin mi?"
+  },
+  "me_delete_entry_body": {
+    "az": "Bu qeyd həmişəlik silinəcək.",
+    "en": "This entry will be deleted permanently.",
+    "ru": "Запись будет удалена навсегда.",
+    "tr": "Bu kayıt kalıcı olarak silinecek."
+  },
+  "me_discard_title": {
+    "az": "Dəyişikliklər saxlanmasın?",
+    "en": "Discard changes?",
+    "ru": "Не сохранять изменения?",
+    "tr": "Değişiklikler kaydedilmesin mi?"
+  },
+  "me_discard_body": {
+    "az": "Yazdıqların itəcək.",
+    "en": "What you wrote will be lost.",
+    "ru": "Написанное будет потеряно.",
+    "tr": "Yazdıkların kaybolacak."
+  },
+  "me_discard": {
+    "az": "Çıx",
+    "en": "Discard",
+    "ru": "Выйти",
+    "tr": "Çık"
+  },
+  "me_keep_editing": {
+    "az": "Yazmağa davam et",
+    "en": "Keep writing",
+    "ru": "Продолжить",
+    "tr": "Yazmaya devam et"
+  },
+  "me_entry_not_found": {
+    "az": "Qeyd tapılmadı",
+    "en": "Entry not found",
+    "ru": "Запись не найдена",
+    "tr": "Kayıt bulunamadı"
+  },
+  "me_shadow_topic_eyebrow": {
+    "az": "Mövzu {n} / {total}",
+    "en": "Topic {n} / {total}",
+    "ru": "Тема {n} / {total}",
+    "tr": "Konu {n} / {total}"
+  },
+  "me_shadow_question": {
+    "az": "{topic} · sual {n}/{total}",
+    "en": "{topic} · question {n}/{total}",
+    "ru": "{topic} · вопрос {n}/{total}",
+    "tr": "{topic} · soru {n}/{total}"
+  },
+  "me_shadow_deeper": {
+    "az": "Daha dərin →",
+    "en": "Go deeper →",
+    "ru": "Глубже →",
+    "tr": "Daha derine →"
+  },
+  "me_shadow_answer_label": {
+    "az": "Cavabın — tələsmə, mühakimə etmə",
+    "en": "Your answer — don't rush, don't judge",
+    "ru": "Твой ответ — не спеши, не суди",
+    "tr": "Cevabın — acele etme, yargılama"
+  },
+  "me_shadow_answer_hint": {
+    "az": "Ağlına gələni olduğu kimi yaz…",
+    "en": "Write whatever comes, as it is…",
+    "ru": "Пиши всё, что приходит, как есть…",
+    "tr": "Aklına geleni olduğu gibi yaz…"
+  },
+  "me_shadow_support": {
+    "az": "Ağır gəlirsə, dayanmaq da bir addımdır. Dəstəyə ehtiyacın varsa:",
+    "en": "If it feels heavy, pausing is a step too. If you need support:",
+    "ru": "Если тяжело, остановиться — тоже шаг. Если нужна поддержка:",
+    "tr": "Ağır geliyorsa, durmak da bir adımdır. Desteğe ihtiyacın varsa:"
+  },
+  "me_shadow_support_link": {
+    "az": "kömək mənbələrinə bax",
+    "en": "see help resources",
+    "ru": "смотри ресурсы помощи",
+    "tr": "yardım kaynaklarına bak"
+  },
+  "me_shadow_help_soon": {
+    "az": "Kömək mənbələri tezliklə əlavə olunacaq. Təhlükədəsənsə, yerli təcili yardım xidmətinə müraciət et.",
+    "en": "Help resources are coming soon. If you are in danger, contact your local emergency services.",
+    "ru": "Ресурсы помощи скоро появятся. Если ты в опасности, обратись в местную экстренную службу.",
+    "tr": "Yardım kaynakları yakında eklenecek. Tehlikedeysen yerel acil servisle iletişime geç."
+  },
+  "me_shadow_later": {
+    "az": "Sonra davam et",
+    "en": "Continue later",
+    "ru": "Продолжить позже",
+    "tr": "Sonra devam et"
+  },
+  "me_shadow_locked": {
+    "az": "Bu mövzu əvvəlkini bitirdikdən sonra açılır",
+    "en": "This topic opens after you finish the previous one",
+    "ru": "Тема откроется после предыдущей",
+    "tr": "Bu konu öncekini bitirince açılır"
+  },
+  "me_shadow_done_a11y": {
+    "az": "tamamlanıb",
+    "en": "completed",
+    "ru": "пройдено",
+    "tr": "tamamlandı"
+  },
+  "me_shadow_current_a11y": {
+    "az": "indiki mövzu",
+    "en": "current topic",
+    "ru": "текущая тема",
+    "tr": "şu anki konu"
+  },
+  "me_shadow_locked_a11y": {
+    "az": "kilidli",
+    "en": "locked",
+    "ru": "закрыто",
+    "tr": "kilitli"
+  },
+  "me_shadow_topics_a11y": {
+    "az": "Mövzular",
+    "en": "Topics",
+    "ru": "Темы",
+    "tr": "Konular"
+  },
+  "me_shadow_saved": {
+    "az": "Cavabın saxlanıldı",
+    "en": "Your answer was saved",
+    "ru": "Ответ сохранён",
+    "tr": "Cevabın kaydedildi"
+  },
+  "me_test_eyebrow": {
+    "az": "Şəxsiyyət testi",
+    "en": "Personality test",
+    "ru": "Тест личности",
+    "tr": "Kişilik testi"
+  },
+  "me_test_title": {
+    "az": "Sevgi dilin",
+    "en": "Your love language",
+    "ru": "Твой язык любви",
+    "tr": "Sevgi dilin"
+  },
+  "me_test_progress": {
+    "az": "Sual {n} / {total}",
+    "en": "Question {n} / {total}",
+    "ru": "Вопрос {n} / {total}",
+    "tr": "Soru {n} / {total}"
+  },
+  "me_test_time_left": {
+    "az": "~{min} dəq qalıb",
+    "en": "~{min} min left",
+    "ru": "осталось ~{min} мин",
+    "tr": "~{min} dk kaldı"
+  },
+  "me_test_answers_a11y": {
+    "az": "Cavablar",
+    "en": "Answers",
+    "ru": "Ответы",
+    "tr": "Cevaplar"
+  },
+  "me_test_prev": {
+    "az": "Əvvəlki sual",
+    "en": "Previous question",
+    "ru": "Предыдущий вопрос",
+    "tr": "Önceki soru"
+  },
+  "me_test_next": {
+    "az": "Növbəti",
+    "en": "Next",
+    "ru": "Далее",
+    "tr": "Sonraki"
+  },
+  "me_test_finish": {
+    "az": "Nəticəni gör",
+    "en": "See result",
+    "ru": "Узнать результат",
+    "tr": "Sonucu gör"
+  },
+  "me_test_result_kicker": {
+    "az": "Sənin sevgi dilin",
+    "en": "Your love language",
+    "ru": "Твой язык любви",
+    "tr": "Senin sevgi dilin"
+  },
+  "me_test_retake": {
+    "az": "Testi yenidən keç",
+    "en": "Retake the test",
+    "ru": "Пройти заново",
+    "tr": "Testi yeniden çöz"
+  },
+  "me_test_done": {
+    "az": "Hazırdır",
+    "en": "Done",
+    "ru": "Готово",
+    "tr": "Tamam"
+  },
+  "me_love_words": {
+    "az": "Təsdiq sözləri",
+    "en": "Words of affirmation",
+    "ru": "Слова поддержки",
+    "tr": "Onay sözleri"
+  },
+  "me_love_time": {
+    "az": "Keyfiyyətli vaxt",
+    "en": "Quality time",
+    "ru": "Время вместе",
+    "tr": "Kaliteli zaman"
+  },
+  "me_love_gifts": {
+    "az": "Hədiyyələr",
+    "en": "Receiving gifts",
+    "ru": "Подарки",
+    "tr": "Hediyeler"
+  },
+  "me_love_service": {
+    "az": "Xidmət əməlləri",
+    "en": "Acts of service",
+    "ru": "Помощь и забота",
+    "tr": "Hizmet davranışları"
+  },
+  "me_love_touch": {
+    "az": "Fiziki toxunuş",
+    "en": "Physical touch",
+    "ru": "Прикосновения",
+    "tr": "Fiziksel temas"
+  },
+  "me_plan_free": {
+    "az": "Pulsuz plan",
+    "en": "Free plan",
+    "ru": "Бесплатный план",
+    "tr": "Ücretsiz plan"
+  },
+  "me_plan_free_sub": {
+    "az": "Premium ilə tam xəritə və limitsiz tarot",
+    "en": "Full chart and unlimited tarot with Premium",
+    "ru": "Полная карта и безлимитное таро с Premium",
+    "tr": "Premium ile tam harita ve sınırsız tarot"
+  },
+  "me_upgrade": {
+    "az": "Yüksəlt",
+    "en": "Upgrade",
+    "ru": "Улучшить",
+    "tr": "Yükselt"
+  },
+  "me_group_profile": {
+    "az": "Profil",
+    "en": "Profile",
+    "ru": "Профиль",
+    "tr": "Profil"
+  },
+  "me_birth_data": {
+    "az": "Doğum məlumatları",
+    "en": "Birth details",
+    "ru": "Данные рождения",
+    "tr": "Doğum bilgileri"
+  },
+  "me_interests": {
+    "az": "Maraqlar",
+    "en": "Interests",
+    "ru": "Интересы",
+    "tr": "İlgi alanları"
+  },
+  "me_interests_count": {
+    "az": "{n} seçilib",
+    "en": "{n} selected",
+    "ru": "выбрано: {n}",
+    "tr": "{n} seçildi"
+  },
+  "me_no_profile": {
+    "az": "Əlavə et",
+    "en": "Add",
+    "ru": "Добавить",
+    "tr": "Ekle"
+  },
+  "me_profile_saved": {
+    "az": "Profil yeniləndi",
+    "en": "Profile updated",
+    "ru": "Профиль обновлён",
+    "tr": "Profil güncellendi"
+  },
+  "me_group_notifications": {
+    "az": "Bildirişlər",
+    "en": "Notifications",
+    "ru": "Уведомления",
+    "tr": "Bildirimler"
+  },
+  "me_group_privacy": {
+    "az": "Məxfilik",
+    "en": "Privacy",
+    "ru": "Конфиденциальность",
+    "tr": "Gizlilik"
+  },
+  "me_face_id": {
+    "az": "Jurnalı Face ID ilə kilidlə",
+    "en": "Lock journal with Face ID",
+    "ru": "Защитить дневник Face ID",
+    "tr": "Günlüğü Face ID ile kilitle"
+  },
+  "me_face_id_todo": {
+    "az": "Seçim yadda saxlanıldı — kilid tezliklə aktiv olacaq.",
+    "en": "Saved — the lock will be enforced soon.",
+    "ru": "Сохранено — блокировка заработает скоро.",
+    "tr": "Kaydedildi — kilit yakında etkin olacak."
+  },
+  "me_export": {
+    "az": "Məlumatlarımı ixrac et",
+    "en": "Export my data",
+    "ru": "Экспорт моих данных",
+    "tr": "Verilerimi dışa aktar"
+  },
+  "me_export_todo": {
+    "az": "İxrac tezliklə əlavə olunacaq.",
+    "en": "Export is coming soon.",
+    "ru": "Экспорт скоро появится.",
+    "tr": "Dışa aktarma yakında geliyor."
+  },
+  "me_delete_account": {
+    "az": "Hesabı sil",
+    "en": "Delete account",
+    "ru": "Удалить аккаунт",
+    "tr": "Hesabı sil"
+  },
+  "me_delete_account_title": {
+    "az": "Hesab silinsin?",
+    "en": "Delete your account?",
+    "ru": "Удалить аккаунт?",
+    "tr": "Hesap silinsin mi?"
+  },
+  "me_delete_account_body": {
+    "az": "Jurnal, əhval tarixçəsi, profil və bütün yerli məlumatlar bu cihazdan həmişəlik silinəcək. Bunu geri qaytarmaq olmaz.",
+    "en": "Your journal, mood history, profile and all local data will be permanently deleted from this device. This cannot be undone.",
+    "ru": "Дневник, история настроения, профиль и все локальные данные будут навсегда удалены с этого устройства. Это нельзя отменить.",
+    "tr": "Günlüğün, ruh hali geçmişin, profilin ve tüm yerel veriler bu cihazdan kalıcı olarak silinecek. Bu geri alınamaz."
+  },
+  "me_delete_account_confirm": {
+    "az": "Hamısını sil",
+    "en": "Delete everything",
+    "ru": "Удалить всё",
+    "tr": "Hepsini sil"
+  },
+  "me_delete_failed": {
+    "az": "Silmək alınmadı. Yenidən cəhd et.",
+    "en": "Couldn't delete. Please try again.",
+    "ru": "Не удалось удалить. Попробуй ещё раз.",
+    "tr": "Silinemedi. Tekrar dene."
+  },
+  "me_group_language": {
+    "az": "Dil",
+    "en": "Language",
+    "ru": "Язык",
+    "tr": "Dil"
+  },
+  "me_language_a11y": {
+    "az": "Tətbiq dili",
+    "en": "App language",
+    "ru": "Язык приложения",
+    "tr": "Uygulama dili"
+  },
+  "me_notif_morning_time": {
+    "az": "Səhər vaxtı",
+    "en": "Morning time",
+    "ru": "Время утром",
+    "tr": "Sabah saati"
+  },
+  "me_notif_evening_time": {
+    "az": "Axşam vaxtı",
+    "en": "Evening time",
+    "ru": "Время вечером",
+    "tr": "Akşam saati"
+  },
+  "me_notif_off": {
+    "az": "Bildirişlər söndürülüb",
+    "en": "Notifications are off",
+    "ru": "Уведомления выключены",
+    "tr": "Bildirimler kapalı"
+  },
+  "me_notif_turn_on": {
+    "az": "Aktiv et",
+    "en": "Turn on",
+    "ru": "Включить",
+    "tr": "Aç"
+  },
+  "me_notif_settings_hint": {
+    "az": "Bildirişləri telefonun Ayarlarından aktiv et: Ayarlar → Hesperis → Bildirişlər.",
+    "en": "Turn on notifications in your phone's Settings: Settings → Hesperis → Notifications.",
+    "ru": "Включи уведомления в настройках телефона: Настройки → Hesperis → Уведомления.",
+    "tr": "Bildirimleri telefonunun Ayarlar'ından aç: Ayarlar → Hesperis → Bildirimler."
+  },
+  "me_notif_enabled": {
+    "az": "Bildirişlər aktivdir",
+    "en": "Notifications are on",
+    "ru": "Уведомления включены",
+    "tr": "Bildirimler açık"
+  }
+}

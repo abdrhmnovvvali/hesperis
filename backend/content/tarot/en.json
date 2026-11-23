@@ -1,0 +1,531 @@
+{
+ "major": [
+  {
+   "id": "major_00",
+   "number": 0,
+   "name": "The Fool",
+   "keywords": [
+    "Beginnings",
+    "Freedom",
+    "Courage"
+   ],
+   "upright": "You stand at the edge of a new path. Follow curiosity, not fear — the first step matters most.",
+   "reversed": "Recklessness and carelessness. Look once more before you leap.",
+   "love": "Lightness and a fresh sense of adventure in love.",
+   "career": "A brave moment for a new project or direction.",
+   "question": "What new thing can you say “yes” to today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_01",
+   "number": 1,
+   "name": "The Magician",
+   "keywords": [
+    "Will",
+    "Skill",
+    "Manifestation"
+   ],
+   "upright": "Everything you need is in your hands. Set a clear intention and act.",
+   "reversed": "Scattered energy or manipulation. Check your intentions.",
+   "love": "Strong attraction — show it with actions, not just words.",
+   "career": "Time to show your skills and take the initiative.",
+   "question": "Which of your skills will you use today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_02",
+   "number": 2,
+   "name": "The High Priestess",
+   "keywords": [
+    "Intuition",
+    "Mystery",
+    "Inner voice"
+   ],
+   "upright": "The answer is within. Step away from the noise and listen to your intuition.",
+   "reversed": "You are silencing your inner voice. Don't ignore what is hidden.",
+   "love": "There are unspoken feelings — listen patiently.",
+   "career": "Not everything is visible yet; gather information, don't rush.",
+   "question": "What is your intuition whispering today?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_03",
+   "number": 3,
+   "name": "The Empress",
+   "keywords": [
+    "Abundance",
+    "Nurture",
+    "Creativity"
+   ],
+   "upright": "A season of growth and abundance. Care for yourself and others — it will bloom.",
+   "reversed": "You give too much to others and forget yourself.",
+   "love": "Tender, warm and supportive energy.",
+   "career": "Creative projects bear fruit.",
+   "question": "How will you nourish yourself today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_04",
+   "number": 4,
+   "name": "The Emperor",
+   "keywords": [
+    "Structure",
+    "Order",
+    "Leadership"
+   ],
+   "upright": "Time to build a solid foundation. Set boundaries and act with a plan.",
+   "reversed": "Too much control and rigidity. Soften a little.",
+   "love": "A search for stability and trust.",
+   "career": "Leadership and responsibility bring success.",
+   "question": "Which area of your life needs more order?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_05",
+   "number": 5,
+   "name": "The Hierophant",
+   "keywords": [
+    "Tradition",
+    "Learning",
+    "Values"
+   ],
+   "upright": "Proven paths and wise guides help you today.",
+   "reversed": "Rules feel tight — it's time to seek your own way.",
+   "love": "Shared values strengthen the bond.",
+   "career": "Seek advice from a mentor or experienced person.",
+   "question": "Which value truly belongs to you?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_06",
+   "number": 6,
+   "name": "The Lovers",
+   "keywords": [
+    "Love",
+    "Choice",
+    "Harmony"
+   ],
+   "upright": "Your heart and values are aligned. Make an honest choice.",
+   "reversed": "Inner conflict or an unbalanced relationship.",
+   "love": "Deep connection and mutual attraction.",
+   "career": "Choose what fits your values.",
+   "question": "Which choice does your heart make?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_07",
+   "number": 7,
+   "name": "The Chariot",
+   "keywords": [
+    "Progress",
+    "Willpower",
+    "Victory"
+   ],
+   "upright": "Focus and move forward — victory lies in determination.",
+   "reversed": "Direction is lost; take back the reins.",
+   "love": "Time to look in the same direction together.",
+   "career": "Fast progress toward the goal.",
+   "question": "What will you move toward decisively today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_08",
+   "number": 8,
+   "name": "Strength",
+   "keywords": [
+    "Courage",
+    "Patience",
+    "Inner power"
+   ],
+   "upright": "True strength is gentle. Overcome the challenge with patience and compassion.",
+   "reversed": "Self-doubt; remember your inner power.",
+   "love": "A patient, deep and trustworthy bond.",
+   "career": "Calm confidence brings results.",
+   "question": "Which fear will you meet gently today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_09",
+   "number": 9,
+   "name": "The Hermit",
+   "keywords": [
+    "Solitude",
+    "Reflection",
+    "Wisdom"
+   ],
+   "upright": "Time to turn inward. In silence the answers appear.",
+   "reversed": "Isolation is draining you; return to people.",
+   "love": "Knowing yourself comes before a new relationship.",
+   "career": "Rethink your strategy quietly.",
+   "question": "What do you hear in the silence?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_10",
+   "number": 10,
+   "name": "Wheel of Fortune",
+   "keywords": [
+    "Change",
+    "Fate",
+    "Cycles"
+   ],
+   "upright": "The wheel turns — change works in your favour. Trust the flow.",
+   "reversed": "Unexpected delay; release what you can't control.",
+   "love": "Chance meetings brought by fate.",
+   "career": "A new opportunity may appear suddenly.",
+   "question": "Which change are you resisting?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_11",
+   "number": 11,
+   "name": "Justice",
+   "keywords": [
+    "Truth",
+    "Balance",
+    "Responsibility"
+   ],
+   "upright": "Everything falls into place. Be honest and decide fairly.",
+   "reversed": "A sense of unfairness or avoiding responsibility.",
+   "love": "An equal partnership and honest conversation.",
+   "career": "Clarity for contracts and decisions.",
+   "question": "What would be fair in this situation?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_12",
+   "number": 12,
+   "name": "The Hanged Man",
+   "keywords": [
+    "Pause",
+    "Surrender",
+    "New view"
+   ],
+   "upright": "Pause and look at the situation from another angle.",
+   "reversed": "Pointless waiting; it's time to decide.",
+   "love": "Patience deepens the relationship.",
+   "career": "Don't rush — a new perspective is coming.",
+   "question": "What would you see if you looked at it upside down?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_13",
+   "number": 13,
+   "name": "Death",
+   "keywords": [
+    "Ending",
+    "Transformation",
+    "Renewal"
+   ],
+   "upright": "One chapter closes so another can open. Release the old gently.",
+   "reversed": "Fear of change keeps you stuck.",
+   "love": "A deep change or a new stage in love.",
+   "career": "An old role ends, a new one begins.",
+   "question": "What are you ready to let go of?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_14",
+   "number": 14,
+   "name": "Temperance",
+   "keywords": [
+    "Balance",
+    "Patience",
+    "Harmony"
+   ],
+   "upright": "Be moderate. Healing comes when you blend opposites.",
+   "reversed": "Excess; find your rhythm.",
+   "love": "A calm, balanced and healing bond.",
+   "career": "Patient cooperation brings success.",
+   "question": "Where can you restore balance today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_15",
+   "number": 15,
+   "name": "The Devil",
+   "keywords": [
+    "Attachment",
+    "Shadow",
+    "Temptation"
+   ],
+   "upright": "Look at the chains that bind you — most of them are in your hands.",
+   "reversed": "The first step to freedom; the shackles loosen.",
+   "love": "Passion is strong, but beware of dependence.",
+   "career": "Watch out for unhealthy obligations.",
+   "question": "What is holding you back?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_16",
+   "number": 16,
+   "name": "The Tower",
+   "keywords": [
+    "Upheaval",
+    "Awakening",
+    "Truth"
+   ],
+   "upright": "Sudden change breaks illusions so the truth can appear.",
+   "reversed": "You are delaying an inevitable change.",
+   "love": "What was hidden comes out — honesty sets free.",
+   "career": "Plans may change; stay flexible.",
+   "question": "Which truth wants to come out?",
+   "yes_no": "no"
+  },
+  {
+   "id": "major_17",
+   "number": 17,
+   "name": "The Star",
+   "keywords": [
+    "Hope",
+    "Healing",
+    "Inspiration"
+   ],
+   "upright": "The hard time is behind you. The Star reminds you that wounds heal and light finds its way again.",
+   "reversed": "You have lost hope; notice the small lights.",
+   "love": "A healing, hopeful closeness.",
+   "career": "Inspiration and a new vision.",
+   "question": "What do you dare to hope for today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_18",
+   "number": 18,
+   "name": "The Moon",
+   "keywords": [
+    "Illusion",
+    "Fear",
+    "Dreams"
+   ],
+   "upright": "Not everything is as it seems. Separate fear from intuition.",
+   "reversed": "The fog lifts; the truth becomes clear.",
+   "love": "Uncertainty — don't assume, ask.",
+   "career": "Check the details, there may be hidden issues.",
+   "question": "Which fear looks like reality?",
+   "yes_no": "maybe"
+  },
+  {
+   "id": "major_19",
+   "number": 19,
+   "name": "The Sun",
+   "keywords": [
+    "Joy",
+    "Success",
+    "Clarity"
+   ],
+   "upright": "A day of clarity and sincerity. If your intention is pure, take the first step.",
+   "reversed": "Joy is a little delayed, but it is coming.",
+   "love": "A warm, open and happy relationship.",
+   "career": "Success and recognition.",
+   "question": "What brings you joy today?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_20",
+   "number": 20,
+   "name": "Judgement",
+   "keywords": [
+    "Awakening",
+    "Forgiveness",
+    "Calling"
+   ],
+   "upright": "Hear the inner calling. Forgive the past and be reborn.",
+   "reversed": "Self-judgement is holding you back.",
+   "love": "Seeing an old relationship with new eyes.",
+   "career": "A step toward your true calling.",
+   "question": "Which calling is awakening you?",
+   "yes_no": "yes"
+  },
+  {
+   "id": "major_21",
+   "number": 21,
+   "name": "The World",
+   "keywords": [
+    "Completion",
+    "Wholeness",
+    "Journey"
+   ],
+   "upright": "A cycle completes successfully. Celebrate wholeness and expand.",
+   "reversed": "Almost there — take the last step.",
+   "love": "Completeness and harmony.",
+   "career": "Reaching the goal and new horizons.",
+   "question": "Which cycle are you ready to complete?",
+   "yes_no": "yes"
+  }
+ ],
+ "suits": {
+  "cups": {
+   "name": "of Cups",
+   "theme": "emotions and relationships"
+  },
+  "swords": {
+   "name": "of Swords",
+   "theme": "thoughts and decisions"
+  },
+  "wands": {
+   "name": "of Wands",
+   "theme": "passion and creativity"
+  },
+  "pentacles": {
+   "name": "of Pentacles",
+   "theme": "money, work and body"
+  }
+ },
+ "ranks": [
+  {
+   "rank": 1,
+   "name": "Ace",
+   "keywords": [
+    "Beginning",
+    "Potential"
+   ],
+   "upright": "A new beginning and fresh potential in {theme}.",
+   "reversed": "An opportunity in {theme} is delayed.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 2,
+   "name": "Two",
+   "keywords": [
+    "Choice",
+    "Partnership"
+   ],
+   "upright": "A moment of balance or choice in {theme}.",
+   "reversed": "Indecision in {theme}.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 3,
+   "name": "Three",
+   "keywords": [
+    "Growth",
+    "Collaboration"
+   ],
+   "upright": "Growth and teamwork in {theme}.",
+   "reversed": "Misalignment in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 4,
+   "name": "Four",
+   "keywords": [
+    "Stability",
+    "Rest"
+   ],
+   "upright": "Stability and rest in {theme}.",
+   "reversed": "Stagnation in {theme}.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 5,
+   "name": "Five",
+   "keywords": [
+    "Challenge",
+    "Test"
+   ],
+   "upright": "A test and a sense of loss in {theme}.",
+   "reversed": "Recovery begins in {theme}.",
+   "yes_no": "no"
+  },
+  {
+   "rank": 6,
+   "name": "Six",
+   "keywords": [
+    "Harmony",
+    "Sharing"
+   ],
+   "upright": "Harmony and sharing in {theme}.",
+   "reversed": "Stuck in the past in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 7,
+   "name": "Seven",
+   "keywords": [
+    "Assessment",
+    "Choice"
+   ],
+   "upright": "Weigh your options in {theme}.",
+   "reversed": "Illusions in {theme}.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 8,
+   "name": "Eight",
+   "keywords": [
+    "Movement",
+    "Mastery"
+   ],
+   "upright": "Swift movement and mastery in {theme}.",
+   "reversed": "Exhaustion in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 9,
+   "name": "Nine",
+   "keywords": [
+    "Achievement",
+    "Resilience"
+   ],
+   "upright": "You are nearly there in {theme}.",
+   "reversed": "Anxiety in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 10,
+   "name": "Ten",
+   "keywords": [
+    "Completion",
+    "Burden"
+   ],
+   "upright": "A cycle completes in {theme}.",
+   "reversed": "A heavy burden in {theme}.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 11,
+   "name": "Page",
+   "keywords": [
+    "News",
+    "Curiosity"
+   ],
+   "upright": "New messages and learning in {theme}.",
+   "reversed": "Immature ideas in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 12,
+   "name": "Knight",
+   "keywords": [
+    "Action",
+    "Adventure"
+   ],
+   "upright": "Bold action in {theme}.",
+   "reversed": "Haste in {theme}.",
+   "yes_no": "maybe"
+  },
+  {
+   "rank": 13,
+   "name": "Queen",
+   "keywords": [
+    "Care",
+    "Intuition"
+   ],
+   "upright": "Wise care and intuition in {theme}.",
+   "reversed": "Forgetting yourself in {theme}.",
+   "yes_no": "yes"
+  },
+  {
+   "rank": 14,
+   "name": "King",
+   "keywords": [
+    "Mastery",
+    "Control"
+   ],
+   "upright": "Mature leadership in {theme}.",
+   "reversed": "Rigidity in {theme}.",
+   "yes_no": "yes"
+  }
+ ],
+ "minor_question": "What does this card tell you about {theme}?"
+}

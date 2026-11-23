@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Ritual</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="60" hint-size="390px,844px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 52px 20px 16px">
+    <a href="MoonCalendar.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: linear-gradient(160deg, #241C47 0%, #16122B 65%); border: 1px solid #2E2650; text-decoration: none; color: #F4F0FF">
+      <svg width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Böyüyən Ay, 88 faiz işıqlı" style="flex-shrink: 0">
+        <defs>
+          <radialGradient id="rg" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FBEFD2"></stop><stop offset="70%" stop-color="#E6C98A"></stop><stop offset="100%" stop-color="#B8995A"></stop></radialGradient>
+          <radialGradient id="rh" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="#E6C98A" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#E6C98A" stop-opacity="0"></stop></radialGradient>
+        </defs>
+        <circle cx="48" cy="48" r="47" fill="url(#rh)"></circle>
+        <circle cx="48" cy="48" r="34" fill="url(#rg)"></circle>
+        <circle cx="40" cy="40" r="5" fill="#B8995A" fill-opacity="0.35"></circle><circle cx="56" cy="58" r="7" fill="#B8995A" fill-opacity="0.28"></circle>
+        <path d="M48 14a34 34 0 0 0 0 68c-6-8-8.5-20-8.5-34S42 22 48 14z" fill="#120F24" fill-opacity="0.92"></path>
+      </svg>
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #E6C98A">Böyüyən Ay · Buğada</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; line-height: 1.1">Tam Aya 3 gün qalıb</span>
+        <span style="font-size: 13px; color: #A79FC2; line-height: 1.4">Niyyətlərini gücləndir, hərəkətə keç.</span>
+      </span>
+    </a>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600">Ay dövrü yolun</h2>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <div aria-hidden="true" style="position: absolute; left: 16%; right: 16%; top: 15px; height: 1px; background: linear-gradient(90deg, #C9B8F0, #E6C98A 50%, #2A2347)"></div>
+        <sc-for list="{{arc}}" as="a" hint-placeholder-count="3">
+          <a href="{{a.href}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #F4F0FF; text-align: center">
+            <span style="{{a.dot}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="{{a.moonFill}}" stroke="#E6C98A" stroke-width="1.2"></circle></svg>
+            </span>
+            <span style="font-size: 11px; color: #8F87AD">{{a.when}}</span>
+            <span style="font-size: 14px; font-weight: 600">{{a.title}}</span>
+            <span style="font-size: 11px; color: {{a.statusColor}}">{{a.status}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <a href="Write369.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; text-decoration: none; color: #F4F0FF">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 15px; font-weight: 600">369 metodu · 5-ci gün</span>
+        <span style="font-size: 12px; color: #E6C98A">Axşam sessiyası →</span>
+      </div>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; line-height: 1.3; font-style: italic; color: #E9E4F7">Mən sevdiyim işdə bolluq və rahatlıq tapıram.</p>
+      <div style="display: grid; grid-template-columns: 3fr 6fr 9fr; gap: 6px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 5px; border-radius: 3px; background: #E6C98A"></div><span style="font-size: 11px; color: #A79FC2">Səhər 3/3</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 5px; border-radius: 3px; background: linear-gradient(90deg, #E6C98A 66%, #2A2347 66%)"></div><span style="font-size: 11px; color: #A79FC2">Gün 4/6</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 5px; border-radius: 3px; background: #2A2347"></div><span style="font-size: 11px; color: #A79FC2">Axşam 0/9</span></div>
+      </div>
+    </a>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+        <a href="{{t.href}}" style="display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 12px; border-radius: 18px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; text-decoration: none; color: #F4F0FF">
+          <span style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; background: #1F1A3A; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; color: #E6C98A">{{t.mark}}</span>
+          <span style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 14px; font-weight: 500">{{t.title}}</span>
+            <span style="font-size: 11px; color: #A79FC2">{{t.sub}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: relative"><dc-import name="TabBar" active="ritual" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dot = 'width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: #0B0A1A; ';
+    return {
+      arc: [
+        { when: '9 noy · Yeni Ay', title: 'Niyyət qoy', status: 'Tamamlandı', statusColor: '#8FD9B6', moonFill: '#120F24', dot: dot + 'border: 1px solid #C9B8F0', href: 'JournalEditor.dc.html' },
+        { when: 'İndi', title: 'Gücləndir', status: '369 davam edir', statusColor: '#E6C98A', moonFill: '#E6C98A', dot: dot + 'border: 1.5px solid #E6C98A; box-shadow: 0 0 14px rgba(230,201,138,0.5)', href: 'Write369.dc.html' },
+        { when: '24 noy · Tam Ay', title: 'Burax', status: '3 gün sonra', statusColor: '#A79FC2', moonFill: '#E6C98A', dot: dot + 'border: 1px solid #2A2347; opacity: 0.7', href: 'FullMoonRitual.dc.html' }
+      ],
+      tools: [
+        { mark: '“', title: 'Afirmasiyalar', sub: '6 kateqoriya', href: 'Affirmations.dc.html' },
+        { mark: '▦', title: 'Vision board', sub: '2 lövhə', href: 'VisionBoard.dc.html' },
+        { mark: '555', title: '555 metodu', sub: '5 gün · 55 dəfə', href: 'Write369.dc.html' },
+        { mark: '○', title: 'Tam Ay ritualı', sub: '24 noyabr', href: 'FullMoonRitual.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

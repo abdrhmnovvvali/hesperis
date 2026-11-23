@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Natal xəritə</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="50" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Natal xəritə" eyebrow="Nərmin · 14.11.1997" back="Cosmos.dc.html" action="share" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 24px">
+    <div role="img" aria-label="Natal xəritə dairəsi: 12 bürc, planetlər və aspektlər" style="position: relative; width: 300px; height: 300px; align-self: center">
+      <div style="position: absolute; inset: 0; border-radius: 150px; border: 1px solid rgba(230,201,138,0.55); background: radial-gradient(circle, rgba(107,83,184,0.25) 0%, rgba(11,10,26,0) 70%)"></div>
+      <div style="position: absolute; inset: 30px; border-radius: 120px; border: 1px solid rgba(230,201,138,0.3)"></div>
+      <div style="position: absolute; inset: 84px; border-radius: 66px; border: 1px solid #2A2347; background: rgba(18,15,36,0.9)"></div>
+      <sc-for list="{{ticks}}" as="t" hint-placeholder-count="12"><div style="{{t}}"></div></sc-for>
+      <sc-for list="{{aspects}}" as="a" hint-placeholder-count="5"><div style="{{a}}"></div></sc-for>
+      <sc-for list="{{signs}}" as="s" hint-placeholder-count="12"><span style="{{s.style}}">{{s.glyph}}</span></sc-for>
+      <sc-for list="{{planetDots}}" as="p" hint-placeholder-count="10"><span style="{{p.style}}">{{p.glyph}}</span></sc-for>
+      <div style="position: absolute; left: 0; top: 146px; width: 10px; height: 8px; display: flex; align-items: center"><span style="font-size: 9px; font-weight: 700; color: #E6C98A">ASC</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{elements}}" as="e" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 5px">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #A79FC2"><span>{{e.label}}</span><span style="color: #F4F0FF">{{e.pct}}%</span></div>
+          <div style="height: 4px; border-radius: 2px; background: #2A2347"><div style="{{e.bar}}"></div></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div role="tablist" aria-label="Xəritə bölmələri" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 20px; background: rgba(22,18,43,0.95); border: 1px solid #221C3D">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+        <a href="{{r.href}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 14px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; text-decoration: none; color: #F4F0FF">
+          <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 16px; background: #1F1A3A; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; color: #E6C98A">{{r.glyph}}</span>
+          <span style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1">
+            <span style="font-size: 14px; font-weight: 500">{{r.title}}</span>
+            <span style="font-size: 12px; color: #A79FC2">{{r.sub}}</span>
+          </span>
+          <sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8F87AD" stroke-width="1.8" stroke-linecap="round" aria-label="Premium"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          </sc-if>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'planets' };
+  }
+  renderVals() {
+    const C = 150;
+    const pt = (deg, r) => { const a = (180 - deg) * Math.PI / 180; return [C + r * Math.cos(a), C - r * Math.sin(a)]; };
+    const ticks = [];
+    for (let i = 0; i < 12; i++) {
+      const deg = 180 - i * 30;
+      ticks.push('position: absolute; left: ' + C + 'px; top: ' + C + 'px; width: 30px; height: 1px; background: rgba(230,201,138,0.3); transform-origin: 0 0; transform: rotate(' + (-deg) + 'deg) translateX(120px)');
+    }
+    const glyphs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+    const signs = glyphs.map((g, i) => {
+      const [x, y] = pt(i * 30 + 15, 135);
+      return { glyph: g + '︎', style: 'position: absolute; left: ' + (x - 9).toFixed(1) + 'px; top: ' + (y - 10).toFixed(1) + 'px; width: 18px; height: 20px; text-align: center; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 15px; color: rgba(230,201,138,0.85)' };
+    });
+    const planets = [
+      { id: 'sun', g: '☉', lon: 232, name: 'Günəş', sign: 'Əqrəb 22°', house: '12-ci ev', color: '#E6C98A' },
+      { id: 'moon', g: '☽', lon: 344, name: 'Ay', sign: 'Balıqlar 14°', house: '3-cü ev', color: '#C9B8F0' },
+      { id: 'merc', g: '☿', lon: 250, name: 'Merkuri', sign: 'Oxatan 10°', house: '1-ci ev', color: '#F4F0FF' },
+      { id: 'ven', g: '♀', lon: 272, name: 'Venera', sign: 'Oğlaq 2°', house: '1-ci ev', color: '#F4F0FF' },
+      { id: 'mars', g: '♂', lon: 262, name: 'Mars', sign: 'Oxatan 22°', house: '1-ci ev', color: '#F4F0FF' },
+      { id: 'jup', g: '♃', lon: 318, name: 'Yupiter', sign: 'Dolça 18°', house: '2-ci ev', color: '#F4F0FF' },
+      { id: 'sat', g: '♄', lon: 14, name: 'Saturn', sign: 'Qoç 14°', house: '4-cü ev', color: '#F4F0FF' },
+      { id: 'ura', g: '♅', lon: 306, name: 'Uran', sign: 'Dolça 6°', house: '2-ci ev', color: '#A79FC2' },
+      { id: 'nep', g: '♆', lon: 297, name: 'Neptun', sign: 'Oğlaq 27°', house: '2-ci ev', color: '#A79FC2' },
+      { id: 'plu', g: '♇', lon: 244, name: 'Pluton', sign: 'Oxatan 4°', house: '12-ci ev', color: '#A79FC2' }
+    ];
+    const pos = {};
+    const planetDots = planets.map((p, i) => {
+      const r = 92 - (i % 3) * 12;
+      const [x, y] = pt(p.lon, r);
+      pos[p.id] = [x, y];
+      return { glyph: p.g + '︎', style: 'position: absolute; left: ' + (x - 10).toFixed(1) + 'px; top: ' + (y - 10).toFixed(1) + 'px; width: 20px; height: 20px; border-radius: 10px; background: #0B0A1A; border: 1px solid ' + p.color + '; color: ' + p.color + '; font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 13px; display: flex; align-items: center; justify-content: center' };
+    });
+    const line = (a, b, color) => {
+      const [x1, y1] = pos[a]; const [x2, y2] = pos[b];
+      const len = Math.hypot(x2 - x1, y2 - y1); const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+      return 'position: absolute; left: ' + x1.toFixed(1) + 'px; top: ' + y1.toFixed(1) + 'px; width: ' + len.toFixed(1) + 'px; height: 1px; background: ' + color + '; transform-origin: 0 0; transform: rotate(' + ang.toFixed(1) + 'deg); opacity: 0.6';
+    };
+    const aspects = [line('sun', 'moon', '#8FD9B6'), line('moon', 'sat', '#FF8A95'), line('sun', 'jup', '#FF8A95'), line('ven', 'sat', '#FF8A95'), line('moon', 'jup', '#C9B8F0')];
+    const els = [['Od', 30], ['Torpaq', 20], ['Hava', 20], ['Su', 30]];
+    const tabBase = 'height: 36px; border-radius: 18px; border: none; font: inherit; font-size: 13px; cursor: pointer; ';
+    const tab = this.state.tab;
+    const rowsBy = {
+      planets: planets.slice(0, 4).map((p, i) => ({ glyph: p.g + '︎', title: p.name + ' · ' + p.sign, sub: p.house + (i === 0 ? ' · gizli güc, daxili dünya' : i === 1 ? ' · intuitiv emosiyalar' : ' · ünsiyyət tərzin'), locked: i > 1, href: i > 1 ? 'Paywall.dc.html' : '#' })),
+      houses: [['1', 'Oxatan · şəxsiyyət'], ['4', 'Balıqlar · ev və kök'], ['7', 'Əkizlər · tərəfdaşlıq'], ['10', 'Qız · karyera']].map(([n, t], i) => ({ glyph: n, title: n + '-ci ev', sub: t, locked: i > 1, href: '#' })),
+      aspects: [['☉ △ ☽', 'Günəş trin Ay', 'Hiss və iradə ahəngdədir'], ['☽ □ ♄', 'Ay kvadrat Saturn', 'Emosiyaları gizlətmə meyli'], ['☉ □ ♃', 'Günəş kvadrat Yupiter', 'Böyük arzular, tələskənlik'], ['♀ □ ♄', 'Venera kvadrat Saturn', 'Sevgidə ehtiyat']].map(([g, t, s], i) => ({ glyph: g.split(' ')[1], title: t, sub: s, locked: i > 1, href: '#' }))
+    };
+    return {
+      ticks, signs, planetDots, aspects,
+      elements: els.map(([label, pct]) => ({ label, pct, bar: 'height: 4px; border-radius: 2px; background: #E6C98A; width: ' + (pct / 30 * 100) + '%' })),
+      tabs: [['planets', 'Planetlər'], ['houses', 'Evlər'], ['aspects', 'Aspektlər']].map(([id, label]) => {
+        const on = id === tab;
+        return { label, selected: on ? 'true' : 'false', pick: () => this.setState({ tab: id }), style: tabBase + (on ? 'background: #2A2347; color: #E6C98A; font-weight: 600' : 'background: transparent; color: #A79FC2') };
+      }),
+      rows: rowsBy[tab]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1160 @@
+{
+  "ritual_phase_new_moon": {
+    "az": "Yeni Ay",
+    "en": "New Moon",
+    "ru": "Новолуние",
+    "tr": "Yeni Ay"
+  },
+  "ritual_phase_waxing_crescent": {
+    "az": "Böyüyən aypara",
+    "en": "Waxing Crescent",
+    "ru": "Растущий серп",
+    "tr": "Büyüyen Hilal"
+  },
+  "ritual_phase_first_quarter": {
+    "az": "İlk rüb",
+    "en": "First Quarter",
+    "ru": "Первая четверть",
+    "tr": "İlk Dördün"
+  },
+  "ritual_phase_waxing_gibbous": {
+    "az": "Böyüyən Ay",
+    "en": "Waxing Gibbous",
+    "ru": "Растущая Луна",
+    "tr": "Büyüyen Ay"
+  },
+  "ritual_phase_full_moon": {
+    "az": "Tam Ay",
+    "en": "Full Moon",
+    "ru": "Полнолуние",
+    "tr": "Dolunay"
+  },
+  "ritual_phase_waning_gibbous": {
+    "az": "Kiçilən Ay",
+    "en": "Waning Gibbous",
+    "ru": "Убывающая Луна",
+    "tr": "Küçülen Ay"
+  },
+  "ritual_phase_last_quarter": {
+    "az": "Son rüb",
+    "en": "Last Quarter",
+    "ru": "Последняя четверть",
+    "tr": "Son Dördün"
+  },
+  "ritual_phase_waning_crescent": {
+    "az": "Kiçilən aypara",
+    "en": "Waning Crescent",
+    "ru": "Убывающий серп",
+    "tr": "Küçülen Hilal"
+  },
+  "ritual_meaning_new_moon": {
+    "az": "Yeni niyyətlər qoymaq üçün ən güclü an. Ayın sonuna qədər nəyi böyütmək istədiyini yaz.",
+    "en": "The most powerful moment to set new intentions. Write down what you want to grow by the end of the cycle.",
+    "ru": "Самый сильный момент для новых намерений. Запиши, что хочешь вырастить к концу цикла.",
+    "tr": "Yeni niyetler koymak için en güçlü an. Döngünün sonuna kadar neyi büyütmek istediğini yaz."
+  },
+  "ritual_meaning_waxing_crescent": {
+    "az": "Toxum cücərir. Planı konkretləşdir və ilk addımı at.",
+    "en": "The seed is sprouting. Make your plan concrete and take the first step.",
+    "ru": "Семя прорастает. Конкретизируй план и сделай первый шаг.",
+    "tr": "Tohum filizleniyor. Planını netleştir ve ilk adımı at."
+  },
+  "ritual_meaning_first_quarter": {
+    "az": "Maneələrlə üzləşmə vaxtı. Qərarlı ol, istiqaməti dəyişmə.",
+    "en": "Time to face obstacles. Be decisive and keep your direction.",
+    "ru": "Время встретиться с препятствиями. Будь решительна, не меняй курс.",
+    "tr": "Engellerle yüzleşme zamanı. Kararlı ol, yönünü değiştirme."
+  },
+  "ritual_meaning_waxing_gibbous": {
+    "az": "Niyyətlərini gücləndir və hərəkətə keç. Kiçik addımlar böyük nəticə verir.",
+    "en": "Strengthen your intentions and take action. Small steps bring big results.",
+    "ru": "Усиливай намерения и действуй. Маленькие шаги дают большой результат.",
+    "tr": "Niyetlerini güçlendir ve harekete geç. Küçük adımlar büyük sonuçlar getirir."
+  },
+  "ritual_meaning_full_moon": {
+    "az": "Buraxma və minnətdarlıq vaxtı. Artıq sənə xidmət etməyən nəyi isə yazıb burax.",
+    "en": "A time of release and gratitude. Write down what no longer serves you and let it go.",
+    "ru": "Время отпускать и благодарить. Запиши то, что тебе больше не служит, и отпусти.",
+    "tr": "Bırakma ve şükran zamanı. Artık sana hizmet etmeyen şeyi yaz ve bırak."
+  },
+  "ritual_meaning_waning_gibbous": {
+    "az": "Nəticələri dəyərləndir, öyrəndiklərinə görə minnətdar ol.",
+    "en": "Review the results and be grateful for what you have learned.",
+    "ru": "Оцени результаты и поблагодари за полученные уроки.",
+    "tr": "Sonuçları değerlendir, öğrendiklerin için minnettar ol."
+  },
+  "ritual_meaning_last_quarter": {
+    "az": "Təmizlənmə: lazımsız öhdəlikləri azalt.",
+    "en": "Clearing: cut back on obligations you don't need.",
+    "ru": "Очищение: сократи ненужные обязательства.",
+    "tr": "Arınma: gereksiz yükümlülükleri azalt."
+  },
+  "ritual_meaning_waning_crescent": {
+    "az": "Dincəl və içəri dön. Yeni dövrə hazırlaş.",
+    "en": "Rest and turn inward. Prepare for the new cycle.",
+    "ru": "Отдохни и обратись внутрь. Готовься к новому циклу.",
+    "tr": "Dinlen ve içine dön. Yeni döngüye hazırlan."
+  },
+  "ritual_hint_new_moon": {
+    "az": "Yeni niyyətlər qoy, toxum sək.",
+    "en": "Set new intentions, plant the seeds.",
+    "ru": "Ставь новые намерения, сей семена.",
+    "tr": "Yeni niyetler koy, tohum ek."
+  },
+  "ritual_hint_waxing_crescent": {
+    "az": "Planını konkretləşdir, ilk addımı at.",
+    "en": "Shape your plan, take the first step.",
+    "ru": "Уточни план, сделай первый шаг.",
+    "tr": "Planını netleştir, ilk adımı at."
+  },
+  "ritual_hint_first_quarter": {
+    "az": "Qərarlı ol, maneələri aş.",
+    "en": "Be decisive, move past obstacles.",
+    "ru": "Будь решительна, преодолевай препятствия.",
+    "tr": "Kararlı ol, engelleri aş."
+  },
+  "ritual_hint_waxing_gibbous": {
+    "az": "Niyyətlərini gücləndir, hərəkətə keç.",
+    "en": "Strengthen your intentions, take action.",
+    "ru": "Усиливай намерения, действуй.",
+    "tr": "Niyetlerini güçlendir, harekete geç."
+  },
+  "ritual_hint_full_moon": {
+    "az": "Burax və minnətdar ol.",
+    "en": "Let go and be grateful.",
+    "ru": "Отпусти и поблагодари.",
+    "tr": "Bırak ve minnettar ol."
+  },
+  "ritual_hint_waning_gibbous": {
+    "az": "Nəticələri dəyərləndir, paylaş.",
+    "en": "Review the results, share them.",
+    "ru": "Оцени результаты, поделись ими.",
+    "tr": "Sonuçları değerlendir, paylaş."
+  },
+  "ritual_hint_last_quarter": {
+    "az": "Lazımsızı burax, yer aç.",
+    "en": "Release what's unneeded, make space.",
+    "ru": "Отпусти лишнее, освободи место.",
+    "tr": "Gereksizi bırak, yer aç."
+  },
+  "ritual_hint_waning_crescent": {
+    "az": "Dincəl, yeni dövrə hazırlaş.",
+    "en": "Rest, get ready for the new cycle.",
+    "ru": "Отдохни, готовься к новому циклу.",
+    "tr": "Dinlen, yeni döngüye hazırlan."
+  },
+  "ritual_in_sign_aries": {
+    "az": "Qoçda",
+    "en": "in Aries",
+    "ru": "в Овне",
+    "tr": "Koç'ta"
+  },
+  "ritual_in_sign_taurus": {
+    "az": "Buğada",
+    "en": "in Taurus",
+    "ru": "в Тельце",
+    "tr": "Boğa'da"
+  },
+  "ritual_in_sign_gemini": {
+    "az": "Əkizlərdə",
+    "en": "in Gemini",
+    "ru": "в Близнецах",
+    "tr": "İkizler'de"
+  },
+  "ritual_in_sign_cancer": {
+    "az": "Xərçəngdə",
+    "en": "in Cancer",
+    "ru": "в Раке",
+    "tr": "Yengeç'te"
+  },
+  "ritual_in_sign_leo": {
+    "az": "Şirdə",
+    "en": "in Leo",
+    "ru": "во Льве",
+    "tr": "Aslan'da"
+  },
+  "ritual_in_sign_virgo": {
+    "az": "Qızda",
+    "en": "in Virgo",
+    "ru": "в Деве",
+    "tr": "Başak'ta"
+  },
+  "ritual_in_sign_libra": {
+    "az": "Tərəzidə",
+    "en": "in Libra",
+    "ru": "в Весах",
+    "tr": "Terazi'de"
+  },
+  "ritual_in_sign_scorpio": {
+    "az": "Əqrəbdə",
+    "en": "in Scorpio",
+    "ru": "в Скорпионе",
+    "tr": "Akrep'te"
+  },
+  "ritual_in_sign_sagittarius": {
+    "az": "Oxatanda",
+    "en": "in Sagittarius",
+    "ru": "в Стрельце",
+    "tr": "Yay'da"
+  },
+  "ritual_in_sign_capricorn": {
+    "az": "Oğlaqda",
+    "en": "in Capricorn",
+    "ru": "в Козероге",
+    "tr": "Oğlak'ta"
+  },
+  "ritual_in_sign_aquarius": {
+    "az": "Dolçada",
+    "en": "in Aquarius",
+    "ru": "в Водолее",
+    "tr": "Kova'da"
+  },
+  "ritual_in_sign_pisces": {
+    "az": "Balıqlarda",
+    "en": "in Pisces",
+    "ru": "в Рыбах",
+    "tr": "Balık'ta"
+  },
+  "ritual_moon_in": {
+    "az": "Ay {sign}",
+    "en": "Moon {sign}",
+    "ru": "Луна {sign}",
+    "tr": "Ay {sign}"
+  },
+  "ritual_days_to_full": {
+    "az": "Tam Aya {n} gün qalıb",
+    "en": "{n} days to the Full Moon",
+    "ru": "До полнолуния {n} дн.",
+    "tr": "Dolunaya {n} gün kaldı"
+  },
+  "ritual_days_to_new": {
+    "az": "Yeni Aya {n} gün qalıb",
+    "en": "{n} days to the New Moon",
+    "ru": "До новолуния {n} дн.",
+    "tr": "Yeni Ay'a {n} gün kaldı"
+  },
+  "ritual_full_tomorrow": {
+    "az": "Tam Ay sabahdır",
+    "en": "Full Moon is tomorrow",
+    "ru": "Полнолуние завтра",
+    "tr": "Dolunay yarın"
+  },
+  "ritual_new_tomorrow": {
+    "az": "Yeni Ay sabahdır",
+    "en": "New Moon is tomorrow",
+    "ru": "Новолуние завтра",
+    "tr": "Yeni Ay yarın"
+  },
+  "ritual_full_today": {
+    "az": "Bu gün Tam Aydır",
+    "en": "Full Moon today",
+    "ru": "Сегодня полнолуние",
+    "tr": "Bugün dolunay"
+  },
+  "ritual_new_today": {
+    "az": "Bu gün Yeni Aydır",
+    "en": "New Moon today",
+    "ru": "Сегодня новолуние",
+    "tr": "Bugün Yeni Ay"
+  },
+  "ritual_moon_hero_label": {
+    "az": "{phase}, {pct} faiz işıqlı. Ay təqvimini aç",
+    "en": "{phase}, {pct} percent lit. Open the moon calendar",
+    "ru": "{phase}, освещена на {pct} процентов. Открыть лунный календарь",
+    "tr": "{phase}, yüzde {pct} aydınlık. Ay takvimini aç"
+  },
+  "ritual_path_title": {
+    "az": "Ay dövrü yolun",
+    "en": "Your moon cycle path",
+    "ru": "Твой лунный путь",
+    "tr": "Ay döngüsü yolun"
+  },
+  "ritual_path_now": {
+    "az": "İndi",
+    "en": "Now",
+    "ru": "Сейчас",
+    "tr": "Şimdi"
+  },
+  "ritual_step_intend": {
+    "az": "Niyyət qoy",
+    "en": "Set intention",
+    "ru": "Намерение",
+    "tr": "Niyet koy"
+  },
+  "ritual_step_amplify": {
+    "az": "Gücləndir",
+    "en": "Amplify",
+    "ru": "Усиливай",
+    "tr": "Güçlendir"
+  },
+  "ritual_step_release": {
+    "az": "Burax",
+    "en": "Release",
+    "ru": "Отпусти",
+    "tr": "Bırak"
+  },
+  "ritual_step_rest": {
+    "az": "Dincəl",
+    "en": "Rest",
+    "ru": "Отдыхай",
+    "tr": "Dinlen"
+  },
+  "ritual_status_done": {
+    "az": "Tamamlandı",
+    "en": "Done",
+    "ru": "Готово",
+    "tr": "Tamamlandı"
+  },
+  "ritual_status_missed": {
+    "az": "Keçdi",
+    "en": "Passed",
+    "ru": "Прошло",
+    "tr": "Geçti"
+  },
+  "ritual_status_369_active": {
+    "az": "369 davam edir",
+    "en": "369 in progress",
+    "ru": "369 в процессе",
+    "tr": "369 devam ediyor"
+  },
+  "ritual_status_369_start": {
+    "az": "369-a başla",
+    "en": "Start 369",
+    "ru": "Начать 369",
+    "tr": "369'a başla"
+  },
+  "ritual_status_rest": {
+    "az": "Yer aç",
+    "en": "Make space",
+    "ru": "Освободи место",
+    "tr": "Yer aç"
+  },
+  "ritual_status_in_days": {
+    "az": "{n} gün sonra",
+    "en": "In {n} days",
+    "ru": "Через {n} дн.",
+    "tr": "{n} gün sonra"
+  },
+  "ritual_status_today": {
+    "az": "Bu gün",
+    "en": "Today",
+    "ru": "Сегодня",
+    "tr": "Bugün"
+  },
+  "ritual_status_tomorrow": {
+    "az": "Sabah",
+    "en": "Tomorrow",
+    "ru": "Завтра",
+    "tr": "Yarın"
+  },
+  "ritual_method_title": {
+    "az": "{method} metodu",
+    "en": "{method} method",
+    "ru": "Метод {method}",
+    "tr": "{method} yöntemi"
+  },
+  "ritual_day_n": {
+    "az": "{ord} gün",
+    "en": "Day {n}",
+    "ru": "День {n}",
+    "tr": "{n}. gün"
+  },
+  "ritual_session_morning": {
+    "az": "Səhər",
+    "en": "Morning",
+    "ru": "Утро",
+    "tr": "Sabah"
+  },
+  "ritual_session_day": {
+    "az": "Gün",
+    "en": "Day",
+    "ru": "День",
+    "tr": "Gün"
+  },
+  "ritual_session_evening": {
+    "az": "Axşam",
+    "en": "Evening",
+    "ru": "Вечер",
+    "tr": "Akşam"
+  },
+  "ritual_session_daily": {
+    "az": "Gündəlik",
+    "en": "Daily",
+    "ru": "Ежедневная",
+    "tr": "Günlük"
+  },
+  "ritual_session_title": {
+    "az": "{name} sessiyası",
+    "en": "{name} session",
+    "ru": "Сессия: {name}",
+    "tr": "{name} seansı"
+  },
+  "ritual_session_cta": {
+    "az": "{session} →",
+    "en": "{session} →",
+    "ru": "{session} →",
+    "tr": "{session} →"
+  },
+  "ritual_card_369_empty": {
+    "az": "Bir niyyət seç və onu gündə 3, 6 və 9 dəfə yaz.",
+    "en": "Choose one intention and write it 3, 6 and 9 times a day.",
+    "ru": "Выбери одно намерение и пиши его 3, 6 и 9 раз в день.",
+    "tr": "Bir niyet seç ve onu günde 3, 6 ve 9 kez yaz."
+  },
+  "ritual_card_start": {
+    "az": "Niyyətini qoy →",
+    "en": "Set your intention →",
+    "ru": "Задай намерение →",
+    "tr": "Niyetini koy →"
+  },
+  "ritual_card_day_done": {
+    "az": "Bu gün tamamlandı",
+    "en": "Done for today",
+    "ru": "На сегодня всё",
+    "tr": "Bugün tamamlandı"
+  },
+  "ritual_card_run_done": {
+    "az": "Dövr tamamlandı",
+    "en": "Run complete",
+    "ru": "Цикл завершён",
+    "tr": "Döngü tamamlandı"
+  },
+  "ritual_tool_affirmations": {
+    "az": "Afirmasiyalar",
+    "en": "Affirmations",
+    "ru": "Аффирмации",
+    "tr": "Olumlamalar"
+  },
+  "ritual_tool_affirmations_sub": {
+    "az": "6 kateqoriya",
+    "en": "6 categories",
+    "ru": "6 категорий",
+    "tr": "6 kategori"
+  },
+  "ritual_tool_vision": {
+    "az": "Vision board",
+    "en": "Vision board",
+    "ru": "Доска желаний",
+    "tr": "Vision board"
+  },
+  "ritual_tool_vision_sub": {
+    "az": "{n} element",
+    "en": "{n} items",
+    "ru": "Элементов: {n}",
+    "tr": "{n} öğe"
+  },
+  "ritual_tool_vision_empty": {
+    "az": "Lövhəni qur",
+    "en": "Build your board",
+    "ru": "Создай доску",
+    "tr": "Panonu oluştur"
+  },
+  "ritual_tool_555": {
+    "az": "555 metodu",
+    "en": "555 method",
+    "ru": "Метод 555",
+    "tr": "555 yöntemi"
+  },
+  "ritual_tool_555_sub": {
+    "az": "5 gün · 55 dəfə",
+    "en": "5 days · 55 times",
+    "ru": "5 дней · 55 раз",
+    "tr": "5 gün · 55 kez"
+  },
+  "ritual_tool_full_moon": {
+    "az": "Tam Ay ritualı",
+    "en": "Full Moon ritual",
+    "ru": "Ритуал полнолуния",
+    "tr": "Dolunay ritüeli"
+  },
+  "ritual_calendar_title": {
+    "az": "Ay təqvimi",
+    "en": "Moon calendar",
+    "ru": "Лунный календарь",
+    "tr": "Ay takvimi"
+  },
+  "ritual_prev_month": {
+    "az": "Əvvəlki ay",
+    "en": "Previous month",
+    "ru": "Предыдущий месяц",
+    "tr": "Önceki ay"
+  },
+  "ritual_next_month": {
+    "az": "Növbəti ay",
+    "en": "Next month",
+    "ru": "Следующий месяц",
+    "tr": "Sonraki ay"
+  },
+  "ritual_weekdays": {
+    "az": "B.e,Ç.a,Ç,C.a,C,Ş,B",
+    "en": "Mo,Tu,We,Th,Fr,Sa,Su",
+    "ru": "Пн,Вт,Ср,Чт,Пт,Сб,Вс",
+    "tr": "Pt,Sa,Ça,Pe,Cu,Ct,Pz"
+  },
+  "ritual_illumination": {
+    "az": "İşıq {pct}%",
+    "en": "Light {pct}%",
+    "ru": "Свет {pct}%",
+    "tr": "Işık %{pct}"
+  },
+  "ritual_today": {
+    "az": "Bu gün",
+    "en": "Today",
+    "ru": "Сегодня",
+    "tr": "Bugün"
+  },
+  "ritual_intention_title": {
+    "az": "Niyyətini *yaz*",
+    "en": "Write your *intention*",
+    "ru": "Запиши своё *намерение*",
+    "tr": "Niyetini *yaz*"
+  },
+  "ritual_intention_sub": {
+    "az": "İndiki zamanda, müsbət və qısa yaz — sanki artıq baş verib.",
+    "en": "Write it in the present tense, positive and short — as if it has already happened.",
+    "ru": "Пиши в настоящем времени, позитивно и коротко — как будто это уже произошло.",
+    "tr": "Şimdiki zamanda, olumlu ve kısa yaz — sanki çoktan gerçekleşmiş gibi."
+  },
+  "ritual_intention_label": {
+    "az": "Niyyətin",
+    "en": "Your intention",
+    "ru": "Твоё намерение",
+    "tr": "Niyetin"
+  },
+  "ritual_intention_hint": {
+    "az": "Mən sevdiyim işdə bolluq və rahatlıq tapıram.",
+    "en": "I find abundance and ease in the work I love.",
+    "ru": "Я нахожу изобилие и лёгкость в любимом деле.",
+    "tr": "Sevdiğim işte bolluk ve huzur buluyorum."
+  },
+  "ritual_how_369": {
+    "az": "Hər gün səhər 3, gün ərzində 6, axşam 9 dəfə yaz. {days} gün davam et.",
+    "en": "Every day write it 3 times in the morning, 6 during the day and 9 in the evening. Keep going for {days} days.",
+    "ru": "Каждый день пиши 3 раза утром, 6 днём и 9 вечером. Продолжай {days} дней.",
+    "tr": "Her gün sabah 3, gün içinde 6, akşam 9 kez yaz. {days} gün devam et."
+  },
+  "ritual_how_555": {
+    "az": "{days} gün ərzində hər gün 55 dəfə yaz.",
+    "en": "Write it 55 times a day for {days} days.",
+    "ru": "Пиши 55 раз в день в течение {days} дней.",
+    "tr": "{days} gün boyunca her gün 55 kez yaz."
+  },
+  "ritual_start": {
+    "az": "Başla",
+    "en": "Begin",
+    "ru": "Начать",
+    "tr": "Başla"
+  },
+  "ritual_write_label": {
+    "az": "{ord} yazı — hiss edərək yaz",
+    "en": "Writing {n} — write it with feeling",
+    "ru": "Запись {n} — пиши с чувством",
+    "tr": "{n}. yazı — hissederek yaz"
+  },
+  "ritual_wrote": {
+    "az": "Yazdım",
+    "en": "I wrote it",
+    "ru": "Написала",
+    "tr": "Yazdım"
+  },
+  "ritual_ring_label": {
+    "az": "{total} yazıdan {n} yazılıb",
+    "en": "{n} of {total} written",
+    "ru": "Написано {n} из {total}",
+    "tr": "{total} yazıdan {n} yazıldı"
+  },
+  "ritual_written": {
+    "az": "yazıldı",
+    "en": "written",
+    "ru": "написано",
+    "tr": "yazıldı"
+  },
+  "ritual_session_done": {
+    "az": "Sessiya tamamlandı",
+    "en": "Session complete",
+    "ru": "Сессия завершена",
+    "tr": "Seans tamamlandı"
+  },
+  "ritual_session_next_sub": {
+    "az": "Növbəti: {session}.",
+    "en": "Next up: {session}.",
+    "ru": "Далее: {session}.",
+    "tr": "Sıradaki: {session}."
+  },
+  "ritual_next_session": {
+    "az": "Növbəti sessiyaya keç",
+    "en": "Go to the next session",
+    "ru": "К следующей сессии",
+    "tr": "Sonraki seansa geç"
+  },
+  "ritual_day_done_sub": {
+    "az": "Bu gün {done}/{total}. Sabah {next}.",
+    "en": "Today {done}/{total}. Tomorrow is {next}.",
+    "ru": "Сегодня {done}/{total}. Завтра — {next}.",
+    "tr": "Bugün {done}/{total}. Yarın {next}."
+  },
+  "ritual_back_to_ritual": {
+    "az": "Rituala qayıt",
+    "en": "Back to ritual",
+    "ru": "Вернуться к ритуалу",
+    "tr": "Ritüele dön"
+  },
+  "ritual_run_done": {
+    "az": "{method} tamamlandı",
+    "en": "{method} complete",
+    "ru": "{method} завершён",
+    "tr": "{method} tamamlandı"
+  },
+  "ritual_run_done_sub": {
+    "az": "Niyyətini Kainata təhvil verdin. İndi burax və güvən.",
+    "en": "You have handed your intention to the Universe. Now let go and trust.",
+    "ru": "Ты передала намерение Вселенной. Теперь отпусти и доверься.",
+    "tr": "Niyetini Evren'e teslim ettin. Şimdi bırak ve güven."
+  },
+  "ritual_run_restart": {
+    "az": "Yeni niyyətlə başla",
+    "en": "Start with a new intention",
+    "ru": "Начать с новым намерением",
+    "tr": "Yeni bir niyetle başla"
+  },
+  "ritual_more": {
+    "az": "Daha çox",
+    "en": "More",
+    "ru": "Ещё",
+    "tr": "Daha fazla"
+  },
+  "ritual_change_intention": {
+    "az": "Niyyəti dəyiş",
+    "en": "Change intention",
+    "ru": "Изменить намерение",
+    "tr": "Niyeti değiştir"
+  },
+  "ritual_change_confirm_title": {
+    "az": "Niyyət dəyişdirilsin?",
+    "en": "Change your intention?",
+    "ru": "Изменить намерение?",
+    "tr": "Niyet değiştirilsin mi?"
+  },
+  "ritual_change_confirm_body": {
+    "az": "Cari irəliləyiş sıfırlanacaq və yeni dövr 1-ci gündən başlayacaq.",
+    "en": "Your current progress will be reset and a new run will start from day 1.",
+    "ru": "Текущий прогресс обнулится, и новый цикл начнётся с первого дня.",
+    "tr": "Mevcut ilerleme sıfırlanacak ve yeni döngü 1. günden başlayacak."
+  },
+  "ritual_change": {
+    "az": "Dəyiş",
+    "en": "Change",
+    "ru": "Изменить",
+    "tr": "Değiştir"
+  },
+  "ritual_cancel": {
+    "az": "Ləğv et",
+    "en": "Cancel",
+    "ru": "Отмена",
+    "tr": "İptal"
+  },
+  "ritual_intention_journal_title": {
+    "az": "Yeni Ay niyyəti",
+    "en": "New Moon intention",
+    "ru": "Намерение новолуния",
+    "tr": "Yeni Ay niyeti"
+  },
+  "ritual_aff_morning": {
+    "az": "Səhər",
+    "en": "Morning",
+    "ru": "Утро",
+    "tr": "Sabah"
+  },
+  "ritual_aff_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "ritual_aff_abundance": {
+    "az": "Bolluq",
+    "en": "Abundance",
+    "ru": "Изобилие",
+    "tr": "Bolluk"
+  },
+  "ritual_aff_self_love": {
+    "az": "Özünə sevgi",
+    "en": "Self-love",
+    "ru": "Любовь к себе",
+    "tr": "Öz sevgi"
+  },
+  "ritual_aff_confidence": {
+    "az": "Özünəinam",
+    "en": "Confidence",
+    "ru": "Уверенность",
+    "tr": "Özgüven"
+  },
+  "ritual_aff_success": {
+    "az": "Uğur",
+    "en": "Success",
+    "ru": "Успех",
+    "tr": "Başarı"
+  },
+  "ritual_category": {
+    "az": "Kateqoriya",
+    "en": "Category",
+    "ru": "Категория",
+    "tr": "Kategori"
+  },
+  "ritual_favorite_add": {
+    "az": "Sevimlilərə əlavə et",
+    "en": "Add to favorites",
+    "ru": "Добавить в избранное",
+    "tr": "Favorilere ekle"
+  },
+  "ritual_favorite_remove": {
+    "az": "Sevimlilərdən çıxar",
+    "en": "Remove from favorites",
+    "ru": "Убрать из избранного",
+    "tr": "Favorilerden çıkar"
+  },
+  "ritual_listen": {
+    "az": "Səsli dinlə",
+    "en": "Listen",
+    "ru": "Слушать",
+    "tr": "Sesli dinle"
+  },
+  "ritual_share": {
+    "az": "Paylaş",
+    "en": "Share",
+    "ru": "Поделиться",
+    "tr": "Paylaş"
+  },
+  "ritual_previous": {
+    "az": "Əvvəlki",
+    "en": "Previous",
+    "ru": "Предыдущая",
+    "tr": "Önceki"
+  },
+  "ritual_next": {
+    "az": "Növbəti",
+    "en": "Next",
+    "ru": "Следующая",
+    "tr": "Sonraki"
+  },
+  "ritual_use_as_intention": {
+    "az": "Niyyət kimi seç",
+    "en": "Use as intention",
+    "ru": "Сделать намерением",
+    "tr": "Niyet olarak seç"
+  },
+  "ritual_audio_soon": {
+    "az": "Səsli dinləmə tezliklə gəlir",
+    "en": "Audio is coming soon",
+    "ru": "Озвучка скоро появится",
+    "tr": "Sesli dinleme yakında"
+  },
+  "ritual_share_soon": {
+    "az": "Paylaşma tezliklə gəlir",
+    "en": "Sharing is coming soon",
+    "ru": "Возможность поделиться скоро появится",
+    "tr": "Paylaşma yakında"
+  },
+  "ritual_vision_eyebrow": {
+    "az": "Vision board",
+    "en": "Vision board",
+    "ru": "Доска желаний",
+    "tr": "Vision board"
+  },
+  "ritual_vision_default_title": {
+    "az": "{year} lövhəm",
+    "en": "My {year} board",
+    "ru": "Моя доска {year}",
+    "tr": "{year} panom"
+  },
+  "ritual_vb_all": {
+    "az": "Hamısı",
+    "en": "All",
+    "ru": "Все",
+    "tr": "Tümü"
+  },
+  "ritual_vb_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "ritual_vb_career": {
+    "az": "Karyera",
+    "en": "Career",
+    "ru": "Карьера",
+    "tr": "Kariyer"
+  },
+  "ritual_vb_money": {
+    "az": "Bolluq",
+    "en": "Abundance",
+    "ru": "Изобилие",
+    "tr": "Bolluk"
+  },
+  "ritual_vb_travel": {
+    "az": "Səyahət",
+    "en": "Travel",
+    "ru": "Путешествия",
+    "tr": "Seyahat"
+  },
+  "ritual_vb_goals": {
+    "az": "Məqsədlər",
+    "en": "Goals",
+    "ru": "Цели",
+    "tr": "Hedefler"
+  },
+  "ritual_vb_add": {
+    "az": "Şəkil, sitat və ya məqsəd",
+    "en": "Image, quote or goal",
+    "ru": "Картинка, цитата или цель",
+    "tr": "Görsel, alıntı veya hedef"
+  },
+  "ritual_vb_add_title": {
+    "az": "Lövhəyə əlavə et",
+    "en": "Add to board",
+    "ru": "Добавить на доску",
+    "tr": "Panoya ekle"
+  },
+  "ritual_vb_type_quote": {
+    "az": "Sitat",
+    "en": "Quote",
+    "ru": "Цитата",
+    "tr": "Alıntı"
+  },
+  "ritual_vb_type_goals": {
+    "az": "Məqsədlər",
+    "en": "Goals",
+    "ru": "Цели",
+    "tr": "Hedefler"
+  },
+  "ritual_vb_type_mood": {
+    "az": "Əhval kartı",
+    "en": "Mood tile",
+    "ru": "Карточка настроения",
+    "tr": "Ruh hali kartı"
+  },
+  "ritual_vb_quote_hint": {
+    "az": "Sakit həyat, dolu ürək.",
+    "en": "A calm life, a full heart.",
+    "ru": "Спокойная жизнь, полное сердце.",
+    "tr": "Sakin bir hayat, dolu bir kalp."
+  },
+  "ritual_vb_goals_label": {
+    "az": "Məqsədlər (hər sətirdə bir)",
+    "en": "Goals (one per line)",
+    "ru": "Цели (по одной в строке)",
+    "tr": "Hedefler (her satıra bir)"
+  },
+  "ritual_vb_goals_hint": {
+    "az": "Sürücülük vəsiqəsi\nİngiliscə C1",
+    "en": "Driving licence\nEnglish C1",
+    "ru": "Водительские права\nАнглийский C1",
+    "tr": "Ehliyet\nİngilizce C1"
+  },
+  "ritual_vb_caption_label": {
+    "az": "Başlıq",
+    "en": "Caption",
+    "ru": "Подпись",
+    "tr": "Başlık"
+  },
+  "ritual_vb_caption_hint": {
+    "az": "Dəniz kənarında ev",
+    "en": "A house by the sea",
+    "ru": "Дом у моря",
+    "tr": "Deniz kenarında bir ev"
+  },
+  "ritual_vb_color": {
+    "az": "Rəng",
+    "en": "Colour",
+    "ru": "Цвет",
+    "tr": "Renk"
+  },
+  "ritual_vb_photo_soon": {
+    "az": "Şəkil əlavə etmə tezliklə gəlir — hələlik rəngli kart yarat.",
+    "en": "Photos are coming soon — create a colour tile for now.",
+    "ru": "Фото скоро появятся — пока создай цветную карточку.",
+    "tr": "Fotoğraf ekleme yakında — şimdilik renkli bir kart oluştur."
+  },
+  "ritual_vb_save": {
+    "az": "Əlavə et",
+    "en": "Add",
+    "ru": "Добавить",
+    "tr": "Ekle"
+  },
+  "ritual_vb_delete_title": {
+    "az": "Silinsin?",
+    "en": "Delete?",
+    "ru": "Удалить?",
+    "tr": "Silinsin mi?"
+  },
+  "ritual_vb_delete_body": {
+    "az": "Bu element lövhədən silinəcək.",
+    "en": "This item will be removed from your board.",
+    "ru": "Этот элемент будет удалён с доски.",
+    "tr": "Bu öğe panodan silinecek."
+  },
+  "ritual_delete": {
+    "az": "Sil",
+    "en": "Delete",
+    "ru": "Удалить",
+    "tr": "Sil"
+  },
+  "ritual_vb_rename": {
+    "az": "Lövhənin adını dəyiş",
+    "en": "Rename board",
+    "ru": "Переименовать доску",
+    "tr": "Panoyu yeniden adlandır"
+  },
+  "ritual_vb_title_label": {
+    "az": "Lövhənin adı",
+    "en": "Board name",
+    "ru": "Название доски",
+    "tr": "Pano adı"
+  },
+  "ritual_save": {
+    "az": "Yadda saxla",
+    "en": "Save",
+    "ru": "Сохранить",
+    "tr": "Kaydet"
+  },
+  "ritual_vb_empty": {
+    "az": "Bu bölmə hələ boşdur",
+    "en": "Nothing here yet",
+    "ru": "Здесь пока пусто",
+    "tr": "Burası henüz boş"
+  },
+  "ritual_vb_delete_hint": {
+    "az": "Silmək üçün basıb saxla",
+    "en": "Long press to delete",
+    "ru": "Удерживай, чтобы удалить",
+    "tr": "Silmek için basılı tut"
+  },
+  "ritual_fm_step": {
+    "az": "Addım {n} · {name}",
+    "en": "Step {n} · {name}",
+    "ru": "Шаг {n} · {name}",
+    "tr": "Adım {n} · {name}"
+  },
+  "ritual_fm_breath": {
+    "az": "Nəfəs",
+    "en": "Breath",
+    "ru": "Дыхание",
+    "tr": "Nefes"
+  },
+  "ritual_fm_gratitude": {
+    "az": "Minnətdarlıq",
+    "en": "Gratitude",
+    "ru": "Благодарность",
+    "tr": "Şükran"
+  },
+  "ritual_fm_release": {
+    "az": "Burax",
+    "en": "Release",
+    "ru": "Отпускание",
+    "tr": "Bırak"
+  },
+  "ritual_fm_complete": {
+    "az": "Tamamlama",
+    "en": "Completion",
+    "ru": "Завершение",
+    "tr": "Tamamlama"
+  },
+  "ritual_fm_title_1": {
+    "az": "Ayın işığına nəfəs al",
+    "en": "Breathe in the moonlight",
+    "ru": "Вдохни лунный свет",
+    "tr": "Ay ışığını içine çek"
+  },
+  "ritual_fm_body_1": {
+    "az": "4 saniyə al, 4 saniyə saxla, 6 saniyə burax. Üç dəfə təkrarla.",
+    "en": "Breathe in for 4 seconds, hold for 4, breathe out for 6. Repeat three times.",
+    "ru": "Вдох на 4 секунды, задержка на 4, выдох на 6. Повтори три раза.",
+    "tr": "4 saniye nefes al, 4 saniye tut, 6 saniyede ver. Üç kez tekrarla."
+  },
+  "ritual_fm_cta_1": {
+    "az": "Hazıram",
+    "en": "I'm ready",
+    "ru": "Я готова",
+    "tr": "Hazırım"
+  },
+  "ritual_fm_title_2": {
+    "az": "Bu dövrdə nə böyüdü?",
+    "en": "What grew this cycle?",
+    "ru": "Что выросло за этот цикл?",
+    "tr": "Bu döngüde ne büyüdü?"
+  },
+  "ritual_fm_body_2": {
+    "az": "{date} tarixində qoyduğun niyyətə bax. Kiçik də olsa, hər irəliləyişə təşəkkür et.",
+    "en": "Look back at the intention you set on {date}. Give thanks for every bit of progress, however small.",
+    "ru": "Вспомни намерение, которое ты поставила {date}. Поблагодари за каждый шаг вперёд, даже маленький.",
+    "tr": "{date} tarihinde koyduğun niyete bak. Küçük de olsa her ilerleme için şükret."
+  },
+  "ritual_fm_cta_2": {
+    "az": "Davam et",
+    "en": "Continue",
+    "ru": "Продолжить",
+    "tr": "Devam et"
+  },
+  "ritual_fm_title_3": {
+    "az": "Artıq sənə xidmət etməyən",
+    "en": "What no longer serves you",
+    "ru": "То, что тебе больше не служит",
+    "tr": "Artık sana hizmet etmeyen"
+  },
+  "ritual_fm_body_3": {
+    "az": "Bir vərdiş, qorxu və ya düşüncə. Yaz və onu Ayın işığına təhvil ver.",
+    "en": "A habit, a fear or a thought. Write it down and hand it over to the moonlight.",
+    "ru": "Привычка, страх или мысль. Запиши и передай это лунному свету.",
+    "tr": "Bir alışkanlık, korku ya da düşünce. Yaz ve onu Ay ışığına teslim et."
+  },
+  "ritual_fm_cta_3": {
+    "az": "Buraxıram",
+    "en": "I release it",
+    "ru": "Отпускаю",
+    "tr": "Bırakıyorum"
+  },
+  "ritual_fm_title_4": {
+    "az": "Yer açıldı",
+    "en": "Space has opened",
+    "ru": "Место освободилось",
+    "tr": "Yer açıldı"
+  },
+  "ritual_fm_body_4": {
+    "az": "Buraxdığın hər şey yeni niyyətlər üçün boşluq yaradır. Növbəti Yeni Ay: {date}.",
+    "en": "Everything you released makes room for new intentions. Next New Moon: {date}.",
+    "ru": "Всё, что ты отпустила, освобождает место для новых намерений. Следующее новолуние: {date}.",
+    "tr": "Bıraktığın her şey yeni niyetler için yer açar. Sonraki Yeni Ay: {date}."
+  },
+  "ritual_fm_cta_4": {
+    "az": "Ritualı bitir",
+    "en": "Finish ritual",
+    "ru": "Завершить ритуал",
+    "tr": "Ritüeli bitir"
+  },
+  "ritual_fm_release_label": {
+    "az": "Buraxmaq istədiyin",
+    "en": "What you want to release",
+    "ru": "Что ты хочешь отпустить",
+    "tr": "Bırakmak istediğin"
+  },
+  "ritual_fm_release_hint": {
+    "az": "Məni geri saxlayan qorxu…",
+    "en": "The fear that holds me back…",
+    "ru": "Страх, который меня сдерживает…",
+    "tr": "Beni geri tutan korku…"
+  },
+  "ritual_fm_prev": {
+    "az": "Əvvəlki addım",
+    "en": "Previous step",
+    "ru": "Предыдущий шаг",
+    "tr": "Önceki adım"
+  },
+  "ritual_fm_journal_title": {
+    "az": "Tam Ay · buraxdıqlarım",
+    "en": "Full Moon · what I released",
+    "ru": "Полнолуние · что я отпускаю",
+    "tr": "Dolunay · bıraktıklarım"
+  },
+  "ritual_fm_saved": {
+    "az": "Jurnalına yazıldı",
+    "en": "Saved to your journal",
+    "ru": "Сохранено в дневник",
+    "tr": "Günlüğüne kaydedildi"
+  },
+  "ritual_breath_in": {
+    "az": "Nəfəs al",
+    "en": "Breathe in",
+    "ru": "Вдох",
+    "tr": "Nefes al"
+  },
+  "ritual_breath_hold": {
+    "az": "Saxla",
+    "en": "Hold",
+    "ru": "Задержка",
+    "tr": "Tut"
+  },
+  "ritual_breath_out": {
+    "az": "Burax",
+    "en": "Breathe out",
+    "ru": "Выдох",
+    "tr": "Nefes ver"
+  },
+  "ritual_close": {
+    "az": "Bağla",
+    "en": "Close",
+    "ru": "Закрыть",
+    "tr": "Kapat"
+  },
+  "ritual_planet_mercury": {
+    "az": "Merkuri",
+    "en": "Mercury",
+    "ru": "Меркурий",
+    "tr": "Merkür"
+  },
+  "ritual_planet_venus": {
+    "az": "Venera",
+    "en": "Venus",
+    "ru": "Венера",
+    "tr": "Venüs"
+  },
+  "ritual_planet_mars": {
+    "az": "Mars",
+    "en": "Mars",
+    "ru": "Марс",
+    "tr": "Mars"
+  },
+  "ritual_event_solar_eclipse": {
+    "az": "Günəş tutulması",
+    "en": "Solar eclipse",
+    "ru": "Солнечное затмение",
+    "tr": "Güneş tutulması"
+  },
+  "ritual_event_lunar_eclipse": {
+    "az": "Ay tutulması",
+    "en": "Lunar eclipse",
+    "ru": "Лунное затмение",
+    "tr": "Ay tutulması"
+  },
+  "ritual_event_station_retrograde": {
+    "az": "{planet} retroqrad başlayır",
+    "en": "{planet} turns retrograde",
+    "ru": "{planet}: разворот в ретроград",
+    "tr": "{planet} retroya başlıyor"
+  },
+  "ritual_event_station_direct": {
+    "az": "{planet} düz hərəkətə keçir",
+    "en": "{planet} turns direct",
+    "ru": "{planet}: разворот в директ",
+    "tr": "{planet} düz harekete geçiyor"
+  },
+  "ritual_eclipse_penumbral": {
+    "az": "yarımkölgə",
+    "en": "penumbral",
+    "ru": "полутеневое",
+    "tr": "yarı gölge"
+  },
+  "ritual_eclipse_partial": {
+    "az": "qismən",
+    "en": "partial",
+    "ru": "частное",
+    "tr": "parçalı"
+  },
+  "ritual_eclipse_annular": {
+    "az": "halqavari",
+    "en": "annular",
+    "ru": "кольцеобразное",
+    "tr": "halkalı"
+  },
+  "ritual_eclipse_total": {
+    "az": "tam",
+    "en": "total",
+    "ru": "полное",
+    "tr": "tam"
+  },
+  "ritual_exact_time": {
+    "az": "Dəqiq an {time}",
+    "en": "Exact at {time}",
+    "ru": "Точно в {time}",
+    "tr": "Tam an {time}"
+  }
+}

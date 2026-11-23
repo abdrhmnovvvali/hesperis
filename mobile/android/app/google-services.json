@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "563428711499",
+    "project_id": "hesperis-b0660",
+    "storage_bucket": "hesperis-b0660.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563428711499:android:17c4a75287e6c92ef081ce",
+        "android_client_info": {
+          "package_name": "com.app.hesperis"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUKiGY0eRC4XAoSJCyzhm2oMtB1GdHX2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

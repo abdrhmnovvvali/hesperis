@@ -1,0 +1,566 @@
+{
+  "tarot_subtitle": {
+    "az": "Simvolik bələdçi",
+    "en": "Symbolic guide",
+    "ru": "Символический проводник",
+    "tr": "Sembolik rehber"
+  },
+  "tarot_title": {
+    "az": "Tarot",
+    "en": "Tarot",
+    "ru": "Таро",
+    "tr": "Tarot"
+  },
+  "tarot_library_button": {
+    "az": "78 kart",
+    "en": "78 cards",
+    "ru": "78 карт",
+    "tr": "78 kart"
+  },
+  "tarot_daily_title": {
+    "az": "Günün kartı",
+    "en": "Card of the day",
+    "ru": "Карта дня",
+    "tr": "Günün kartı"
+  },
+  "tarot_daily_revealed": {
+    "az": "Günün kartı · açılıb",
+    "en": "Card of the day · revealed",
+    "ru": "Карта дня · открыта",
+    "tr": "Günün kartı · açıldı"
+  },
+  "tarot_daily_waiting_title": {
+    "az": "Kartın səni gözləyir",
+    "en": "Your card is waiting",
+    "ru": "Твоя карта ждёт",
+    "tr": "Kartın seni bekliyor"
+  },
+  "tarot_daily_waiting_sub": {
+    "az": "Nəfəs al, gününü düşün və kartı aç.",
+    "en": "Take a breath, think of your day and reveal your card.",
+    "ru": "Сделай вдох, подумай о своём дне и открой карту.",
+    "tr": "Nefes al, gününü düşün ve kartını aç."
+  },
+  "tarot_read_full": {
+    "az": "Tam oxu →",
+    "en": "Read in full →",
+    "ru": "Читать полностью →",
+    "tr": "Tamamını oku →"
+  },
+  "tarot_open_card": {
+    "az": "Toxun və aç →",
+    "en": "Tap to reveal →",
+    "ru": "Коснись, чтобы открыть →",
+    "tr": "Dokun ve aç →"
+  },
+  "tarot_free_left": {
+    "az": "Bu gün {count} pulsuz oxuma qalıb",
+    "en": "{count} free reading left today",
+    "ru": "Бесплатных раскладов сегодня: {count}",
+    "tr": "Bugün {count} ücretsiz okuma kaldı"
+  },
+  "tarot_free_none": {
+    "az": "Bugünkü pulsuz oxuma bitib",
+    "en": "Today's free reading is used",
+    "ru": "Бесплатный расклад на сегодня использован",
+    "tr": "Bugünkü ücretsiz okuma bitti"
+  },
+  "tarot_video_bonus": {
+    "az": "+1 video ilə",
+    "en": "+1 with a video",
+    "ru": "+1 за видео",
+    "tr": "Videoyla +1"
+  },
+  "tarot_video_soon": {
+    "az": "Video ilə bonus oxuma tezliklə əlavə olunacaq",
+    "en": "Bonus readings for a video are coming soon",
+    "ru": "Бонусные расклады за видео скоро появятся",
+    "tr": "Video ile bonus okuma yakında geliyor"
+  },
+  "tarot_spreads": {
+    "az": "Açılışlar",
+    "en": "Spreads",
+    "ru": "Расклады",
+    "tr": "Açılımlar"
+  },
+  "tarot_spread_yes_no": {
+    "az": "Bəli və ya Xeyr",
+    "en": "Yes or No",
+    "ru": "Да или нет",
+    "tr": "Evet ya da Hayır"
+  },
+  "tarot_spread_yes_no_sub": {
+    "az": "Bir sual, bir kart",
+    "en": "One question, one card",
+    "ru": "Один вопрос, одна карта",
+    "tr": "Bir soru, bir kart"
+  },
+  "tarot_spread_ppf": {
+    "az": "Keçmiş · İndi · Gələcək",
+    "en": "Past · Present · Future",
+    "ru": "Прошлое · Настоящее · Будущее",
+    "tr": "Geçmiş · Şimdi · Gelecek"
+  },
+  "tarot_spread_ppf_sub": {
+    "az": "3 kartlıq klassik açılış",
+    "en": "Classic 3-card spread",
+    "ru": "Классический расклад на 3 карты",
+    "tr": "3 kartlık klasik açılım"
+  },
+  "tarot_spread_mbs": {
+    "az": "Ağıl · Bədən · Ruh",
+    "en": "Mind · Body · Spirit",
+    "ru": "Разум · Тело · Дух",
+    "tr": "Zihin · Beden · Ruh"
+  },
+  "tarot_spread_mbs_sub": {
+    "az": "Daxili balans",
+    "en": "Inner balance",
+    "ru": "Внутренний баланс",
+    "tr": "İç denge"
+  },
+  "tarot_spread_love": {
+    "az": "Sevgi açılışı",
+    "en": "Love spread",
+    "ru": "Расклад на любовь",
+    "tr": "Aşk açılımı"
+  },
+  "tarot_spread_love_sub": {
+    "az": "Hisslər və əlaqə",
+    "en": "Feelings and connection",
+    "ru": "Чувства и связь",
+    "tr": "Duygular ve bağ"
+  },
+  "tarot_spread_career": {
+    "az": "Karyera yolu",
+    "en": "Career path",
+    "ru": "Карьерный путь",
+    "tr": "Kariyer yolu"
+  },
+  "tarot_spread_career_sub": {
+    "az": "Vəziyyət · Çağırış · Məsləhət",
+    "en": "Situation · Challenge · Advice",
+    "ru": "Ситуация · Вызов · Совет",
+    "tr": "Durum · Zorluk · Tavsiye"
+  },
+  "tarot_upright": {
+    "az": "Düz",
+    "en": "Upright",
+    "ru": "Прямая",
+    "tr": "Düz"
+  },
+  "tarot_reversed": {
+    "az": "Tərs",
+    "en": "Reversed",
+    "ru": "Перевёрнутая",
+    "tr": "Ters"
+  },
+  "tarot_reveal_hint": {
+    "az": "Nəfəs al. Gününü düşün.\nHazır olanda karta toxun.",
+    "en": "Breathe. Think about your day.\nTap the card when you are ready.",
+    "ru": "Сделай вдох. Подумай о своём дне.\nКоснись карты, когда будешь готов.",
+    "tr": "Nefes al. Gününü düşün.\nHazır olduğunda karta dokun."
+  },
+  "tarot_flip_card": {
+    "az": "Kartı çevir",
+    "en": "Turn the card over",
+    "ru": "Перевернуть карту",
+    "tr": "Kartı çevir"
+  },
+  "tarot_card_hide_label": {
+    "az": "{name} kartı, gizlətmək üçün toxun",
+    "en": "{name} card, tap to hide",
+    "ru": "Карта «{name}», коснись, чтобы скрыть",
+    "tr": "{name} kartı, gizlemek için dokun"
+  },
+  "tarot_write_journal": {
+    "az": "Cavabını jurnala yaz",
+    "en": "Write your answer in the journal",
+    "ru": "Записать ответ в дневник",
+    "tr": "Cevabını günlüğe yaz"
+  },
+  "tarot_read_reversed": {
+    "az": "Tərsini oxu",
+    "en": "Read the reversed meaning",
+    "ru": "Читать перевёрнутое значение",
+    "tr": "Ters anlamını oku"
+  },
+  "tarot_read_upright": {
+    "az": "Düzünü oxu",
+    "en": "Read the upright meaning",
+    "ru": "Читать прямое значение",
+    "tr": "Düz anlamını oku"
+  },
+  "tarot_share": {
+    "az": "Paylaş",
+    "en": "Share",
+    "ru": "Поделиться",
+    "tr": "Paylaş"
+  },
+  "tarot_share_soon": {
+    "az": "Paylaşma tezliklə əlavə olunacaq",
+    "en": "Sharing is coming soon",
+    "ru": "Возможность поделиться скоро появится",
+    "tr": "Paylaşma yakında geliyor"
+  },
+  "tarot_favorite_add": {
+    "az": "Seçilmişlərə əlavə et",
+    "en": "Save to favorites",
+    "ru": "Добавить в избранное",
+    "tr": "Favorilere ekle"
+  },
+  "tarot_favorite_remove": {
+    "az": "Seçilmişlərdən çıxar",
+    "en": "Remove from favorites",
+    "ru": "Убрать из избранного",
+    "tr": "Favorilerden çıkar"
+  },
+  "tarot_love": {
+    "az": "Sevgi",
+    "en": "Love",
+    "ru": "Любовь",
+    "tr": "Aşk"
+  },
+  "tarot_career": {
+    "az": "Karyera",
+    "en": "Career",
+    "ru": "Карьера",
+    "tr": "Kariyer"
+  },
+  "tarot_meaning_upright": {
+    "az": "Düz mənası",
+    "en": "Upright meaning",
+    "ru": "Прямое значение",
+    "tr": "Düz anlamı"
+  },
+  "tarot_meaning_reversed": {
+    "az": "Tərs mənası",
+    "en": "Reversed meaning",
+    "ru": "Перевёрнутое значение",
+    "tr": "Ters anlamı"
+  },
+  "tarot_card_not_found": {
+    "az": "Kart tapılmadı",
+    "en": "Card not found",
+    "ru": "Карта не найдена",
+    "tr": "Kart bulunamadı"
+  },
+  "tarot_spread_eyebrow": {
+    "az": "{count} kartlıq açılış",
+    "en": "{count}-card spread",
+    "ru": "Расклад на {count} карты",
+    "tr": "{count} kartlık açılım"
+  },
+  "tarot_question_label": {
+    "az": "Sualın",
+    "en": "Your question",
+    "ru": "Твой вопрос",
+    "tr": "Sorun"
+  },
+  "tarot_question_hint": {
+    "az": "Məs. Yeni iş təklifini qəbul etməliyəm?",
+    "en": "E.g. Should I accept the new job offer?",
+    "ru": "Напр.: Принять ли новое предложение о работе?",
+    "tr": "Örn. Yeni iş teklifini kabul etmeli miyim?"
+  },
+  "tarot_pos_past": {
+    "az": "Keçmiş",
+    "en": "Past",
+    "ru": "Прошлое",
+    "tr": "Geçmiş"
+  },
+  "tarot_pos_present": {
+    "az": "İndi",
+    "en": "Present",
+    "ru": "Настоящее",
+    "tr": "Şimdi"
+  },
+  "tarot_pos_future": {
+    "az": "Gələcək",
+    "en": "Future",
+    "ru": "Будущее",
+    "tr": "Gelecek"
+  },
+  "tarot_pos_mind": {
+    "az": "Ağıl",
+    "en": "Mind",
+    "ru": "Разум",
+    "tr": "Zihin"
+  },
+  "tarot_pos_body": {
+    "az": "Bədən",
+    "en": "Body",
+    "ru": "Тело",
+    "tr": "Beden"
+  },
+  "tarot_pos_spirit": {
+    "az": "Ruh",
+    "en": "Spirit",
+    "ru": "Дух",
+    "tr": "Ruh"
+  },
+  "tarot_pos_you": {
+    "az": "Sən",
+    "en": "You",
+    "ru": "Ты",
+    "tr": "Sen"
+  },
+  "tarot_pos_partner": {
+    "az": "Partnyor",
+    "en": "Partner",
+    "ru": "Партнёр",
+    "tr": "Partner"
+  },
+  "tarot_pos_bond": {
+    "az": "Əlaqə",
+    "en": "Bond",
+    "ru": "Связь",
+    "tr": "Bağ"
+  },
+  "tarot_pos_situation": {
+    "az": "Vəziyyət",
+    "en": "Situation",
+    "ru": "Ситуация",
+    "tr": "Durum"
+  },
+  "tarot_pos_challenge": {
+    "az": "Çağırış",
+    "en": "Challenge",
+    "ru": "Вызов",
+    "tr": "Zorluk"
+  },
+  "tarot_pos_advice": {
+    "az": "Məsləhət",
+    "en": "Advice",
+    "ru": "Совет",
+    "tr": "Tavsiye"
+  },
+  "tarot_pick_hint": {
+    "az": "İntuisiyana güvən — {count} kart seç",
+    "en": "Trust your intuition — pick {count} more",
+    "ru": "Доверься интуиции — выбери ещё {count}",
+    "tr": "Sezgine güven — {count} kart seç"
+  },
+  "tarot_pick_ready": {
+    "az": "Kartların hazırdır",
+    "en": "Your cards are ready",
+    "ru": "Твои карты готовы",
+    "tr": "Kartların hazır"
+  },
+  "tarot_deck_label": {
+    "az": "Kart dəstəsi",
+    "en": "Card deck",
+    "ru": "Колода карт",
+    "tr": "Kart destesi"
+  },
+  "tarot_deck_card": {
+    "az": "Kart {n}",
+    "en": "Card {n}",
+    "ru": "Карта {n}",
+    "tr": "Kart {n}"
+  },
+  "tarot_show_reading": {
+    "az": "Oxumanı göstər",
+    "en": "Show my reading",
+    "ru": "Показать расклад",
+    "tr": "Okumamı göster"
+  },
+  "tarot_draw_failed": {
+    "az": "Kartları çəkmək alınmadı, yenidən cəhd et",
+    "en": "Could not draw the cards, try again",
+    "ru": "Не удалось вытянуть карты, попробуй ещё раз",
+    "tr": "Kartlar çekilemedi, tekrar dene"
+  },
+  "tarot_result_title": {
+    "az": "Sənin oxuman",
+    "en": "Your reading",
+    "ru": "Твой расклад",
+    "tr": "Okuman"
+  },
+  "tarot_cards_tablist": {
+    "az": "Kartlar",
+    "en": "Cards",
+    "ru": "Карты",
+    "tr": "Kartlar"
+  },
+  "tarot_overall_message": {
+    "az": "Ümumi mesaj",
+    "en": "Overall message",
+    "ru": "Общее послание",
+    "tr": "Genel mesaj"
+  },
+  "tarot_synthesis": {
+    "az": "{first} səni {firstKeyword} mövzusuna qaytarır, {second} indi {secondKeyword} üzərində dayanmağı xatırladır, {third} isə {thirdKeyword} yolunu açır.",
+    "en": "{first} takes you back to {firstKeyword}, {second} asks you to stay with {secondKeyword} right now, and {third} opens the way to {thirdKeyword}.",
+    "ru": "«{first}» возвращает тебя к теме «{firstKeyword}», «{second}» просит сейчас остановиться на теме «{secondKeyword}», а «{third}» открывает путь к теме «{thirdKeyword}».",
+    "tr": "{first} seni {firstKeyword} konusuna geri götürüyor, {second} şu an {secondKeyword} üzerinde durmanı hatırlatıyor, {third} ise {thirdKeyword} yolunu açıyor."
+  },
+  "tarot_synthesis_flow": {
+    "az": "Enerji axındadır — qərarı qorxudan yox, dəyərlərindən ver.",
+    "en": "The energy is flowing — decide from your values, not from fear.",
+    "ru": "Энергия в потоке — решай исходя из ценностей, а не из страха.",
+    "tr": "Enerji akışta — kararını korkudan değil, değerlerinden ver."
+  },
+  "tarot_synthesis_one_reversed": {
+    "az": "Tərs kart diqqət tələb edən sahəni göstərir: oradan başla.",
+    "en": "The reversed card points to what needs attention: start there.",
+    "ru": "Перевёрнутая карта указывает, что требует внимания: начни с этого.",
+    "tr": "Ters kart dikkat isteyen alanı gösteriyor: oradan başla."
+  },
+  "tarot_synthesis_many_reversed": {
+    "az": "Bir neçə kart tərsdir — tələsmə, əvvəlcə daxili maneələrə bax.",
+    "en": "Several cards are reversed — slow down and look at inner blocks first.",
+    "ru": "Несколько карт перевёрнуты — не спеши, сначала посмотри на внутренние преграды.",
+    "tr": "Birkaç kart ters — acele etme, önce içsel engellere bak."
+  },
+  "tarot_redraw": {
+    "az": "Yenidən çək",
+    "en": "Draw again",
+    "ru": "Вытянуть снова",
+    "tr": "Yeniden çek"
+  },
+  "tarot_save_journal": {
+    "az": "Jurnala saxla",
+    "en": "Save to journal",
+    "ru": "Сохранить в дневник",
+    "tr": "Günlüğe kaydet"
+  },
+  "tarot_saved_journal": {
+    "az": "Oxuma jurnala saxlanıldı",
+    "en": "Reading saved to your journal",
+    "ru": "Расклад сохранён в дневнике",
+    "tr": "Okuma günlüğe kaydedildi"
+  },
+  "tarot_save_failed": {
+    "az": "Saxlamaq alınmadı",
+    "en": "Could not save",
+    "ru": "Не удалось сохранить",
+    "tr": "Kaydedilemedi"
+  },
+  "tarot_yes_no_label": {
+    "az": "Sualını bəli/xeyr formasında yaz",
+    "en": "Write a yes/no question",
+    "ru": "Задай вопрос, на который можно ответить «да» или «нет»",
+    "tr": "Sorunu evet/hayır biçiminde yaz"
+  },
+  "tarot_yes_no_hint": {
+    "az": "Məs. Bu həftə ona yazmalıyam?",
+    "en": "E.g. Should I text them this week?",
+    "ru": "Напр.: Написать ли ему на этой неделе?",
+    "tr": "Örn. Bu hafta ona yazmalı mıyım?"
+  },
+  "tarot_yes_no_focus": {
+    "az": "Sualına fokuslan və kartı çək",
+    "en": "Focus on your question and draw a card",
+    "ru": "Сосредоточься на вопросе и вытяни карту",
+    "tr": "Soruna odaklan ve kartı çek"
+  },
+  "tarot_answer_yes": {
+    "az": "Bəli",
+    "en": "Yes",
+    "ru": "Да",
+    "tr": "Evet"
+  },
+  "tarot_answer_maybe": {
+    "az": "Hələ tez",
+    "en": "Not yet",
+    "ru": "Пока рано",
+    "tr": "Henüz erken"
+  },
+  "tarot_answer_no": {
+    "az": "Xeyr",
+    "en": "No",
+    "ru": "Нет",
+    "tr": "Hayır"
+  },
+  "tarot_draw_card": {
+    "az": "Kartı çək",
+    "en": "Draw a card",
+    "ru": "Вытянуть карту",
+    "tr": "Kartı çek"
+  },
+  "tarot_new_question": {
+    "az": "Yeni sual ver",
+    "en": "Ask a new question",
+    "ru": "Задать новый вопрос",
+    "tr": "Yeni soru sor"
+  },
+  "tarot_library_title": {
+    "az": "Kart kitabxanası",
+    "en": "Card library",
+    "ru": "Библиотека карт",
+    "tr": "Kart kütüphanesi"
+  },
+  "tarot_search_label": {
+    "az": "Kart axtar",
+    "en": "Search cards",
+    "ru": "Поиск карт",
+    "tr": "Kart ara"
+  },
+  "tarot_search_hint": {
+    "az": "Kart və ya açar söz axtar",
+    "en": "Search a card or keyword",
+    "ru": "Карта или ключевое слово",
+    "tr": "Kart veya anahtar kelime ara"
+  },
+  "tarot_suits_label": {
+    "az": "Dəst",
+    "en": "Suit",
+    "ru": "Масть",
+    "tr": "Takım"
+  },
+  "tarot_suit_major": {
+    "az": "Böyük Arkana",
+    "en": "Major Arcana",
+    "ru": "Старшие арканы",
+    "tr": "Büyük Arkana"
+  },
+  "tarot_suit_cups": {
+    "az": "Kuboklar",
+    "en": "Cups",
+    "ru": "Кубки",
+    "tr": "Kupalar"
+  },
+  "tarot_suit_swords": {
+    "az": "Qılınclar",
+    "en": "Swords",
+    "ru": "Мечи",
+    "tr": "Kılıçlar"
+  },
+  "tarot_suit_wands": {
+    "az": "Dəyənəklər",
+    "en": "Wands",
+    "ru": "Жезлы",
+    "tr": "Asalar"
+  },
+  "tarot_suit_pentacles": {
+    "az": "Pentakllar",
+    "en": "Pentacles",
+    "ru": "Пентакли",
+    "tr": "Tılsımlar"
+  },
+  "tarot_locked": {
+    "az": "Premium",
+    "en": "Premium",
+    "ru": "Премиум",
+    "tr": "Premium"
+  },
+  "tarot_saved": {
+    "az": "Saxlanılıb",
+    "en": "Saved",
+    "ru": "Сохранено",
+    "tr": "Kaydedildi"
+  },
+  "tarot_empty_title": {
+    "az": "Heç nə tapılmadı",
+    "en": "Nothing found",
+    "ru": "Ничего не найдено",
+    "tr": "Hiçbir şey bulunamadı"
+  },
+  "tarot_empty_sub": {
+    "az": "Başqa ad və ya açar söz yoxla",
+    "en": "Try another name or keyword",
+    "ru": "Попробуй другое название или слово",
+    "tr": "Başka bir ad veya kelime dene"
+  }
+}

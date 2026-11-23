@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local env & data
+.env
+# Firebase service account (secret)
+firebase-service-account.json
+*-firebase-adminsdk-*.json
+.pgdata/
+.pgdata-test/
+
+# Generated Prisma client (run `npm run prisma:generate`)
+src/generated/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

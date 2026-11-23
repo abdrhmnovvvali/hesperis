@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Ay təqvimi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="50" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Ay təqvimi" back="Ritual.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 24px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" aria-label="Əvvəlki ay" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #2A2347; background: transparent; color: #C9B8F0; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px">Noyabr 2026</h1>
+      <button type="button" aria-label="Növbəti ay" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #2A2347; background: transparent; color: #C9B8F0; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 20px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11px; color: #8F87AD">
+        <span>B.e</span><span>Ç.a</span><span>Ç</span><span>C.a</span><span>C</span><span>Ş</span><span>B</span>
+      </div>
+      <div role="grid" aria-label="Noyabr günləri" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <button type="button" aria-label="{{c.label}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="{{c.style}}">
+            <span style="font-size: 12px; color: {{c.numColor}}">{{c.day}}</span>
+            <span style="{{c.moon}}"><span style="{{c.shade}}"></span></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, #241C47 0%, #16122B 65%); border: 1px solid #2E2650">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px">{{sel.title}}</span>
+        <span style="font-size: 12px; color: #A79FC2">{{sel.date}}</span>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <span style="height: 26px; padding: 0 10px; border-radius: 13px; background: #1F1A3A; color: #C9B8F0; font-size: 12px; display: flex; align-items: center">İşıq {{sel.pct}}%</span>
+        <span style="height: 26px; padding: 0 10px; border-radius: 13px; background: #1F1A3A; color: #C9B8F0; font-size: 12px; display: flex; align-items: center">Ay {{sel.sign}}</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #E9E4F7">{{sel.text}}</p>
+    </div>
+
+    <div style="display: flex; gap: 16px; justify-content: center; font-size: 12px; color: #A79FC2">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 5px; border: 1px solid #C9B8F0; background: #0B0A1A"></span>Yeni Ay · 9 noy</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #E6C98A; box-shadow: 0 0 6px #E6C98A"></span>Tam Ay · 24 noy</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 21 };
+  }
+  renderVals() {
+    const newMoon = 9;
+    const syn = 29.53;
+    const signs = ['Qoç', 'Buğa', 'Əkizlər', 'Xərçəng', 'Şir', 'Qız', 'Tərəzi', 'Əqrəb', 'Oxatan', 'Oğlaq', 'Dolça', 'Balıqlar'];
+    const phase = (d) => {
+      const age = ((d - newMoon) % syn + syn) % syn;
+      const f = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+      return { age, f, waxing: age < syn / 2 };
+    };
+    const name = (p) => p.f < 0.03 ? 'Yeni Ay' : p.f > 0.97 ? 'Tam Ay' : p.waxing ? (p.f < 0.45 ? 'Böyüyən aypara' : p.f < 0.55 ? 'İlk rüb' : 'Böyüyən Ay') : (p.f < 0.45 ? 'Kiçilən aypara' : p.f < 0.55 ? 'Son rüb' : 'Kiçilən Ay');
+    const texts = {
+      'Yeni Ay': 'Yeni niyyətlər qoymaq üçün ən güclü an. Ayın sonuna qədər nəyi böyütmək istədiyini yaz.',
+      'Tam Ay': 'Buraxma və minnətdarlıq vaxtı. Artıq sənə xidmət etməyən nəyi isə yazıb burax.',
+      'Böyüyən Ay': 'Niyyətlərini gücləndir və hərəkətə keç. Kiçik addımlar böyük nəticə verir.',
+      'Böyüyən aypara': 'Toxum cücərir. Planı konkretləşdir və ilk addımı at.',
+      'İlk rüb': 'Maneələrlə üzləşmə vaxtı. Qərarlı ol, istiqaməti dəyişmə.',
+      'Kiçilən Ay': 'Nəticələri dəyərləndir, öyrəndiklərinə görə minnətdar ol.',
+      'Son rüb': 'Təmizlənmə: lazımsız öhdəlikləri azalt.',
+      'Kiçilən aypara': 'Dincəl və içəri dön. Yeni dövrə hazırlaş.'
+    };
+    const cells = [];
+    for (let i = 0; i < 6; i++) cells.push({ day: '', label: 'boş', pressed: 'false', pick: () => {}, numColor: 'transparent', style: 'height: 46px; border: none; background: transparent', moon: 'display: none', shade: '' });
+    for (let d = 1; d <= 30; d++) {
+      const p = phase(d);
+      const on = d === this.state.sel;
+      const today = d === 21;
+      const size = 14;
+      const off = (p.waxing ? -1 : 1) * p.f * size * 1.05;
+      cells.push({
+        day: d,
+        label: d + ' noyabr, ' + name(p),
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ sel: d }),
+        numColor: on ? '#0B0A1A' : today ? '#E6C98A' : '#E9E4F7',
+        style: 'height: 46px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: inherit; cursor: pointer; padding: 0; ' + (on ? 'background: #E6C98A; border: none' : today ? 'background: transparent; border: 1px solid #E6C98A' : 'background: transparent; border: 1px solid transparent'),
+        moon: 'position: relative; width: ' + size + 'px; height: ' + size + 'px; border-radius: 50%; overflow: hidden; background: ' + (on ? '#0B0A1A' : '#E6C98A') + (p.f > 0.97 && !on ? '; box-shadow: 0 0 6px #E6C98A' : ''),
+        shade: 'position: absolute; top: 0; left: ' + off.toFixed(1) + 'px; width: ' + size + 'px; height: ' + size + 'px; border-radius: 50%; background: ' + (on ? '#B8995A' : '#2A2347') + (p.f > 0.97 ? '; display: none' : '')
+      });
+    }
+    const sp = phase(this.state.sel);
+    const nm = name(sp);
+    return {
+      cells,
+      sel: {
+        title: nm,
+        date: this.state.sel + ' noyabr',
+        pct: Math.round(sp.f * 100),
+        sign: signs[(Math.floor((this.state.sel - 1) * 12 / 27.3) + 7) % 12],
+        text: texts[nm]
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Mən</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="top" density="50" hint-size="390px,844px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 52px 20px 16px">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <div style="width: 58px; height: 58px; flex-shrink: 0; border-radius: 29px; background: radial-gradient(circle, #2A2150, #16122B); border: 1px solid #E6C98A; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #E6C98A">N</div>
+      <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+        <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1">Nərmin</h1>
+        <div style="font-size: 12px; color: #A79FC2">&#9737;&#65038; Əqrəb · &#9789;&#65038; Balıqlar · &#8593; Oxatan</div>
+      </div>
+      <a href="Settings.dc.html" aria-label="Tənzimləmələr" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #2A2347; background: rgba(22,18,43,0.9); color: #C9B8F0; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 20px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 14px; font-weight: 600">Əhvalın və Ay</span>
+        <span style="font-size: 12px; color: #8F87AD">Son 7 gün</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 70px" role="img" aria-label="Son 7 günün əhval qrafiki">
+        <sc-for list="{{mood}}" as="m" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end">
+            <div style="{{m.bar}}"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 10px; color: #8F87AD">
+        <sc-for list="{{mood}}" as="m" hint-placeholder-count="7"><span>{{m.d}}</span></sc-for>
+      </div>
+      <span style="font-size: 12px; color: #C9B8F0">Ay böyüdükcə enerjin də artır — 3 gündür yüksəlişdəsən.</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="ShadowWork.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #1A1530, #0F0C1F); border: 1px solid #2A2347; text-decoration: none; color: #F4F0FF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9B8F0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18" fill="#C9B8F0" fill-opacity="0.3"></path></svg>
+        <span style="font-size: 14px; font-weight: 600">Shadow work</span>
+        <span style="font-size: 11px; color: #A79FC2">Mövzu 3 / 8 · Sərhədlər</span>
+      </a>
+      <a href="PersonalityTest.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; text-decoration: none; color: #F4F0FF">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6C98A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2l-5-10V3"></path></svg>
+        <span style="font-size: 14px; font-weight: 600">Testlər</span>
+        <span style="font-size: 11px; color: #A79FC2">Sevgi dili · yeni</span>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Jurnalım</h2>
+        <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: #A79FC2">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Yalnız səninlə</span>
+      </div>
+      <div style="display: flex; gap: 6px; overflow: hidden">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+      <sc-for list="{{entries}}" as="e" hint-placeholder-count="2">
+        <a href="JournalEditor.dc.html" style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(18,15,36,0.92); border: 1px solid #221C3D; text-decoration: none; color: #F4F0FF">
+          <span style="width: 4px; border-radius: 2px; background: {{e.color}}; flex-shrink: 0"></span>
+          <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+            <span style="display: flex; gap: 8px; font-size: 11px; color: #A79FC2"><span style="color: {{e.color}}; font-weight: 600">{{e.type}}</span><span>{{e.date}}</span></span>
+            <span style="font-size: 14px; line-height: 1.4; color: #E9E4F7">{{e.text}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <a href="JournalEditor.dc.html" aria-label="Yeni qeyd" style="position: absolute; right: 20px; bottom: 100px; width: 56px; height: 56px; border-radius: 28px; background: #E6C98A; color: #0B0A1A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(230,201,138,0.35)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+  </a>
+
+  <div style="position: relative"><dc-import name="TabBar" active="me" hint-size="390px,84px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all' };
+  }
+  renderVals() {
+    const all = [
+      { kind: 'gratitude', type: 'Minnətdarlıq', date: 'Bu gün', text: 'Anamın səhər zəngi, bitirdiyim layihə.', color: '#E6C98A' },
+      { kind: 'dream', type: 'Yuxu', date: 'Dünən', text: 'Dənizin üstündə uçurdum, su gümüş rəngində idi.', color: '#C9B8F0' },
+      { kind: 'shadow', type: 'Shadow work', date: '18 noy', text: 'Tənqid olunanda niyə özümü bu qədər müdafiə edirəm?', color: '#8F87AD' },
+      { kind: 'tarot', type: 'Tarot', date: '17 noy', text: 'Qılıncların İkilisi — qərarsızlıq haqqında.', color: '#8FD9B6' }
+    ];
+    const chip = 'height: 32px; padding: 0 12px; border-radius: 16px; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; ';
+    const f = this.state.filter;
+    const vals = [5, 4, 6, 5, 7, 8, 8];
+    const days = ['B.e', 'Ç.a', 'Ç', 'C.a', 'C', 'Ş', 'B'];
+    return {
+      mood: vals.map((v, i) => ({ d: days[i], bar: 'width: 100%; max-width: 22px; border-radius: 6px; height: ' + (v * 8) + 'px; background: ' + (i === 5 ? 'linear-gradient(180deg, #F3DDAE, #E6C98A)' : 'linear-gradient(180deg, #6B53B8, #3B2A6B)') })),
+      filters: [['all', 'Hamısı'], ['gratitude', 'Minnətdarlıq'], ['dream', 'Yuxu'], ['shadow', 'Shadow'], ['tarot', 'Tarot']].map(([id, label]) => ({
+        label,
+        pressed: f === id ? 'true' : 'false',
+        pick: () => this.setState({ filter: id }),
+        style: chip + (f === id ? 'background: #1F1A3A; color: #E6C98A; border: 1px solid #E6C98A' : 'background: transparent; color: #C9B8F0; border: 1px solid #2A2347')
+      })),
+      entries: (f === 'all' ? all : all.filter((e) => e.kind === f)).slice(0, 2)
+    };
+  }
+}
+</script>
+</body>
+</html>

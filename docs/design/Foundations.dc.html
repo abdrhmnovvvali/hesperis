@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Dizayn əsasları</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1760px; box-sizing: border-box; background: #0B0A1A; color: #F4F0FF; font-family: Inter, system-ui, sans-serif; padding: 72px 80px; display: flex; flex-direction: column; gap: 56px">
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #2A2347; padding-bottom: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #E6C98A">Hesperis · Mystic Luxury</div>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 64px; line-height: 1">Dizayn əsasları</h1>
+    </div>
+    <p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.6; color: #A79FC2">Hər dəyərin yanında Flutter adı var: rənglər <span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">AppColors</span>, mətn <span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">AppTextStyles</span>, ölçülər <span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">AppSpacing / AppRadii</span>. Yalnız qaranlıq tema.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Rənglər</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{colors}}" as="c" hint-placeholder-count="18">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="{{c.swatch}}"></div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 600">{{c.name}}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9B8F0">{{c.token}}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F87AD">{{c.hex}}</span>
+            <span style="font-size: 12px; color: #A79FC2; line-height: 1.4">{{c.use}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Tipoqrafiya</h2>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{type}}" as="t" hint-placeholder-count="9">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #1F1A3A">
+            <span style="{{t.style}}">{{t.sample}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9B8F0">{{t.token}}</span>
+              <span style="font-size: 12px; color: #8F87AD">{{t.spec}}</span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Boşluqlar · AppSpacing</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{spacing}}" as="s" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: 90px 60px minmax(0, 1fr); align-items: center; gap: 12px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9B8F0">{{s.token}}</span>
+              <span style="font-size: 12px; color: #8F87AD">{{s.px}} px</span>
+              <span style="{{s.bar}}"></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Künclər · AppRadii</h2>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap">
+          <sc-for list="{{radii}}" as="r" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
+              <div style="{{r.box}}"></div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9B8F0">{{r.token}}</span>
+              <span style="font-size: 12px; color: #8F87AD">{{r.px}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Səthlər və parıltı</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+          <div style="height: 110px; border-radius: 20px; background: #120F24; border: 1px solid #221C3D; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px">
+            <span style="font-size: 13px; font-weight: 600">Card</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9B8F0">surface1 + line.subtle</span>
+          </div>
+          <div style="height: 110px; border-radius: 20px; background: linear-gradient(160deg, #221B42 0%, #16122B 60%); border: 1px solid #2A2347; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px">
+            <span style="font-size: 13px; font-weight: 600">Hero card</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9B8F0">AppGradients.heroCard</span>
+          </div>
+          <div style="height: 110px; border-radius: 20px; background: #16122B; border: 1px solid rgba(230,201,138,0.55); box-shadow: 0 0 32px rgba(230,201,138,0.18); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px">
+            <span style="font-size: 13px; font-weight: 600">Seçilmiş / Premium</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9B8F0">AppShadows.goldGlow</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #A79FC2; font-weight: 600">Hərəkət · AppDurations</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #E9E4F7; line-height: 1.5">
+          <div><span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">ms150</span> — toxunuş, seçim, toggle</div>
+          <div><span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">ms300</span> — səhifə keçidi (fade + 12px yuxarı), easeOutCubic</div>
+          <div><span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">ms600</span> — kart çevrilməsi (3D Y oxu), parıltı nəbzi</div>
+          <div><span style="font-family: 'JetBrains Mono', monospace; color: #C9B8F0">s2</span> — ulduzların yavaş titrəməsi (sonsuz, opacity 0.3–0.9)</div>
+          <div style="color: #A79FC2">Kart açılışı, jurnal və ritual zamanı heç bir reklam və ya kəskin keçid yoxdur.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (bg, extra) => 'height: 72px; border-radius: 16px; background: ' + bg + '; border: 1px solid ' + (extra || '#2A2347');
+    const colors = [
+      ['Midnight', 'bgBase', '#0B0A1A', 'Əsas fon'],
+      ['Surface 1', 'surface1', '#120F24', 'Kartlar, tab bar'],
+      ['Surface 2', 'surface2', '#16122B', 'Yüksək kartlar, input'],
+      ['Surface 3', 'surface3', '#1F1A3A', 'Seçilmiş fon, chip'],
+      ['Line', 'line', '#2A2347', 'Sərhəd, ayırıcı'],
+      ['Line subtle', 'lineSubtle', '#221C3D', 'Kart sərhədi'],
+      ['Gold', 'gold', '#E6C98A', 'Əsas aksent, CTA'],
+      ['Gold soft', 'goldSoft', '#F3DDAE', 'Hover, parıltı'],
+      ['Gold deep', 'goldDeep', '#B8995A', 'Basılmış vəziyyət'],
+      ['Lavender', 'lavender', '#C9B8F0', 'İkinci aksent, link'],
+      ['Violet', 'violet', '#6B53B8', 'Nebula, qrafik'],
+      ['Violet deep', 'violetDeep', '#3B2A6B', 'Aktiv indikator fonu'],
+      ['Text primary', 'textPrimary', '#F4F0FF', 'Başlıq və əsas mətn'],
+      ['Text secondary', 'textSecondary', '#A79FC2', 'Köməkçi mətn'],
+      ['Text tertiary', 'textTertiary', '#8F87AD', 'İpucu, deaktiv'],
+      ['Success', 'success', '#8FD9B6', 'Tamamlandı'],
+      ['Warning', 'warning', '#F2C46D', 'Retroqrad, xəbərdarlıq'],
+      ['Error', 'error', '#FF8A95', 'Xəta']
+    ].map(([name, token, hex, use]) => ({ name, token: 'AppColors.' + token, hex, use, swatch: sw(hex) }));
+    const serif = "font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; ";
+    const sans = 'font-family: Inter, system-ui, sans-serif; ';
+    const type = [
+      ['Kainatını anla', 'display', 'Cormorant 500 · 44/48', serif + 'font-size: 44px; line-height: 48px'],
+      ['Bugünkü mesajın', 'h1', 'Cormorant 500 · 32/38', serif + 'font-size: 32px; line-height: 38px'],
+      ['Ay dövrü yolun', 'h2', 'Cormorant 500 · 26/32', serif + 'font-size: 26px; line-height: 32px'],
+      ['Ulduz kartı ümidi göstərir', 'quote', 'Cormorant 500 italic · 20/27', serif + 'font-style: italic; font-size: 20px; line-height: 27px'],
+      ['Gündəlik ritual', 'title', 'Inter 600 · 17/22', sans + 'font-weight: 600; font-size: 17px; line-height: 22px'],
+      ['Bu gün sözlərin güclüdür.', 'body', 'Inter 400 · 15/23', sans + 'font-size: 15px; line-height: 23px'],
+      ['Səhər · 1 toxunuş', 'bodySmall', 'Inter 400 · 13/19', sans + 'font-size: 13px; line-height: 19px; color: #A79FC2'],
+      ['Böyüyən Ay · 88%', 'caption', 'Inter 500 · 12/16', sans + 'font-weight: 500; font-size: 12px; line-height: 16px; color: #A79FC2'],
+      ['BUGÜNKÜ MESAJIN', 'overline', 'Inter 600 · 11/14 · +2.5', sans + 'font-weight: 600; font-size: 11px; letter-spacing: 2.5px; color: #E6C98A']
+    ].map(([sample, token, spec, style]) => ({ sample, token: 'AppTextStyles.' + token, spec, style }));
+    const spacing = [['xxs', 4], ['xs', 8], ['sm', 12], ['md', 16], ['lg', 20], ['xl', 24], ['xxl', 32], ['xxxl', 40]].map(([t, px]) => ({ token: 'AppSpacing.' + t, px, bar: 'height: 12px; border-radius: 3px; background: #6B53B8; width: ' + (px * 4) + 'px' }));
+    const radii = [['xs', 8], ['sm', 12], ['md', 16], ['lg', 20], ['xl', 28], ['pill', 999]].map(([t, px]) => ({ token: 'AppRadii.' + t, px: px === 999 ? 'pill' : px + ' px', box: 'width: 72px; height: 72px; background: #16122B; border: 1px solid #E6C98A; border-radius: ' + Math.min(px, 36) + 'px' }));
+    return { colors, type, spacing, radii };
+  }
+}
+</script>
+</body>
+</html>

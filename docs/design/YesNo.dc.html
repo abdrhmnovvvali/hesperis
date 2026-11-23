@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Bəli və ya Xeyr</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+textarea::placeholder{color:#8F87AD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="center" density="70" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Bəli və ya Xeyr" back="Tarot.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 4px 22px 28px">
+    <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
+      <label for="yn" style="font-size: 13px; color: #A79FC2">Sualını bəli/xeyr formasında yaz</label>
+      <textarea id="yn" rows="2" style="resize: none; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.95); color: #F4F0FF; padding: 12px 14px; font: inherit; font-size: 15px; line-height: 1.4">Bu həftə ona yazmalıyam?</textarea>
+    </div>
+
+    <sc-if value="{{shown}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%">
+        <div style="position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center">
+          <div style="{{halo}}"></div>
+          <div style="position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed rgba(230,201,138,0.35)"></div>
+          <div style="position: relative; width: 108px; height: 172px; border-radius: 12px; background: linear-gradient(170deg, #2A2150, #120F24); border: 1px solid #E6C98A; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 6px; box-sizing: border-box">
+            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14px; color: #E6C98A">XIX</span>
+            <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#E6C98A"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="#E6C98A" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; letter-spacing: 2px; text-transform: uppercase">Günəş</span>
+          </div>
+        </div>
+        <div style="{{answerStyle}}">{{answer}}</div>
+        <p style="margin: 0; text-align: center; font-size: 15px; line-height: 1.55; color: #E9E4F7">Günəş aydınlıq və səmimiyyət kartıdır. Niyyətin təmizdirsə, ilk addımı atmaqdan çəkinmə — cavab isti olacaq.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 20px">
+        <div style="width: 108px; height: 172px; border-radius: 12px; background: linear-gradient(170deg, #2A2150, #120F24); border: 1px solid #4A4070; display: flex; align-items: center; justify-content: center">
+          <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14a20 20 0 1 0 10 24A16 16 0 0 1 40 14z" fill="#E6C98A"></path></svg>
+        </div>
+        <p style="margin: 0; text-align: center; font-size: 14px; color: #A79FC2">Sualına fokuslan və kartı çək</p>
+      </div>
+    </sc-if>
+
+    <div style="flex-grow: 1"></div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; font-size: 11px; color: #8F87AD; text-align: center">
+      <span><span style="color: #8FD9B6">●</span> Bəli</span><span><span style="color: #F2C46D">●</span> Hələ tez</span><span><span style="color: #FF8A95">●</span> Xeyr</span>
+    </div>
+    <button type="button" onClick="{{toggle}}" style="width: 100%; height: 56px; border-radius: 28px; border: none; background: #E6C98A; color: #0B0A1A; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; box-shadow: 0 10px 30px rgba(230,201,138,0.25)">{{cta}}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shown: true };
+  }
+  renderVals() {
+    const shown = this.state.shown;
+    return {
+      shown,
+      empty: !shown,
+      answer: 'Bəli',
+      answerStyle: "font-family: 'Cormorant Garamond', Georgia, serif; font-size: 54px; line-height: 1; color: #8FD9B6; text-shadow: 0 0 24px rgba(143,217,182,0.45)",
+      halo: 'position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(143,217,182,0.22) 0%, rgba(11,10,26,0) 68%)',
+      cta: shown ? 'Yeni sual ver' : 'Kartı çək',
+      toggle: () => this.setState({ shown: !shown })
+    };
+  }
+}
+</script>
+</body>
+</html>

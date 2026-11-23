@@ -1,0 +1,968 @@
+{
+  "today_greeting_morning": {
+    "az": "Sabahın xeyir",
+    "en": "Good morning",
+    "ru": "Доброе утро",
+    "tr": "Günaydın"
+  },
+  "today_greeting_afternoon": {
+    "az": "Günortan xeyir",
+    "en": "Good afternoon",
+    "ru": "Добрый день",
+    "tr": "Tünaydın"
+  },
+  "today_greeting_evening": {
+    "az": "Axşamın xeyir",
+    "en": "Good evening",
+    "ru": "Добрый вечер",
+    "tr": "İyi akşamlar"
+  },
+  "today_greeting_night": {
+    "az": "Gecən xeyir",
+    "en": "Good night",
+    "ru": "Доброй ночи",
+    "tr": "İyi geceler"
+  },
+  "today_date": {
+    "az": "{weekday}, {day} {month}",
+    "en": "{weekday}, {month} {day}",
+    "ru": "{weekday}, {day} {month}",
+    "tr": "{day} {month}, {weekday}"
+  },
+  "today_weekday_1": {
+    "az": "Bazar ertəsi",
+    "en": "Monday",
+    "ru": "Понедельник",
+    "tr": "Pazartesi"
+  },
+  "today_weekday_2": {
+    "az": "Çərşənbə axşamı",
+    "en": "Tuesday",
+    "ru": "Вторник",
+    "tr": "Salı"
+  },
+  "today_weekday_3": {
+    "az": "Çərşənbə",
+    "en": "Wednesday",
+    "ru": "Среда",
+    "tr": "Çarşamba"
+  },
+  "today_weekday_4": {
+    "az": "Cümə axşamı",
+    "en": "Thursday",
+    "ru": "Четверг",
+    "tr": "Perşembe"
+  },
+  "today_weekday_5": {
+    "az": "Cümə",
+    "en": "Friday",
+    "ru": "Пятница",
+    "tr": "Cuma"
+  },
+  "today_weekday_6": {
+    "az": "Şənbə",
+    "en": "Saturday",
+    "ru": "Суббота",
+    "tr": "Cumartesi"
+  },
+  "today_weekday_7": {
+    "az": "Bazar",
+    "en": "Sunday",
+    "ru": "Воскресенье",
+    "tr": "Pazar"
+  },
+  "today_weekday_short_1": {
+    "az": "B.e",
+    "en": "Mo",
+    "ru": "Пн",
+    "tr": "Pt"
+  },
+  "today_weekday_short_2": {
+    "az": "Ç.a",
+    "en": "Tu",
+    "ru": "Вт",
+    "tr": "Sa"
+  },
+  "today_weekday_short_3": {
+    "az": "Ç",
+    "en": "We",
+    "ru": "Ср",
+    "tr": "Ça"
+  },
+  "today_weekday_short_4": {
+    "az": "C.a",
+    "en": "Th",
+    "ru": "Чт",
+    "tr": "Pe"
+  },
+  "today_weekday_short_5": {
+    "az": "C",
+    "en": "Fr",
+    "ru": "Пт",
+    "tr": "Cu"
+  },
+  "today_weekday_short_6": {
+    "az": "Ş",
+    "en": "Sa",
+    "ru": "Сб",
+    "tr": "Ct"
+  },
+  "today_weekday_short_7": {
+    "az": "B",
+    "en": "Su",
+    "ru": "Вс",
+    "tr": "Pz"
+  },
+  "today_month_1": {
+    "az": "yanvar",
+    "en": "January",
+    "ru": "января",
+    "tr": "Ocak"
+  },
+  "today_month_2": {
+    "az": "fevral",
+    "en": "February",
+    "ru": "февраля",
+    "tr": "Şubat"
+  },
+  "today_month_3": {
+    "az": "mart",
+    "en": "March",
+    "ru": "марта",
+    "tr": "Mart"
+  },
+  "today_month_4": {
+    "az": "aprel",
+    "en": "April",
+    "ru": "апреля",
+    "tr": "Nisan"
+  },
+  "today_month_5": {
+    "az": "may",
+    "en": "May",
+    "ru": "мая",
+    "tr": "Mayıs"
+  },
+  "today_month_6": {
+    "az": "iyun",
+    "en": "June",
+    "ru": "июня",
+    "tr": "Haziran"
+  },
+  "today_month_7": {
+    "az": "iyul",
+    "en": "July",
+    "ru": "июля",
+    "tr": "Temmuz"
+  },
+  "today_month_8": {
+    "az": "avqust",
+    "en": "August",
+    "ru": "августа",
+    "tr": "Ağustos"
+  },
+  "today_month_9": {
+    "az": "sentyabr",
+    "en": "September",
+    "ru": "сентября",
+    "tr": "Eylül"
+  },
+  "today_month_10": {
+    "az": "oktyabr",
+    "en": "October",
+    "ru": "октября",
+    "tr": "Ekim"
+  },
+  "today_month_11": {
+    "az": "noyabr",
+    "en": "November",
+    "ru": "ноября",
+    "tr": "Kasım"
+  },
+  "today_month_12": {
+    "az": "dekabr",
+    "en": "December",
+    "ru": "декабря",
+    "tr": "Aralık"
+  },
+  "today_streak_semantics": {
+    "az": "Seriya: {n} gün",
+    "en": "Streak: {n} days",
+    "ru": "Серия: {n} дн.",
+    "tr": "Seri: {n} gün"
+  },
+  "today_personal_day": {
+    "az": "Gün",
+    "en": "Day",
+    "ru": "День",
+    "tr": "Gün"
+  },
+  "today_personal_day_semantics": {
+    "az": "Şəxsi gün rəqəmi: {n}",
+    "en": "Personal day number: {n}",
+    "ru": "Число личного дня: {n}",
+    "tr": "Kişisel gün sayısı: {n}"
+  },
+  "today_phase_newMoon": {
+    "az": "Yeni Ay",
+    "en": "New Moon",
+    "ru": "Новолуние",
+    "tr": "Yeni Ay"
+  },
+  "today_phase_waxingCrescent": {
+    "az": "Böyüyən Aypara",
+    "en": "Waxing Crescent",
+    "ru": "Растущий серп",
+    "tr": "Büyüyen Hilal"
+  },
+  "today_phase_firstQuarter": {
+    "az": "İlk rüb",
+    "en": "First Quarter",
+    "ru": "Первая четверть",
+    "tr": "İlk Dördün"
+  },
+  "today_phase_waxingGibbous": {
+    "az": "Böyüyən Ay",
+    "en": "Waxing Gibbous",
+    "ru": "Растущая Луна",
+    "tr": "Büyüyen Ay"
+  },
+  "today_phase_fullMoon": {
+    "az": "Bədirlənmiş Ay",
+    "en": "Full Moon",
+    "ru": "Полнолуние",
+    "tr": "Dolunay"
+  },
+  "today_phase_waningGibbous": {
+    "az": "Azalan Ay",
+    "en": "Waning Gibbous",
+    "ru": "Убывающая Луна",
+    "tr": "Küçülen Ay"
+  },
+  "today_phase_lastQuarter": {
+    "az": "Son rüb",
+    "en": "Last Quarter",
+    "ru": "Последняя четверть",
+    "tr": "Son Dördün"
+  },
+  "today_phase_waningCrescent": {
+    "az": "Azalan Aypara",
+    "en": "Waning Crescent",
+    "ru": "Убывающий серп",
+    "tr": "Küçülen Hilal"
+  },
+  "today_message_title": {
+    "az": "Bugünkü mesajın",
+    "en": "Today's message",
+    "ru": "Твоё послание дня",
+    "tr": "Bugünkü mesajın"
+  },
+  "today_message_sources": {
+    "az": "Mənbələr: horoskop, tarot, Ay, rəqəm",
+    "en": "Sources: horoscope, tarot, Moon, number",
+    "ru": "Источники: гороскоп, таро, Луна, число",
+    "tr": "Kaynaklar: burç, tarot, Ay, sayı"
+  },
+  "today_message_more": {
+    "az": "Sevgi, karyera və enerji",
+    "en": "Love, career and energy",
+    "ru": "Любовь, карьера и энергия",
+    "tr": "Aşk, kariyer ve enerji"
+  },
+  "today_msg_template": {
+    "az": "{phase}, {card}. {day}",
+    "en": "{phase}, {card}. {day}",
+    "ru": "{phase}, {card}. {day}",
+    "tr": "{phase}, {card}. {day}"
+  },
+  "today_msg_template_no_card": {
+    "az": "{phase}. {day}",
+    "en": "{phase}. {day}",
+    "ru": "{phase}. {day}",
+    "tr": "{phase}. {day}"
+  },
+  "today_msg_phase_newMoon": {
+    "az": "Yeni Ay yeni başlanğıclara qapı açır",
+    "en": "The New Moon opens a door to new beginnings",
+    "ru": "Новолуние открывает дверь новым начинаниям",
+    "tr": "Yeni Ay yeni başlangıçlara kapı aralıyor"
+  },
+  "today_msg_phase_waxingCrescent": {
+    "az": "Böyüyən Aypara niyyətlərinə güc verir",
+    "en": "The waxing crescent feeds your intentions",
+    "ru": "Растущий серп питает твои намерения",
+    "tr": "Büyüyen Hilal niyetlerine güç veriyor"
+  },
+  "today_msg_phase_firstQuarter": {
+    "az": "İlk rüb Ayı qərarlı addım istəyir",
+    "en": "The first-quarter Moon asks for a decisive step",
+    "ru": "Луна первой четверти просит решительного шага",
+    "tr": "İlk Dördün Ay kararlı bir adım istiyor"
+  },
+  "today_msg_phase_waxingGibbous": {
+    "az": "Ay dolmağa yaxınlaşır",
+    "en": "The Moon is nearly full",
+    "ru": "Луна почти полная",
+    "tr": "Ay dolunaya yaklaşıyor"
+  },
+  "today_msg_phase_fullMoon": {
+    "az": "Bədirlənmiş Ay hisslərini işıqlandırır",
+    "en": "The Full Moon lights up your feelings",
+    "ru": "Полнолуние высвечивает твои чувства",
+    "tr": "Dolunay duygularını aydınlatıyor"
+  },
+  "today_msg_phase_waningGibbous": {
+    "az": "Azalan Ay paylaşmağa və təşəkkürə çağırır",
+    "en": "The waning Moon invites sharing and thanks",
+    "ru": "Убывающая Луна зовёт делиться и благодарить",
+    "tr": "Küçülen Ay paylaşmaya ve şükre çağırıyor"
+  },
+  "today_msg_phase_lastQuarter": {
+    "az": "Son rüb Ayı lazımsızı buraxmağı öyrədir",
+    "en": "The last-quarter Moon teaches you to let go",
+    "ru": "Луна последней четверти учит отпускать лишнее",
+    "tr": "Son Dördün Ay gereksizi bırakmayı öğretiyor"
+  },
+  "today_msg_phase_waningCrescent": {
+    "az": "Azalan Aypara səni dincəlməyə çağırır",
+    "en": "The waning crescent calls you to rest",
+    "ru": "Убывающий серп зовёт к отдыху",
+    "tr": "Küçülen Hilal seni dinlenmeye çağırıyor"
+  },
+  "today_msg_card_1": {
+    "az": "{card} kartı isə ümidi göstərir",
+    "en": "and the {card} card shows hope",
+    "ru": "а карта «{card}» дарит надежду",
+    "tr": "{card} kartı ise umudu gösteriyor"
+  },
+  "today_msg_card_2": {
+    "az": "{card} kartı isə yolunu işıqlandırır",
+    "en": "and the {card} card lights your way",
+    "ru": "а карта «{card}» освещает твой путь",
+    "tr": "{card} kartı ise yolunu aydınlatıyor"
+  },
+  "today_msg_card_3": {
+    "az": "{card} kartı isə daxili səsini xatırladır",
+    "en": "and the {card} card reminds you of your inner voice",
+    "ru": "а карта «{card}» напоминает о внутреннем голосе",
+    "tr": "{card} kartı ise iç sesini hatırlatıyor"
+  },
+  "today_msg_card_reversed": {
+    "az": "{card} kartı isə tərs düşüb — tələsmə",
+    "en": "and the {card} card came reversed — take it slow",
+    "ru": "а карта «{card}» выпала перевёрнутой — не спеши",
+    "tr": "{card} kartı ise ters geldi — acele etme"
+  },
+  "today_msg_day_1": {
+    "az": "Yeni bir işə başlamaq üçün ideal gündür — ilk addımı cəsarətlə at.",
+    "en": "A perfect day to start something new — take the first step boldly.",
+    "ru": "Идеальный день, чтобы начать новое — сделай первый шаг смело.",
+    "tr": "Yeni bir işe başlamak için ideal bir gün — ilk adımı cesurca at."
+  },
+  "today_msg_day_2": {
+    "az": "Bu gün əməkdaşlıq və səbir sənin gücündür — dinləməyi unutma.",
+    "en": "Today cooperation and patience are your strength — remember to listen.",
+    "ru": "Сегодня твоя сила — в сотрудничестве и терпении. Не забывай слушать.",
+    "tr": "Bugün iş birliği ve sabır senin gücün — dinlemeyi unutma."
+  },
+  "today_msg_day_3": {
+    "az": "Yaradıcılığın axır — fikirlərini paylaşmaqdan çəkinmə.",
+    "en": "Your creativity is flowing — don’t hold back your ideas.",
+    "ru": "Творчество льётся свободно — не бойся делиться идеями.",
+    "tr": "Yaratıcılığın akıyor — fikirlerini paylaşmaktan çekinme."
+  },
+  "today_msg_day_4": {
+    "az": "Planlı və səbirli ol — kiçik addımlar möhkəm təməl qurur.",
+    "en": "Be steady and patient — small steps build a solid foundation.",
+    "ru": "Будь последовательной и терпеливой — маленькие шаги строят прочный фундамент.",
+    "tr": "Planlı ve sabırlı ol — küçük adımlar sağlam bir temel kurar."
+  },
+  "today_msg_day_5": {
+    "az": "Dəyişikliyə açıq ol — gözlənilməz fürsətlər yaxındır.",
+    "en": "Stay open to change — unexpected chances are close.",
+    "ru": "Будь открыта переменам — неожиданные возможности рядом.",
+    "tr": "Değişime açık ol — beklenmedik fırsatlar yakın."
+  },
+  "today_msg_day_6": {
+    "az": "Sevdiklərinə vaxt ayır — ürəyin bu gün evdədir.",
+    "en": "Make time for loved ones — your heart is at home today.",
+    "ru": "Удели время близким — сегодня твоё сердце дома.",
+    "tr": "Sevdiklerine zaman ayır — kalbin bugün evde."
+  },
+  "today_msg_day_7": {
+    "az": "Başladığın işi bitirməyə enerjin var — yalnız özünə qarşı səbirli ol.",
+    "en": "You have the energy to finish what you started — just be patient with yourself.",
+    "ru": "У тебя есть силы завершить начатое — только будь терпелива к себе.",
+    "tr": "Başladığın işi bitirmeye enerjin var — sadece kendine karşı sabırlı ol."
+  },
+  "today_msg_day_8": {
+    "az": "Bolluq və güc enerjisi səninlədir — özünə inan.",
+    "en": "Abundance and strength are with you — trust yourself.",
+    "ru": "С тобой энергия изобилия и силы — верь в себя.",
+    "tr": "Bolluk ve güç enerjisi seninle — kendine güven."
+  },
+  "today_msg_day_9": {
+    "az": "Bitənləri minnətdarlıqla burax — yeni dövr yaxınlaşır.",
+    "en": "Release what has ended with gratitude — a new cycle is near.",
+    "ru": "Отпусти завершённое с благодарностью — новый цикл уже близко.",
+    "tr": "Biteni şükranla bırak — yeni bir döngü yaklaşıyor."
+  },
+  "today_msg_day_none": {
+    "az": "Günü niyyətlə başla — kiçik addımlar böyük dəyişiklik yaradır.",
+    "en": "Begin the day with intention — small steps create big change.",
+    "ru": "Начни день с намерения — маленькие шаги приносят большие перемены.",
+    "tr": "Güne niyetle başla — küçük adımlar büyük değişim yaratır."
+  },
+  "today_ritual_title": {
+    "az": "Gündəlik ritual",
+    "en": "Daily ritual",
+    "ru": "Ежедневный ритуал",
+    "tr": "Günlük ritüel"
+  },
+  "today_ritual_remaining": {
+    "az": "Daha {n} addım — seriyan davam etsin",
+    "en": "Steps left: {n} — keep your streak going",
+    "ru": "Осталось шагов: {n} — пусть серия продолжается",
+    "tr": "{n} adım daha — serin devam etsin"
+  },
+  "today_ritual_complete": {
+    "az": "Bu günün ritualı tamamlandı",
+    "en": "Today's ritual is complete",
+    "ru": "Ритуал дня завершён",
+    "tr": "Bugünün ritüeli tamamlandı"
+  },
+  "today_ritual_ring": {
+    "az": "Ritual: {n}/4 addım tamamlandı",
+    "en": "Ritual: {n} of 4 steps done",
+    "ru": "Ритуал: выполнено {n} из 4 шагов",
+    "tr": "Ritüel: 4 adımdan {n} tanesi tamamlandı"
+  },
+  "today_step_mood": {
+    "az": "Əhvalını qeyd et",
+    "en": "Log your mood",
+    "ru": "Отметь настроение",
+    "tr": "Ruh halını kaydet"
+  },
+  "today_step_mood_sub": {
+    "az": "Səhər · 1 toxunuş",
+    "en": "Morning · 1 tap",
+    "ru": "Утро · 1 касание",
+    "tr": "Sabah · 1 dokunuş"
+  },
+  "today_step_card": {
+    "az": "Günün kartını çək",
+    "en": "Draw the card of the day",
+    "ru": "Вытяни карту дня",
+    "tr": "Günün kartını çek"
+  },
+  "today_step_card_sub": {
+    "az": "Tarot · 1 kart",
+    "en": "Tarot · 1 card",
+    "ru": "Таро · 1 карта",
+    "tr": "Tarot · 1 kart"
+  },
+  "today_step_card_sub_done": {
+    "az": "Tarot · {card}",
+    "en": "Tarot · {card}",
+    "ru": "Таро · {card}",
+    "tr": "Tarot · {card}"
+  },
+  "today_step_intention": {
+    "az": "Niyyətini yaz",
+    "en": "Write your intention",
+    "ru": "Запиши намерение",
+    "tr": "Niyetini yaz"
+  },
+  "today_step_intention_sub": {
+    "az": "369 · niyyət sessiyası",
+    "en": "369 · intention session",
+    "ru": "369 · сессия намерения",
+    "tr": "369 · niyet seansı"
+  },
+  "today_step_close": {
+    "az": "Günü bağla",
+    "en": "Close the day",
+    "ru": "Закрой день",
+    "tr": "Günü kapat"
+  },
+  "today_step_close_sub": {
+    "az": "Axşam · 3 minnətdarlıq",
+    "en": "Evening · 3 gratitudes",
+    "ru": "Вечер · 3 благодарности",
+    "tr": "Akşam · 3 şükran"
+  },
+  "today_step_done": {
+    "az": "tamamlandı",
+    "en": "done",
+    "ru": "выполнено",
+    "tr": "tamamlandı"
+  },
+  "today_affirmation_title": {
+    "az": "Günün afirmasiyası",
+    "en": "Affirmation of the day",
+    "ru": "Аффирмация дня",
+    "tr": "Günün olumlaması"
+  },
+  "today_affirmation_1": {
+    "az": "Mən öz işığıma güvənirəm.",
+    "en": "I trust my own light.",
+    "ru": "Я доверяю своему свету.",
+    "tr": "Kendi ışığıma güveniyorum."
+  },
+  "today_affirmation_2": {
+    "az": "Mən sevgiyə və bolluğa layiqəm.",
+    "en": "I am worthy of love and abundance.",
+    "ru": "Я достойна любви и изобилия.",
+    "tr": "Sevgiye ve bolluğa layığım."
+  },
+  "today_affirmation_3": {
+    "az": "Hər nəfəsimlə sakitlik qazanıram.",
+    "en": "With every breath I grow calmer.",
+    "ru": "С каждым вдохом я становлюсь спокойнее.",
+    "tr": "Her nefesimle daha da sakinleşiyorum."
+  },
+  "today_affirmation_4": {
+    "az": "Kainat mənim yanımdadır.",
+    "en": "The universe is on my side.",
+    "ru": "Вселенная на моей стороне.",
+    "tr": "Evren benim yanımda."
+  },
+  "today_affirmation_5": {
+    "az": "Mən dəyişməyə və böyüməyə açığam.",
+    "en": "I am open to change and growth.",
+    "ru": "Я открыта переменам и росту.",
+    "tr": "Değişime ve büyümeye açığım."
+  },
+  "today_affirmation_6": {
+    "az": "Keçmişi buraxıram, bu anı qucaqlayıram.",
+    "en": "I release the past and embrace this moment.",
+    "ru": "Я отпускаю прошлое и принимаю этот момент.",
+    "tr": "Geçmişi bırakıyor, bu anı kucaklıyorum."
+  },
+  "today_affirmation_7": {
+    "az": "Mənim niyyətlərim reallığa çevrilir.",
+    "en": "My intentions are becoming reality.",
+    "ru": "Мои намерения становятся реальностью.",
+    "tr": "Niyetlerim gerçeğe dönüşüyor."
+  },
+  "today_mood_dialog": {
+    "az": "Əhval check-in",
+    "en": "Mood check-in",
+    "ru": "Отметка настроения",
+    "tr": "Ruh hali kontrolü"
+  },
+  "today_mood_eyebrow": {
+    "az": "Səhər check-in",
+    "en": "Morning check-in",
+    "ru": "Утренняя отметка",
+    "tr": "Sabah kontrolü"
+  },
+  "today_mood_title": {
+    "az": "Bu gün özünü necə\nhiss edirsən?",
+    "en": "How are you\nfeeling today?",
+    "ru": "Как ты себя\nчувствуешь сегодня?",
+    "tr": "Bugün kendini nasıl\nhissediyorsun?"
+  },
+  "today_mood_group": {
+    "az": "Əhval",
+    "en": "Mood",
+    "ru": "Настроение",
+    "tr": "Ruh hali"
+  },
+  "today_mood_0": {
+    "az": "Ağır",
+    "en": "Heavy",
+    "ru": "Тяжело",
+    "tr": "Ağır"
+  },
+  "today_mood_1": {
+    "az": "Yorğun",
+    "en": "Tired",
+    "ru": "Устала",
+    "tr": "Yorgun"
+  },
+  "today_mood_2": {
+    "az": "Sakit",
+    "en": "Calm",
+    "ru": "Спокойно",
+    "tr": "Sakin"
+  },
+  "today_mood_3": {
+    "az": "Yaxşı",
+    "en": "Good",
+    "ru": "Хорошо",
+    "tr": "İyi"
+  },
+  "today_mood_4": {
+    "az": "Parlaq",
+    "en": "Bright",
+    "ru": "Сияю",
+    "tr": "Parlak"
+  },
+  "today_energy_label": {
+    "az": "Enerji səviyyəsi",
+    "en": "Energy level",
+    "ru": "Уровень энергии",
+    "tr": "Enerji seviyesi"
+  },
+  "today_feelings_label": {
+    "az": "Nə hiss edirsən?",
+    "en": "What are you feeling?",
+    "ru": "Что ты чувствуешь?",
+    "tr": "Ne hissediyorsun?"
+  },
+  "today_tag_anxious": {
+    "az": "Narahat",
+    "en": "Anxious",
+    "ru": "Тревожно",
+    "tr": "Endişeli"
+  },
+  "today_tag_grateful": {
+    "az": "Minnətdar",
+    "en": "Grateful",
+    "ru": "Благодарна",
+    "tr": "Minnettar"
+  },
+  "today_tag_inspired": {
+    "az": "İlhamlı",
+    "en": "Inspired",
+    "ru": "Вдохновлена",
+    "tr": "İlhamlı"
+  },
+  "today_tag_lonely": {
+    "az": "Tənha",
+    "en": "Lonely",
+    "ru": "Одиноко",
+    "tr": "Yalnız"
+  },
+  "today_tag_loving": {
+    "az": "Sevgi dolu",
+    "en": "Loving",
+    "ru": "Полна любви",
+    "tr": "Sevgi dolu"
+  },
+  "today_tag_stressed": {
+    "az": "Stresli",
+    "en": "Stressed",
+    "ru": "Напряжена",
+    "tr": "Stresli"
+  },
+  "today_tag_hopeful": {
+    "az": "Ümidli",
+    "en": "Hopeful",
+    "ru": "С надеждой",
+    "tr": "Umutlu"
+  },
+  "today_tag_restless": {
+    "az": "Səbirsiz",
+    "en": "Restless",
+    "ru": "Неспокойно",
+    "tr": "Sabırsız"
+  },
+  "today_note_label": {
+    "az": "Qısa qeyd",
+    "en": "Short note",
+    "ru": "Короткая заметка",
+    "tr": "Kısa not"
+  },
+  "today_note_hint": {
+    "az": "Bu səhər ağlımda olan…",
+    "en": "What's on my mind this morning…",
+    "ru": "Что у меня на уме этим утром…",
+    "tr": "Bu sabah aklımdan geçen…"
+  },
+  "today_mood_save": {
+    "az": "Qeyd et",
+    "en": "Save",
+    "ru": "Сохранить",
+    "tr": "Kaydet"
+  },
+  "today_close": {
+    "az": "Bağla",
+    "en": "Close",
+    "ru": "Закрыть",
+    "tr": "Kapat"
+  },
+  "today_evening_eyebrow": {
+    "az": "Axşam ritualı",
+    "en": "Evening ritual",
+    "ru": "Вечерний ритуал",
+    "tr": "Akşam ritüeli"
+  },
+  "today_evening_title": {
+    "az": "Günü bağla",
+    "en": "Close the day",
+    "ru": "Закрыть день",
+    "tr": "Günü kapat"
+  },
+  "today_evening_intention": {
+    "az": "Səhər niyyətin",
+    "en": "Your morning intention",
+    "ru": "Твоё утреннее намерение",
+    "tr": "Sabah niyetin"
+  },
+  "today_evening_no_intention": {
+    "az": "Bu gün niyyət yazmamısan. Sabah 369 ilə başla.",
+    "en": "You didn't write an intention today. Start tomorrow with 369.",
+    "ru": "Сегодня ты не записала намерение. Начни завтра с 369.",
+    "tr": "Bugün niyet yazmadın. Yarın 369 ile başla."
+  },
+  "today_kept_question": {
+    "az": "Niyyətə nə qədər sadiq qaldın?",
+    "en": "How well did you keep your intention?",
+    "ru": "Насколько ты была верна намерению?",
+    "tr": "Niyetine ne kadar sadık kaldın?"
+  },
+  "today_kept_yes": {
+    "az": "Bəli",
+    "en": "Yes",
+    "ru": "Да",
+    "tr": "Evet"
+  },
+  "today_kept_partly": {
+    "az": "Qismən",
+    "en": "Partly",
+    "ru": "Частично",
+    "tr": "Kısmen"
+  },
+  "today_kept_no": {
+    "az": "Xeyr",
+    "en": "No",
+    "ru": "Нет",
+    "tr": "Hayır"
+  },
+  "today_gratitude_title": {
+    "az": "Bu gün minnətdar olduğun 3 şey",
+    "en": "3 things you’re grateful for today",
+    "ru": "3 вещи, за которые ты благодарна сегодня",
+    "tr": "Bugün minnettar olduğun 3 şey"
+  },
+  "today_gratitude_item": {
+    "az": "Minnətdarlıq {n}",
+    "en": "Gratitude {n}",
+    "ru": "Благодарность {n}",
+    "tr": "Şükran {n}"
+  },
+  "today_gratitude_hint": {
+    "az": "Kiçik bir an da sayılır…",
+    "en": "A small moment counts too…",
+    "ru": "Даже маленький момент считается…",
+    "tr": "Küçük bir an da sayılır…"
+  },
+  "today_question_title": {
+    "az": "Günün sualı",
+    "en": "Question of the day",
+    "ru": "Вопрос дня",
+    "tr": "Günün sorusu"
+  },
+  "today_question_1": {
+    "az": "Son dəfə nə vaxt özünlə fəxr etdin?",
+    "en": "When were you last proud of yourself?",
+    "ru": "Когда ты в последний раз гордилась собой?",
+    "tr": "En son ne zaman kendinle gurur duydun?"
+  },
+  "today_question_2": {
+    "az": "Bu gün səni nə gülümsətdi?",
+    "en": "What made you smile today?",
+    "ru": "Что заставило тебя улыбнуться сегодня?",
+    "tr": "Bugün seni ne gülümsetti?"
+  },
+  "today_question_3": {
+    "az": "Bu gün özündə nəyi yeni kəşf etdin?",
+    "en": "What did you discover about yourself today?",
+    "ru": "Что нового ты открыла в себе сегодня?",
+    "tr": "Bugün kendinde neyi yeni keşfettin?"
+  },
+  "today_question_4": {
+    "az": "Sabah nəyi buraxmağa hazırsan?",
+    "en": "What are you ready to let go of tomorrow?",
+    "ru": "Что ты готова отпустить завтра?",
+    "tr": "Yarın neyi bırakmaya hazırsın?"
+  },
+  "today_question_5": {
+    "az": "Bu gün kimə təşəkkür etmək istərdin?",
+    "en": "Who would you like to thank today?",
+    "ru": "Кого тебе хотелось бы поблагодарить сегодня?",
+    "tr": "Bugün kime teşekkür etmek isterdin?"
+  },
+  "today_question_6": {
+    "az": "Hansı an sənə ən çox enerji verdi?",
+    "en": "Which moment gave you the most energy?",
+    "ru": "Какой момент дал тебе больше всего энергии?",
+    "tr": "Hangi an sana en çok enerji verdi?"
+  },
+  "today_question_7": {
+    "az": "Ürəyin bu gün nə pıçıldadı?",
+    "en": "What did your heart whisper today?",
+    "ru": "О чём сегодня шептало твоё сердце?",
+    "tr": "Kalbin bugün ne fısıldadı?"
+  },
+  "today_answer_hint": {
+    "az": "Bir neçə söz kifayətdir…",
+    "en": "A few words are enough…",
+    "ru": "Достаточно нескольких слов…",
+    "tr": "Birkaç kelime yeter…"
+  },
+  "today_evening_streak": {
+    "az": "Seriyan {n} günə çatacaq",
+    "en": "Your streak will reach {n} days",
+    "ru": "Твоя серия достигнет {n} дн.",
+    "tr": "Serin {n} güne ulaşacak"
+  },
+  "today_evening_need_gratitude": {
+    "az": "Ən azı bir minnətdarlıq yaz",
+    "en": "Write at least one gratitude",
+    "ru": "Напиши хотя бы одну благодарность",
+    "tr": "En az bir şükran yaz"
+  },
+  "today_journal_gratitude_title": {
+    "az": "Günün minnətdarlıqları",
+    "en": "Today's gratitude",
+    "ru": "Благодарности дня",
+    "tr": "Günün şükranları"
+  },
+  "today_achievements_title": {
+    "az": "Seriya və nailiyyətlər",
+    "en": "Streak & achievements",
+    "ru": "Серия и достижения",
+    "tr": "Seri ve başarılar"
+  },
+  "today_streak_days": {
+    "az": "{n} gün",
+    "en": "{n} days",
+    "ru": "{n} дн.",
+    "tr": "{n} gün"
+  },
+  "today_longest_streak": {
+    "az": "Ən uzun seriyan: {n} gün",
+    "en": "Longest streak: {n} days",
+    "ru": "Самая длинная серия: {n} дн.",
+    "tr": "En uzun serin: {n} gün"
+  },
+  "today_celebrate": {
+    "az": "Gün bağlandı — afərin!",
+    "en": "Day closed — well done!",
+    "ru": "День закрыт — умница!",
+    "tr": "Gün kapandı — aferin!"
+  },
+  "today_week_done": {
+    "az": "{day}: tamamlandı",
+    "en": "{day}: done",
+    "ru": "{day}: выполнено",
+    "tr": "{day}: tamamlandı"
+  },
+  "today_week_today": {
+    "az": "{day}: bu gün",
+    "en": "{day}: today",
+    "ru": "{day}: сегодня",
+    "tr": "{day}: bugün"
+  },
+  "today_week_missed": {
+    "az": "{day}: qeyd yoxdur",
+    "en": "{day}: no ritual",
+    "ru": "{day}: без ритуала",
+    "tr": "{day}: ritüel yok"
+  },
+  "today_freeze": {
+    "az": "Seriya dondurması",
+    "en": "Streak freeze",
+    "ru": "Заморозка серии",
+    "tr": "Seri dondurma"
+  },
+  "today_freeze_left": {
+    "az": "{n} qalıb · bu ay",
+    "en": "{n} left · this month",
+    "ru": "Осталось {n} · в этом месяце",
+    "tr": "{n} kaldı · bu ay"
+  },
+  "today_badges": {
+    "az": "Nişanlar",
+    "en": "Badges",
+    "ru": "Значки",
+    "tr": "Rozetler"
+  },
+  "today_badge_earned": {
+    "az": "Qazanıldı",
+    "en": "Earned",
+    "ru": "Получен",
+    "tr": "Kazanıldı"
+  },
+  "today_badge_locked": {
+    "az": "Bağlı",
+    "en": "Locked",
+    "ru": "Закрыт",
+    "tr": "Kilitli"
+  },
+  "today_badge_first_step": {
+    "az": "İlk addım",
+    "en": "First step",
+    "ru": "Первый шаг",
+    "tr": "İlk adım"
+  },
+  "today_badge_moon_cycle": {
+    "az": "İlk Ay dövrü",
+    "en": "First moon cycle",
+    "ru": "Первый лунный цикл",
+    "tr": "İlk Ay döngüsü"
+  },
+  "today_badge_streak_7": {
+    "az": "7 gün ritual",
+    "en": "7-day ritual",
+    "ru": "7 дней ритуала",
+    "tr": "7 gün ritüel"
+  },
+  "today_badge_streak_30": {
+    "az": "30 gün ritual",
+    "en": "30-day ritual",
+    "ru": "30 дней ритуала",
+    "tr": "30 gün ritüel"
+  },
+  "today_badge_cards_22": {
+    "az": "22 kart açılıb",
+    "en": "22 cards drawn",
+    "ru": "22 карты открыто",
+    "tr": "22 kart açıldı"
+  },
+  "today_badge_intention_21": {
+    "az": "369 ustası",
+    "en": "369 master",
+    "ru": "Мастер 369",
+    "tr": "369 ustası"
+  },
+  "today_badge_gratitude_7": {
+    "az": "Minnətdar ürək",
+    "en": "Grateful heart",
+    "ru": "Благодарное сердце",
+    "tr": "Minnettar kalp"
+  },
+  "today_badge_mood_14": {
+    "az": "Hisslərin xəritəsi",
+    "en": "Map of feelings",
+    "ru": "Карта чувств",
+    "tr": "Duygu haritası"
+  },
+  "today_badge_full_day": {
+    "az": "Tam gün",
+    "en": "Full day",
+    "ru": "Полный день",
+    "tr": "Tam gün"
+  },
+  "today_badge_evening_10": {
+    "az": "Axşam ritualçısı",
+    "en": "Evening keeper",
+    "ru": "Хранительница вечера",
+    "tr": "Akşam ritüelcisi"
+  },
+  "today_badge_journal_10": {
+    "az": "Ruhun səhifələri",
+    "en": "Pages of the soul",
+    "ru": "Страницы души",
+    "tr": "Ruhun sayfaları"
+  },
+  "today_badge_streak_100": {
+    "az": "100 gün ritual",
+    "en": "100-day ritual",
+    "ru": "100 дней ритуала",
+    "tr": "100 gün ritüel"
+  }
+}

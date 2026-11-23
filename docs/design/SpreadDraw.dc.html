@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Açılış, kart seç</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+input::placeholder{color:#8F87AD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="bottom" density="60" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Keçmiş · İndi · Gələcək" eyebrow="3 kartlıq açılış" back="Tarot.dc.html" action="none" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 4px 20px 28px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="question" style="font-size: 13px; color: #A79FC2">Sualın <span style="color: #8F87AD">(istəyə bağlı)</span></label>
+      <input id="question" type="text" value="Yeni iş təklifini qəbul etməliyəm?" style="height: 50px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.95); color: #F4F0FF; padding: 0 16px; font: inherit; font-size: 15px">
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{slots}}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="{{s.style}}">
+            <sc-if value="{{s.filled}}" hint-placeholder-val="{{ false }}">
+              <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14a20 20 0 1 0 10 24A16 16 0 0 1 40 14z" fill="#E6C98A"></path></svg>
+            </sc-if>
+            <sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}">
+              <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #4A4070">{{s.n}}</span>
+            </sc-if>
+          </div>
+          <span style="font-size: 12px; color: #A79FC2">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="text-align: center; font-size: 14px; color: #E9E4F7">{{hint}}</div>
+
+    <div style="position: relative; height: 230px" role="group" aria-label="Kart dəstəsi">
+      <sc-for list="{{deck}}" as="c" hint-placeholder-count="13">
+        <button type="button" aria-label="{{c.label}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="{{c.style}}">
+          <span style="display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 6px; border: 1px solid rgba(230,201,138,0.35); background: repeating-linear-gradient(45deg, rgba(230,201,138,0.06) 0 4px, transparent 4px 8px)"></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex-grow: 1"></div>
+
+    <a href="SpreadResult.dc.html" style="{{ctaStyle}}">Oxumanı göstər</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: [3, 8] };
+  }
+  renderVals() {
+    const picked = this.state.picked;
+    const labels = ['Keçmiş', 'İndi', 'Gələcək'];
+    const total = 13;
+    const deck = [];
+    for (let i = 0; i < total; i++) {
+      const t = i / (total - 1) - 0.5;
+      const angle = t * 70;
+      const x = 175 + t * 270 - 30;
+      const y = 40 + Math.abs(t) * Math.abs(t) * 160;
+      const on = picked.includes(i);
+      deck.push({
+        label: 'Kart ' + (i + 1),
+        pressed: on ? 'true' : 'false',
+        pick: () => {
+          if (on) this.setState({ picked: picked.filter((p) => p !== i) });
+          else if (picked.length < 3) this.setState({ picked: [...picked, i] });
+        },
+        style: 'position: absolute; left: ' + x.toFixed(0) + 'px; top: ' + (on ? y - 26 : y).toFixed(0) + 'px; width: 62px; height: 102px; padding: 5px; border-radius: 9px; cursor: pointer; transform: rotate(' + angle.toFixed(1) + 'deg); transform-origin: 50% 120%; background: linear-gradient(170deg, #2A2150, #16122B); ' + (on ? 'border: 1.5px solid #E6C98A; box-shadow: 0 0 22px rgba(230,201,138,0.45); opacity: 0.35' : 'border: 1px solid #4A4070; box-shadow: 0 6px 16px rgba(0,0,0,0.4)')
+      });
+    }
+    const ready = picked.length === 3;
+    return {
+      deck,
+      hint: ready ? 'Kartların hazırdır' : 'Intuisiyana güvən — ' + (3 - picked.length) + ' kart seç',
+      slots: labels.map((label, i) => {
+        const filled = i < picked.length;
+        return { label, n: i + 1, filled, empty: !filled, style: 'width: 72px; height: 112px; border-radius: 10px; display: flex; align-items: center; justify-content: center; ' + (filled ? 'background: linear-gradient(170deg, #2A2150, #16122B); border: 1px solid #E6C98A; box-shadow: 0 0 20px rgba(230,201,138,0.2)' : 'border: 1px dashed #4A4070; background: rgba(18,15,36,0.6)') };
+      }),
+      ctaStyle: 'display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; font-weight: 600; font-size: 16px; text-decoration: none; ' + (ready ? 'background: #E6C98A; color: #0B0A1A; box-shadow: 0 10px 30px rgba(230,201,138,0.25)' : 'background: #2A2347; color: #8F87AD; pointer-events: none')
+    };
+  }
+}
+</script>
+</body>
+</html>

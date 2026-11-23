@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Hesperis — Tam Ay ritualı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A1A}
+a{color:#E6C98A}a:hover{color:#F3DDAE}
+textarea::placeholder{color:#8F87AD}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0A1A; font-family: Inter, system-ui, sans-serif; color: #F4F0FF; display: flex; flex-direction: column">
+  <div style="position: absolute; inset: 0"><dc-import name="StarBg" glow="center" density="80" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; padding-top: 44px"><dc-import name="AppBar" title="Tam Ay ritualı" eyebrow="24 noyabr · Əkizlərdə" back="Ritual.dc.html" action="close" hint-size="390px,64px"></dc-import></div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 4px 24px 28px">
+    <div style="display: flex; gap: 6px; width: 100%" aria-label="{{stepLabel}}">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><div style="{{b}}"></div></sc-for>
+    </div>
+
+    <div style="position: relative; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center">
+      <div style="{{halo}}"></div>
+      <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Tam Ay">
+        <defs><radialGradient id="fm" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF6E0"></stop><stop offset="65%" stop-color="#E6C98A"></stop><stop offset="100%" stop-color="#B8995A"></stop></radialGradient></defs>
+        <circle cx="75" cy="75" r="62" fill="url(#fm)"></circle>
+        <circle cx="58" cy="60" r="9" fill="#B8995A" fill-opacity="0.3"></circle><circle cx="92" cy="88" r="13" fill="#B8995A" fill-opacity="0.25"></circle><circle cx="86" cy="50" r="5" fill="#B8995A" fill-opacity="0.3"></circle><circle cx="56" cy="98" r="6" fill="#B8995A" fill-opacity="0.22"></circle>
+      </svg>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #E6C98A">{{kicker}}</span>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.15">{{title}}</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A79FC2">{{body}}</p>
+    </div>
+
+    <sc-if value="{{isRelease}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
+        <label for="release" style="font-size: 13px; color: #A79FC2">Buraxmaq istədiyin</label>
+        <textarea id="release" rows="3" placeholder="Məni geri saxlayan qorxu…" style="resize: none; border-radius: 16px; border: 1px solid #2A2347; background: rgba(22,18,43,0.95); color: #F4F0FF; padding: 12px 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; line-height: 1.35">Başqalarının fikrindən asılı olmaq</textarea>
+      </div>
+    </sc-if>
+
+    <div style="flex-grow: 1"></div>
+
+    <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; width: 100%">
+      <button type="button" aria-label="Əvvəlki addım" onClick="{{back}}" style="width: 56px; height: 56px; border-radius: 28px; border: 1px solid #2A2347; background: rgba(22,18,43,0.9); color: #F4F0FF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button type="button" onClick="{{next}}" style="height: 56px; border-radius: 28px; border: none; background: #E6C98A; color: #0B0A1A; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; box-shadow: 0 10px 30px rgba(230,201,138,0.25)">{{cta}}</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 2 };
+  }
+  renderVals() {
+    const steps = [
+      { kicker: 'Addım 1 · Nəfəs', title: 'Ayın işığına nəfəs al', body: '4 saniyə al, 4 saniyə saxla, 6 saniyə burax. Üç dəfə təkrarla.', cta: 'Hazıram' },
+      { kicker: 'Addım 2 · Minnətdarlıq', title: 'Bu dövrdə nə böyüdü?', body: '9 noyabrda qoyduğun niyyətə bax. Kiçik də olsa, hər irəliləyişə təşəkkür et.', cta: 'Davam et' },
+      { kicker: 'Addım 3 · Burax', title: 'Artıq sənə xidmət etməyən', body: 'Bir vərdiş, qorxu və ya düşüncə. Yaz və onu Ayın işığına təhvil ver.', cta: 'Buraxıram' },
+      { kicker: 'Addım 4 · Tamamlama', title: 'Yer açıldı', body: 'Buraxdığın hər şey yeni niyyətlər üçün boşluq yaradır. Növbəti Yeni Ay: 9 dekabr.', cta: 'Ritualı bitir' }
+    ];
+    const i = this.state.step;
+    const s = steps[i];
+    return {
+      ...s,
+      stepLabel: 'Addım ' + (i + 1) + ' / 4',
+      isRelease: i === 2,
+      bars: steps.map((_, k) => 'flex: 1; height: 3px; border-radius: 2px; background: ' + (k <= i ? '#E6C98A' : '#2A2347')),
+      halo: 'position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(230,201,138,' + (0.18 + i * 0.06).toFixed(2) + ') 30%, rgba(11,10,26,0) 70%)',
+      next: () => this.setState({ step: Math.min(3, i + 1) }),
+      back: () => this.setState({ step: Math.max(0, i - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
