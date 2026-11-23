@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
+import { inBackground } from '../ai/ai-jobs.js';
 import { LANGUAGES } from '../common/astro-names.js';
 import { type Env, NodeEnv } from '../config/env.validation.js';
 import {
@@ -73,7 +74,12 @@ export class HoroscopeWarmer implements OnApplicationBootstrap {
   }
 
   /** One pass over everything missing. Returns how many were written. */
-  async run(now = new Date()): Promise<number> {
+  run(now = new Date()): Promise<number> {
+    // Paced by the Gemini client: people in the app go first.
+    return inBackground(() => this.pass(now));
+  }
+
+  private async pass(now: Date): Promise<number> {
     if (this.running) return 0;
     this.running = true;
     let written = 0;

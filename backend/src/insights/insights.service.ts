@@ -9,6 +9,12 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { SIGNS, type Sign } from '../astro/astro.math.js';
+import {
+  inBackground,
+  retryWhileBusy,
+  StillWritingError,
+  waitAtMost,
+} from '../ai/ai-jobs.js';
 import { AstroService } from '../astro/astro.service.js';
 import { asLanguage, type Language } from '../common/astro-names.js';
 import { type Env, NodeEnv } from '../config/env.validation.js';
@@ -36,6 +42,10 @@ import {
 export const INSIGHT_ADS_REQUIRED = 3;
 /** Dream interpretations a free user gets each (UTC) day. */
 export const FREE_DREAMS_PER_DAY = 1;
+/** A request waits this long for the text, then gets 503 (still writing). */
+const ANSWER_WITHIN_MS = 20_000;
+/** While the AI is busy, a text keeps being retried this long. */
+const KEEP_TRYING_MS = 150_000;
 /** How long a dream's interpretation stays in memory (never in the DB). */
 const DREAM_TTL_MS = 2 * 60 * 60 * 1000;
 
@@ -153,12 +163,14 @@ export class InsightsService {
             throw new BadRequestException('Send the dream text again');
           job = this.startDream(id, dream, asLanguage(row.language));
         }
-        return await job.pending;
+        return await waitAtMost(job.pending, ANSWER_WITHIN_MS);
       }
-      return await this.textFor(row);
+      return await waitAtMost(this.textFor(row), ANSWER_WITHIN_MS);
     } catch (err) {
       if (err instanceof BadRequestException) throw err;
-      this.logger.warn(`Insight ${row.kind} ${id} failed: ${String(err)}`);
+      // Still running: it keeps going and the app asks again shortly.
+      if (!(err instanceof StillWritingError))
+        this.logger.warn(`Insight ${row.kind} ${id} failed: ${String(err)}`);
       // Nothing invented: the app says "being written" and retries.
       throw new ServiceUnavailableException(
         'Your reading is being written, try again shortly',
@@ -213,8 +225,10 @@ export class InsightsService {
     if (!this.writer.enabled) return;
     try {
       const subject = await this.natalSubject(userId);
-      void this.text('natal', subject, asLanguage(language), () =>
-        this.natalPromptFor(userId, asLanguage(language)),
+      void inBackground(() =>
+        this.text('natal', subject, asLanguage(language), () =>
+          this.natalPromptFor(userId, asLanguage(language)),
+        ),
       ).catch(() => undefined);
     } catch {
       // No profile yet: nothing to write.
@@ -276,7 +290,11 @@ export class InsightsService {
           where: { key },
         });
         if (stored) return stored.payload as unknown as InsightText;
-        const text = await this.writer.write(await promptOf(), language);
+        const spec = await promptOf();
+        const text = await retryWhileBusy(
+          () => this.writer.write(spec, language),
+          KEEP_TRYING_MS,
+        );
         await this.prisma.insightText.upsert({
           where: { key },
           create: {
@@ -302,9 +320,11 @@ export class InsightsService {
       pending: Promise.resolve() as unknown as Promise<InsightText>,
       expiresAt: now + DREAM_TTL_MS,
     };
-    job.pending = this.writer
-      .write(dreamPrompt(dream, language), language)
-      .then((text) => (job.result = text));
+    const spec = dreamPrompt(dream, language);
+    job.pending = retryWhileBusy(
+      () => this.writer.write(spec, language),
+      KEEP_TRYING_MS,
+    ).then((text) => (job.result = text));
     // A failure is reported when the reader asks; drop it so a retry
     // starts over.
     job.pending.catch(() => {

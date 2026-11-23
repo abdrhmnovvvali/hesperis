@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cron } from '@nestjs/schedule';
+import { inBackground } from '../ai/ai-jobs.js';
 import { AstroService } from '../astro/astro.service.js';
 import type { Sign } from '../astro/astro.math.js';
 import { NodeEnv, type Env } from '../config/env.validation.js';
@@ -202,11 +203,8 @@ export class NotificationScheduler {
     if (!profile) return null;
     const name = profile.name.split(' ')[0] || null;
     try {
-      const reading = await this.horoscopes.get(
-        sunSignOf(profile.birthDate),
-        'day',
-        now,
-        language,
+      const reading = await inBackground(() =>
+        this.horoscopes.get(sunSignOf(profile.birthDate), 'day', now, language),
       );
       return morningContent(language, name, reading.summary);
     } catch (err) {

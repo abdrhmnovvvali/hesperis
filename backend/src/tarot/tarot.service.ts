@@ -7,6 +7,11 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import {
+  retryWhileBusy,
+  StillWritingError,
+  waitAtMost,
+} from '../ai/ai-jobs.js';
 import { asLanguage } from '../common/astro-names.js';
 import { type Env, NodeEnv } from '../config/env.validation.js';
 import { Prisma, type TarotReading } from '../generated/prisma/client.js';
@@ -22,6 +27,11 @@ import {
   type DrawnCard,
   TarotInterpreter,
 } from './tarot.interpreter.js';
+
+/** A request waits this long for the reading, then gets 503. */
+const ANSWER_WITHIN_MS = 20_000;
+/** While the AI is busy, a reading keeps being retried this long. */
+const KEEP_TRYING_MS = 150_000;
 
 /** Rewarded videos that open one reading's deep interpretation. */
 export const ADS_REQUIRED = 3;
@@ -115,7 +125,16 @@ export class TarotService {
       });
     }
     if (row.deep) return row.deep as unknown as DeepReadingDto;
-    return this.writeOnce(row);
+    try {
+      // Never hang past the app's timeout: 503 while it is still written.
+      return await waitAtMost(this.writeOnce(row), ANSWER_WITHIN_MS);
+    } catch (err) {
+      if (err instanceof StillWritingError)
+        throw new ServiceUnavailableException(
+          'Your reading is being written, try again shortly',
+        );
+      throw err;
+    }
   }
 
   /**
@@ -175,12 +194,16 @@ export class TarotService {
     }
     let deep: DeepReading;
     try {
-      deep = await this.interpreter.interpret({
-        spread: row.spread as Spread,
-        cards: row.cards as unknown as DrawnCard[],
-        question: row.question,
-        language: asLanguage(row.language),
-      });
+      deep = await retryWhileBusy(
+        () =>
+          this.interpreter.interpret({
+            spread: row.spread as Spread,
+            cards: row.cards as unknown as DrawnCard[],
+            question: row.question,
+            language: asLanguage(row.language),
+          }),
+        KEEP_TRYING_MS,
+      );
     } catch (err) {
       this.logger.warn(`Tarot reading ${row.id} failed: ${String(err)}`);
       // Nothing invented: the app says "being written" and retries.

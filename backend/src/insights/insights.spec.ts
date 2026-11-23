@@ -21,9 +21,9 @@ describe('AI insight checks', () => {
   it('accepts a well-formed answer and rejects broken structure', () => {
     const spec = dreamPrompt('Uçurdum və qorxmadım, hər şey sakit idi.', 'az');
     expect(validateInsight(good(az), 'az', spec)).toEqual([]);
-    expect(validateInsight({ ...good(az), sections: [] }, 'az', spec)).toEqual(
-      ['sections must be 3–5 items with a heading and a body'],
-    );
+    expect(validateInsight({ ...good(az), sections: [] }, 'az', spec)).toEqual([
+      'sections must be 3–5 items with a heading and a body',
+    ]);
     expect(validateInsight('text', 'az', spec)).toHaveLength(1);
   });
 

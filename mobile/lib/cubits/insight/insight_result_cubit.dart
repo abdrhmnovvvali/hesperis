@@ -19,13 +19,13 @@ class _StillWriting implements Exception {
 
 /// Fetches the AI text of an unlocked insight. While the server is still
 /// writing it (503) it asks again every few seconds (3 s), for up to
-/// about 90 s; then it gives up with a friendly "taking longer".
+/// about 150 s (the server keeps trying that long); then it gives up with a friendly "taking longer".
 class InsightResultCubit extends BaseCubit<InsightResultModel> {
   InsightResultCubit(
     this._insights,
     this.args, {
     this._retryInterval = const Duration(seconds: 3),
-    this._retryTimeout = const Duration(seconds: 90),
+    this._retryTimeout = const Duration(seconds: 150),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 

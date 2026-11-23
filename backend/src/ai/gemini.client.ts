@@ -1,14 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env.validation.js';
+import { AiBusyError, isBackground, isTransient } from './ai-jobs.js';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/models';
-
-class BusyError extends Error {
-  constructor(status: number) {
-    super(`Gemini busy (${status})`);
-  }
-}
 
 export interface JsonRequest {
   system: string;
@@ -18,9 +13,13 @@ export interface JsonRequest {
   temperature?: number;
 }
 
-/** Passes over the model list; the pause between them. */
+/** Passes over the model list for a person waiting; the pause between. */
 const ROUNDS = 2;
 const RETRY_PAUSE_MS = 2_000;
+/** Background calls: one at a time, at most 6 a minute. */
+const BACKGROUND_GAP_MS = 10_000;
+/** After a rate limit (429), background work waits this long. */
+const RATE_LIMIT_PAUSE_MS = 60_000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -46,21 +45,30 @@ export class GeminiClient {
     return !!this.apiKey;
   }
 
+  /**
+   * Background calls (see `inBackground`) are queued and paced, and pause
+   * after a rate limit, so people in the app always get the quota first.
+   */
   async json(request: JsonRequest): Promise<unknown> {
     if (!this.enabled) throw new Error('GEMINI_API_KEY is not set');
+    const background = isBackground();
+    if (background) {
+      const turn = this.backgroundQueue.then(() => this.backgroundSlot());
+      this.backgroundQueue = turn.catch(() => undefined);
+      await turn;
+    }
     let lastError: unknown;
-    // Demand spikes pass quickly: after every model was busy, one more round.
-    for (let round = 0; round < ROUNDS; round++) {
+    // Demand spikes pass quickly: after every model was busy, one more round
+    // (only for a person waiting; background work simply comes back later).
+    for (let round = 0; round < (background ? 1 : ROUNDS); round++) {
       if (round) await sleep(RETRY_PAUSE_MS);
       for (const model of this.models) {
         try {
           return await this.request(model, request);
         } catch (err) {
-          const transient =
-            err instanceof BusyError ||
-            (err instanceof Error &&
-              (err.name === 'TimeoutError' || err.name === 'AbortError'));
-          if (!transient) throw err;
+          if (err instanceof AiBusyError && err.status === 429)
+            this.rateLimitedAt = Date.now();
+          if (!isTransient(err)) throw err;
           this.logger.warn(
             `${model} unavailable (${(err as Error).message}), trying the next model`,
           );
@@ -69,6 +77,24 @@ export class GeminiClient {
       }
     }
     throw lastError;
+  }
+
+  private backgroundQueue: Promise<unknown> = Promise.resolve();
+  private lastBackgroundAt = 0;
+  private rateLimitedAt = 0;
+
+  /** Waits for the background pace and any rate-limit pause. */
+  private async backgroundSlot(): Promise<void> {
+    for (;;) {
+      const now = Date.now();
+      const wait = Math.max(
+        this.lastBackgroundAt + BACKGROUND_GAP_MS - now,
+        this.rateLimitedAt + RATE_LIMIT_PAUSE_MS - now,
+      );
+      if (wait <= 0) break;
+      await sleep(wait);
+    }
+    this.lastBackgroundAt = Date.now();
   }
 
   private async request(model: string, r: JsonRequest): Promise<unknown> {
@@ -94,7 +120,7 @@ export class GeminiClient {
       error?: { status?: string };
     };
     if (res.status === 429 || res.status === 503)
-      throw new BusyError(res.status);
+      throw new AiBusyError(res.status);
     if (!res.ok)
       throw new Error(
         `Gemini ${res.status} ${body.error?.status ?? ''}`.trim(),
