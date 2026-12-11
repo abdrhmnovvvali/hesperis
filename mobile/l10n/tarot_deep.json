@@ -24,10 +24,10 @@
     "tr": "3 kısa video — bu açılımın derin yorumu açılır."
   },
   "tarot_deep_unlock_note": {
-    "az": "Yalnız bu oxunuş üçün keçərlidir. Premium ilə bütün geniş şərhlər videosuz açılır.",
-    "en": "Valid for this reading only. With Premium every deeper reading opens without videos.",
-    "ru": "Действует только для этого расклада. С Premium все подробные толкования открываются без видео.",
-    "tr": "Yalnızca bu açılım için geçerli. Premium ile tüm derin yorumlar videosuz açılır."
+    "az": "Yalnız bu oxunuş üçün keçərlidir.",
+    "en": "Valid for this reading only.",
+    "ru": "Действует только для этого расклада.",
+    "tr": "Yalnızca bu açılım için geçerli."
   },
   "tarot_deep_watch": {
     "az": "Video izlə ({n}/{total})",

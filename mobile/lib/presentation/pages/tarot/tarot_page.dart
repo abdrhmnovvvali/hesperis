@@ -63,7 +63,8 @@ class TarotPage extends StatelessWidget {
                   data: data,
                   onTap: () => _open(context, AppRoutes.tarotDaily),
                 ),
-                _FreeReadings(readings: data.readings),
+                if (!TarotAccess.isPremium)
+                  _FreeReadings(readings: data.readings),
               ],
             ),
             Failure() || NetworkFailure() => ErrorView(

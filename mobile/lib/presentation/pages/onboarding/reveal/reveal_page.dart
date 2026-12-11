@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/astro/cosmos/planets.dart';
 import '../../../../core/astro/moon_calculator.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/locale_keys.dart';
@@ -16,10 +15,10 @@ import '../../../../cubits/onboarding/reveal_chart_cubit.dart';
 import '../../../../router/app_router.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/buttons/hesperis_button.dart';
-import '../../../widgets/buttons/circle_icon_button.dart';
 import '../../../widgets/text/accent_title.dart';
 import '../widgets/big_three_chart.dart';
 import '../widgets/onboarding_header.dart';
+import '../../../../core/helpers/premium_access.dart';
 
 class RevealPage extends StatelessWidget {
   const RevealPage({super.key});
@@ -45,14 +44,8 @@ class RevealPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
               children: [
-                OnboardingHeader(
-                  step: 3,
-                  trailing: CircleIconButton(
-                    icon: AppIcons.share,
-                    semanticLabel: 'Share',
-                    onPressed: () {},
-                  ),
-                ),
+                // TODO(share): a share button once share sheets exist.
+                const OnboardingHeader(step: 3),
                 const SizedBox(height: AppSpacing.md),
                 Center(
                   child: BigThreeChart(
@@ -120,7 +113,11 @@ class RevealPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
             child: HesperisButton(
               label: context.tr(LocaleKeys.openFullChart),
-              onPressed: () => context.push(AppRoutes.onboardingPaywall),
+              onPressed: () => context.push(
+                PremiumAccess.purchasable
+                    ? AppRoutes.onboardingPaywall
+                    : AppRoutes.onboardingNotify,
+              ),
             ),
           ),
         ],

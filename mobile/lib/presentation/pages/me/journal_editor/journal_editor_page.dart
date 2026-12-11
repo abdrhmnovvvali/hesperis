@@ -250,8 +250,8 @@ class _EditorBody extends StatelessWidget {
                 ),
               ),
               if (state.type == JournalType.dream) ...[
-                const SizedBox(height: 14),
-                _DreamHelper(body: state.body),
+                // TODO(dreams): a symbol dictionary card once it has a screen;
+                // the AI interpretation below covers dreams for now.
                 const SizedBox(height: 14),
                 _DreamInsight(state: state),
               ],
@@ -337,76 +337,6 @@ class _ContextChips extends StatelessWidget {
             context.tr(LocaleKeys.meCardChip).fill({'name': state.cardName!}),
           ),
       ],
-    );
-  }
-}
-
-class _DreamHelper extends StatelessWidget {
-  const _DreamHelper({required this.body});
-
-  final String body;
-
-  /// Up to 3 distinct longer words from the dream as symbol hints.
-  static List<String> symbols(String text) {
-    final seen = <String>{};
-    for (final raw in text.toLowerCase().split(
-      RegExp(r'[^\p{L}]+', unicode: true),
-    )) {
-      if (raw.length >= 5) seen.add(raw);
-      if (seen.length == 3) break;
-    }
-    return seen.toList();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final found = symbols(body);
-    final label = found.isEmpty
-        ? context.tr(LocaleKeys.meDreamHelperEmpty)
-        : context.tr(LocaleKeys.meDreamHelper).fill({
-            'symbols': found.join(', '),
-          });
-    return Material(
-      color: AppColors.lavender.withValues(alpha: 0.08),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        side: BorderSide(color: AppColors.lavender.withValues(alpha: 0.3)),
-      ),
-      child: InkWell(
-        customBorder: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.md),
-        ),
-        // TODO(dreams): symbol dictionary screen.
-        onTap: () => showMeSnack(context, context.tr(LocaleKeys.comingSoon)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              spacing: 10,
-              children: [
-                const AppIcon(MeIcons.eye, size: 20, color: AppColors.lavender),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                Text(
-                  context.tr(LocaleKeys.meEntertainment),
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.textTertiary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

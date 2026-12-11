@@ -88,6 +88,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       await _me.savePrefs(prefs);
       if (allowNotifications) {
         await _notifications.requestPermissionAndRegister();
+      } else {
+        _notifications.deferPrompt();
       }
       unawaited(_notifications.syncSettings(prefs));
     } catch (e) {

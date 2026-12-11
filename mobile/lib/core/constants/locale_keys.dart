@@ -511,6 +511,8 @@ class LocaleKeys {
   static const meNotifTurnOn = 'me_notif_turn_on';
   static const meNotifSettingsHint = 'me_notif_settings_hint';
   static const meNotifEnabled = 'me_notif_enabled';
+  static const mePrivacyPolicy = 'me_privacy_policy';
+  static const meTerms = 'me_terms';
   static const ritualPhaseNewMoon = 'ritual_phase_new_moon';
   static const ritualPhaseWaxingCrescent = 'ritual_phase_waxing_crescent';
   static const ritualPhaseFirstQuarter = 'ritual_phase_first_quarter';

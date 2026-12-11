@@ -44,8 +44,15 @@ class NotificationsRepository implements NotificationsContract {
     }
   }
 
+  /// Set by [deferPrompt]; in memory only, so the next launch asks.
+  bool _deferred = false;
+
+  @override
+  void deferPrompt() => _deferred = true;
+
   @override
   Future<void> promptIfUndecided() async {
+    if (_deferred) return;
     try {
       if (await _push.permission() != PushPermission.notDetermined) return;
     } catch (e) {

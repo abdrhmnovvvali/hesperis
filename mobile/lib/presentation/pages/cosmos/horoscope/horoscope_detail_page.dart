@@ -21,6 +21,7 @@ import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../../../widgets/progress/progress_ring.dart';
 import '../widgets/cosmos_l10n.dart';
 import '../widgets/cosmos_widgets.dart';
+import '../../../../core/helpers/premium_access.dart';
 
 /// Full horoscope for one period: category energy, do / avoid, transit.
 class HoroscopeDetailPage extends StatefulWidget {
@@ -224,12 +225,14 @@ class _Body extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             _TransitRow(model: model),
-            const SizedBox(height: AppSpacing.xl),
-            PremiumTeaserCard(
-              title: context.tr(LocaleKeys.cosmosTeaserTitle),
-              subtitle: context.tr(LocaleKeys.cosmosTeaserSub),
-              onTap: () => context.push(AppRoutes.premium),
-            ),
+            if (PremiumAccess.purchasable) ...[
+              const SizedBox(height: AppSpacing.xl),
+              PremiumTeaserCard(
+                title: context.tr(LocaleKeys.cosmosTeaserTitle),
+                subtitle: context.tr(LocaleKeys.cosmosTeaserSub),
+                onTap: () => context.push(AppRoutes.premium),
+              ),
+            ],
           ],
         );
       },

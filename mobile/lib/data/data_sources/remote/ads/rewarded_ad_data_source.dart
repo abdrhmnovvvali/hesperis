@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../../core/helpers/configs.dart';
@@ -38,7 +40,8 @@ class AdMobRewardedAdDataSource implements RewardedAdDataSource {
 
   static const _loadTimeout = Duration(seconds: 30);
 
-  /// Consent info → consent form if required → SDK init. Single-flight;
+  /// Consent info → consent form if required → iOS tracking prompt → SDK
+  /// init. Single-flight;
   /// a failed attempt is retried on the next ad.
   Future<bool> _ensureReady() => _ready ??= _prepare().then((ok) {
     if (!ok) _ready = null;
@@ -54,6 +57,7 @@ class AdMobRewardedAdDataSource implements RewardedAdDataSource {
       // from an earlier session may still allow ads.
       log.warning('UMP consent flow failed: $e');
     }
+    await _askTrackingIfUndecided();
     try {
       if (!await ConsentInformation.instance.canRequestAds()) {
         log.warning('Ads not allowed by consent state');
@@ -64,6 +68,20 @@ class AdMobRewardedAdDataSource implements RewardedAdDataSource {
     } catch (e) {
       log.warning('MobileAds init failed: $e');
       return false;
+    }
+  }
+
+  /// iOS App Tracking Transparency, asked once, right before the first ad.
+  /// A "no" only makes ads less personal; rewarded videos still play.
+  Future<void> _askTrackingIfUndecided() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+    try {
+      final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+      if (status == TrackingStatus.notDetermined) {
+        await AppTrackingTransparency.requestTrackingAuthorization();
+      }
+    } catch (e) {
+      log.warning('Tracking prompt failed: $e');
     }
   }
 

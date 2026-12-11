@@ -102,10 +102,10 @@
     "tr": "3 kısa video — ve yapay zekânın senin için yazdığı metin açılır."
   },
   "insights_unlock_note": {
-    "az": "Yalnız bu oxunuş üçün keçərlidir. Premium ilə bütün AI oxunuşları videosuz açılır.",
-    "en": "Valid for this reading only. With Premium every AI reading opens without videos.",
-    "ru": "Действует только для этого разбора. С Premium все ИИ-разборы открываются без видео.",
-    "tr": "Yalnızca bu yorum için geçerli. Premium ile tüm AI yorumları videosuz açılır."
+    "az": "Yalnız bu oxunuş üçün keçərlidir.",
+    "en": "Valid for this reading only.",
+    "ru": "Действует только для этого разбора.",
+    "tr": "Yalnızca bu yorum için geçerli."
   },
   "insights_watch": {
     "az": "Video izlə ({n}/{total})",
@@ -150,10 +150,10 @@
     "tr": "Yorumun hazır"
   },
   "insights_locked_body": {
-    "az": "Onu 3 qısa videoya və ya Premium ilə aça bilərsən.",
-    "en": "Open it with 3 short videos or with Premium.",
-    "ru": "Открой его за 3 коротких видео или с Premium.",
-    "tr": "3 kısa video ya da Premium ile açabilirsin."
+    "az": "Onu 3 qısa video ilə aça bilərsən.",
+    "en": "Open it with 3 short videos.",
+    "ru": "Открой его за 3 коротких видео.",
+    "tr": "3 kısa video ile açabilirsin."
   },
   "insights_unlock_button": {
     "az": "Aç",

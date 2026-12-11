@@ -1,14 +1,13 @@
 import '../../core/controllers/settings_controller.dart';
+import '../../core/helpers/premium_access.dart';
 import '../../data/models/content/tarot_card_model.dart';
 
-/// What the free tier can open in the Tarot section.
-///
-/// Placeholder until purchases land: there is no entitlement source yet, so
-/// [isPremium] is always false and every PRO item routes to the paywall.
+/// What the free tier can open in the Tarot section. While Premium can't be
+/// bought, everything is open (see [PremiumAccess]).
 class TarotAccess {
   const TarotAccess._();
 
-  static bool isPremium = false;
+  static bool get isPremium => PremiumAccess.unlocked;
 
   /// Ace, 2 and 3 of every suit are free; majors are always free.
   static const freeMinorRanks = 3;

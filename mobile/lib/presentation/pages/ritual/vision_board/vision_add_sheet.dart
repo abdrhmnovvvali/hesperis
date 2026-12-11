@@ -174,10 +174,6 @@ class _VisionAddSheetState extends State<_VisionAddSheet> {
                   ],
                 ),
                 // TODO(ritual): photo picker; mood tiles stand in for images.
-                Text(
-                  context.tr(LocaleKeys.ritualVbPhotoSoon),
-                  style: AppTextStyles.bodySmall,
-                ),
               ],
               HesperisButton(
                 label: context.tr(LocaleKeys.ritualVbSave),

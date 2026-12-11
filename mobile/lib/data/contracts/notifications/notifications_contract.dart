@@ -15,6 +15,10 @@ abstract interface class NotificationsContract {
   /// registers and syncs settings when allowed. Never throws.
   Future<void> promptIfUndecided();
 
+  /// The user chose "Later" in onboarding: [promptIfUndecided] stays quiet
+  /// for the rest of this app session and asks on a later launch.
+  void deferPrompt();
+
   /// App start: if permitted, (re)registers the token, listens for token
   /// refreshes and re-sends the settings (time zone / language may have
   /// changed). Otherwise only retries a pending settings sync. Never throws.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +10,7 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/locale_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/configs.dart';
+import '../../../../core/helpers/links.dart';
 import '../../../../cubits/app/language/language_cubit.dart';
 import '../../../../cubits/me/account_links/account_links_cubit.dart';
 import '../../../../cubits/me/settings/me_settings_cubit.dart';
@@ -24,9 +26,12 @@ import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../widgets/me_dialogs.dart';
 import '../widgets/me_formatters.dart';
 import 'settings_sheets.dart';
+import '../../../../core/helpers/premium_access.dart';
 
-/// TODO(release): read from package info once a plugin is added.
-const kAppVersion = '0.1.0';
+/// "0.1.0 (2)" from the installed build; empty until known (or in tests).
+final Future<String> _appVersion = PackageInfo.fromPlatform()
+    .then((i) => '${i.version} (${i.buildNumber})')
+    .catchError((Object _) => '');
 
 class MeSettingsPage extends StatelessWidget {
   const MeSettingsPage({super.key});
@@ -96,8 +101,10 @@ class MeSettingsPage extends StatelessWidget {
                   AppSpacing.xl,
                 ),
                 children: [
-                  _PremiumCard(onTap: () => context.push(AppRoutes.premium)),
-                  const SizedBox(height: AppSpacing.md),
+                  if (PremiumAccess.purchasable) ...[
+                    _PremiumCard(onTap: () => context.push(AppRoutes.premium)),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
                   _Group(
                     title: context.tr(LocaleKeys.meGroupProfile),
                     rows: [
@@ -204,25 +211,22 @@ class MeSettingsPage extends StatelessWidget {
                   _Group(
                     title: context.tr(LocaleKeys.meGroupPrivacy),
                     rows: [
+                      // TODO(local_auth): Face ID journal lock row.
+                      // TODO(export): encrypted export file + share row.
                       _Row(
-                        label: context.tr(LocaleKeys.meFaceId),
-                        toggle: prefs.journalLock,
-                        onToggle: (v) async {
-                          await cubit.setJournalLock(v);
-                          if (v && context.mounted) {
-                            showMeSnack(
-                              context,
-                              context.tr(LocaleKeys.meFaceIdTodo),
-                            );
-                          }
-                        },
+                        label: context.tr(LocaleKeys.mePrivacyPolicy),
+                        onTap: () => openLink(
+                          Links.privacy(
+                            context.read<LanguageCubit>().state.languageCode,
+                          ),
+                        ),
                       ),
                       _Row(
-                        label: context.tr(LocaleKeys.meExport),
-                        // TODO(export): build an encrypted export file + share.
-                        onTap: () => showMeSnack(
-                          context,
-                          context.tr(LocaleKeys.meExportTodo),
+                        label: context.tr(LocaleKeys.meTerms),
+                        onTap: () => openLink(
+                          Links.terms(
+                            context.read<LanguageCubit>().state.languageCode,
+                          ),
                         ),
                       ),
                       _Row(
@@ -256,13 +260,16 @@ class MeSettingsPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xxl),
-                  Text(
-                    '${Configs.appName} $kAppVersion · '
-                    '${context.tr(LocaleKeys.disclaimer)}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textTertiary,
+                  FutureBuilder<String>(
+                    future: _appVersion,
+                    builder: (context, version) => Text(
+                      '${Configs.appName} ${version.data ?? ''} · '
+                      '${context.tr(LocaleKeys.disclaimer)}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textTertiary,
+                      ),
                     ),
                   ),
                 ],

@@ -916,5 +916,17 @@
     "en": "Notifications are on",
     "ru": "Уведомления включены",
     "tr": "Bildirimler açık"
+  },
+  "me_privacy_policy": {
+    "az": "Məxfilik siyasəti",
+    "en": "Privacy policy",
+    "ru": "Политика конфиденциальности",
+    "tr": "Gizlilik politikası"
+  },
+  "me_terms": {
+    "az": "İstifadə şərtləri",
+    "en": "Terms of use",
+    "ru": "Условия использования",
+    "tr": "Kullanım koşulları"
   }
 }

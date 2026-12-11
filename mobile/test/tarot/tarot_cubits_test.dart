@@ -1,3 +1,4 @@
+import 'package:hesperis/core/helpers/premium_access.dart';
 import 'package:hesperis/cubits/tarot/library/tarot_library_cubit.dart';
 import 'package:hesperis/cubits/tarot/reveal/card_reveal_cubit.dart';
 import 'package:hesperis/cubits/tarot/spread/spread_draw_cubit.dart';
@@ -18,6 +19,37 @@ void main() {
 
   setUp(feature.setUp);
   tearDown(feature.tearDown);
+
+  // The gates below are tested as they work once Premium can be bought.
+  setUp(() => PremiumAccess.purchasable = true);
+  tearDown(() => PremiumAccess.purchasable = false);
+
+  group('Premium not for sale yet', () {
+    setUp(() => PremiumAccess.purchasable = false);
+
+    test('every card is open', () async {
+      final deck = await tarotRepo.deck('az');
+      expect(deck.where(TarotAccess.isLocked), isEmpty);
+    });
+
+    test('PRO spreads draw and readings are unlimited', () async {
+      for (var i = 0; i < 3; i++) {
+        final cubit =
+            SpreadDrawCubit(
+                tarotRepo,
+                feature.repo,
+                type: SpreadType.love,
+                language: en,
+                clock: fixedDay,
+              )
+              ..toggle(0)
+              ..toggle(1)
+              ..toggle(2);
+        expect(await cubit.draw(), isA<SpreadDrawn>());
+        await cubit.close();
+      }
+    });
+  });
 
   group('CardRevealCubit (daily)', () {
     test('first reveal writes progress once', () async {

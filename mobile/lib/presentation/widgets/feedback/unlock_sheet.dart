@@ -7,6 +7,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_text_styles.dart';
 import '../app_icon.dart';
 import '../buttons/hesperis_button.dart';
+import '../../../core/helpers/premium_access.dart';
 
 /// Opens a "watch videos or go Premium" sheet with the shared look.
 Future<T?> showUnlockModal<T>(BuildContext context, WidgetBuilder builder) =>
@@ -122,12 +123,14 @@ class UnlockSheetBody extends StatelessWidget {
             loading: watching,
             onPressed: unlocked ? null : onWatch,
           ),
-          const SizedBox(height: AppSpacing.sm),
-          HesperisButton.secondary(
-            label: premiumLabel,
-            icon: AppIcons.sparkle,
-            onPressed: watching ? null : onPremium,
-          ),
+          if (PremiumAccess.purchasable) ...[
+            const SizedBox(height: AppSpacing.sm),
+            HesperisButton.secondary(
+              label: premiumLabel,
+              icon: AppIcons.sparkle,
+              onPressed: watching ? null : onPremium,
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           Text(
             note,

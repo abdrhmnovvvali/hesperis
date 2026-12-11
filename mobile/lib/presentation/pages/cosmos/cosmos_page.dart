@@ -29,6 +29,7 @@ import 'widgets/cosmos_links.dart';
 import 'widgets/cosmos_l10n.dart';
 import 'widgets/cosmos_widgets.dart';
 import 'widgets/transit_banner.dart';
+import '../../../core/helpers/premium_access.dart';
 
 /// Cosmos tab root: sign header, transit banner, period horoscope and the
 /// astrology / numerology tools.
@@ -301,7 +302,7 @@ class _Tools extends StatelessWidget {
         mark: Planet.sun.glyph,
         title: context.tr(LocaleKeys.cosmosToolNatal),
         subtitle: context.tr(LocaleKeys.cosmosToolNatalSub),
-        premium: true,
+        premium: !PremiumAccess.unlocked,
         onTap: () => context.push(AppRoutes.cosmosNatal),
       ),
       ToolTile(

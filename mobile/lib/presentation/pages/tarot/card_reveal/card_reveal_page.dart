@@ -305,14 +305,7 @@ class _Actions extends StatelessWidget {
           selected: state.showOtherSide,
           onTap: cubit.toggleOrientation,
         ),
-        _RoundAction(
-          icon: AppIcons.share,
-          label: context.tr(LocaleKeys.tarotShare),
-          // Placeholder until share sheets are integrated.
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.tr(LocaleKeys.tarotShareSoon))),
-          ),
-        ),
+        // TODO(share): a share action once share sheets exist.
       ],
     );
   }

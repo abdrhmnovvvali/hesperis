@@ -13,7 +13,6 @@ import '../../../../core/extensions/zodiac_l10n.dart';
 import '../../../../cubits/cosmos/compatibility/compatibility_cubit.dart';
 import '../../../../cubits/insight/insight_args.dart';
 import '../../../../data/models/insight/insight_request.dart';
-import '../../../widgets/app_icon.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/background/star_background.dart';
 import '../../../widgets/inputs/segmented_tabs.dart';
@@ -21,7 +20,6 @@ import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../../../widgets/progress/progress_ring.dart';
 import '../../../widgets/progress/rating_bar.dart';
 import '../../insight/widgets/insight_entry_card.dart';
-import '../widgets/cosmos_icons.dart';
 import '../widgets/cosmos_widgets.dart';
 
 /// Symbolic sun-sign compatibility (love / friendship / work).
@@ -87,9 +85,8 @@ class CompatibilityPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                // TODO(backend): invite-a-friend card once invite links exist.
                 const SizedBox(height: AppSpacing.xl),
-                const _InviteCard(),
-                const SizedBox(height: AppSpacing.sm),
                 Text(
                   context.tr(LocaleKeys.cosmosCompatDisclaimer),
                   style: const TextStyle(
@@ -265,75 +262,6 @@ class _Breakdown extends StatelessWidget {
           ),
         ),
       ],
-    ),
-  );
-}
-
-class _InviteCard extends StatelessWidget {
-  const _InviteCard();
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    child: CustomPaint(
-      painter: DashedBorderPainter(
-        color: AppColors.gold.withValues(alpha: 0.5),
-      ),
-      child: Material(
-        color: const Color(0xEB120F24),
-        borderRadius: BorderRadius.circular(18),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          // TODO(backend): create an invite link (needs auth + friend API).
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(context.tr(LocaleKeys.cosmosCompatInviteSoon)),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              spacing: AppSpacing.sm,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: AppColors.gold,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const AppIcon(
-                    CosmosIcons.userPlus,
-                    size: 20,
-                    strokeWidth: 2,
-                    color: AppColors.bgBase,
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 2,
-                    children: [
-                      Text(
-                        context.tr(LocaleKeys.cosmosCompatInviteTitle),
-                        style: AppTextStyles.titleSmall.copyWith(fontSize: 14),
-                      ),
-                      Text(
-                        context.tr(LocaleKeys.cosmosCompatInviteSub),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     ),
   );
 }

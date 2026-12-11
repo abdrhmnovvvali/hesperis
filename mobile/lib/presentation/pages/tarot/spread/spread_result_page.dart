@@ -16,7 +16,6 @@ import '../../../../cubits/tarot/spread/spread_result_cubit.dart';
 import '../../../../cubits/tarot/spread/spread_synthesis.dart';
 import '../../../widgets/background/hesperis_scaffold.dart';
 import '../../../widgets/buttons/hesperis_button.dart';
-import '../../../widgets/buttons/circle_icon_button.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../../../../data/models/tarot_reading/tarot_reading_model.dart';
 import '../../../../router/app_router.dart';
@@ -71,14 +70,7 @@ class SpreadResultPage extends StatelessWidget {
       appBar: HesperisAppBar(
         title: context.tr(LocaleKeys.tarotResultTitle),
         eyebrow: context.tr(SpreadLabels.title(type)),
-        action: CircleIconButton(
-          icon: AppIcons.share,
-          semanticLabel: context.tr(LocaleKeys.tarotShare),
-          // Placeholder until share sheets are integrated.
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.tr(LocaleKeys.tarotShareSoon))),
-          ),
-        ),
+        // TODO(share): a share action once share sheets exist.
       ),
       body: Column(
         children: [

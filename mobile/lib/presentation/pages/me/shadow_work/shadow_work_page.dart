@@ -17,6 +17,7 @@ import '../../../widgets/background/star_background.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../widgets/me_dialogs.dart';
 import '../widgets/me_icons.dart';
+import '../../../../core/helpers/links.dart';
 
 /// Guided shadow work: 8 topics × 3 prompts, answers saved to the journal.
 class ShadowWorkPage extends StatefulWidget {
@@ -401,11 +402,7 @@ class _SupportNote extends StatelessWidget {
                 Semantics(
                   link: true,
                   child: InkWell(
-                    // TODO(support): real help resources screen / links.
-                    onTap: () => showMeSnack(
-                      context,
-                      context.tr(LocaleKeys.meShadowHelpSoon),
-                    ),
+                    onTap: () => openLink(Links.helplines),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(
                         minHeight: AppSizes.minTouch,

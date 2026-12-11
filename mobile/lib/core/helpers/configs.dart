@@ -32,23 +32,29 @@ class Configs {
   );
 
   /// *Web* OAuth client id. On Android this is the ID token audience and is
-  /// required; on iOS it is optional.
+  /// required; on iOS it is optional. The server accepts both client ids
+  /// (`GOOGLE_CLIENT_IDS`).
   static const googleServerClientId = String.fromEnvironment(
     'GOOGLE_SERVER_CLIENT_ID',
+    defaultValue: '884752023506-14330tt8o8pf91ig9sagcmvpo8i65l1a.apps.googleusercontent.com',
   );
 
-  /// AdMob rewarded ad units. Defaults are Google's official TEST units;
-  /// pass the real ones with `--dart-define=ADMOB_REWARDED_IOS=...` /
-  /// `ADMOB_REWARDED_ANDROID=...` once the AdMob account exists.
+  /// AdMob rewarded ad units (the real Hesperis units). A dart-define
+  /// (`ADMOB_REWARDED_IOS` / `ADMOB_REWARDED_ANDROID`) overrides either.
+  /// Simulators get test ads automatically; register real phones as test
+  /// devices in AdMob before tapping ads on them.
   static const _testRewardedIos = 'ca-app-pub-3940256099942544/1712485313';
   static const _testRewardedAndroid = 'ca-app-pub-3940256099942544/5224354917';
+  static const _hesperisRewardedIos = 'ca-app-pub-4623812609641282/4552680919';
+  static const _hesperisRewardedAndroid =
+      'ca-app-pub-4623812609641282/1226186136';
   static const admobRewardedIos = String.fromEnvironment(
     'ADMOB_REWARDED_IOS',
-    defaultValue: _testRewardedIos,
+    defaultValue: _hesperisRewardedIos,
   );
   static const admobRewardedAndroid = String.fromEnvironment(
     'ADMOB_REWARDED_ANDROID',
-    defaultValue: _testRewardedAndroid,
+    defaultValue: _hesperisRewardedAndroid,
   );
 
   static String get admobRewardedUnit =>
@@ -56,18 +62,24 @@ class Configs {
       ? admobRewardedAndroid
       : admobRewardedIos;
 
-  /// Test ad units never trigger AdMob's server-side verification callback,
-  /// so while they are in use the app reports the reward itself through the
-  /// DEV-only `POST /tarot/readings/:id/ad-reward`. Defaults to true only
-  /// while both units are Google's test ids; real ids → false (the server
-  /// callback is the only source of truth). `ADS_TRUST_CLIENT` overrides.
+  /// Google's test units never trigger AdMob's server-side verification
+  /// callback, so while this platform uses one the app reports the reward
+  /// itself through the DEV-only `POST .../ad-reward`. A real unit → false:
+  /// the server callback is the only source of truth. `ADS_TRUST_CLIENT`
+  /// overrides.
   static const _adsTrustClientOverride = String.fromEnvironment(
     'ADS_TRUST_CLIENT',
   );
   static bool get adsTrustClient => _adsTrustClientOverride.isNotEmpty
       ? _adsTrustClientOverride == 'true'
-      : admobRewardedIos == _testRewardedIos &&
-            admobRewardedAndroid == _testRewardedAndroid;
+      : admobRewardedUnit == _testRewardedIos ||
+            admobRewardedUnit == _testRewardedAndroid;
+
+  /// Premium purchases. Off until in-app purchases exist: every Premium
+  /// entry point (paywall, PRO badges, "Open with Premium") is hidden and
+  /// what Premium would open is free. Rewarded videos still unlock the AI
+  /// readings. `--dart-define=PREMIUM=true` turns it back on.
+  static const premiumEnabled = bool.fromEnvironment('PREMIUM');
 
   static bool get isProd => env == 'prod';
   static const enableLogging = kDebugMode;

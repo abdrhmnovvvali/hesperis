@@ -20,8 +20,6 @@ import '../../../widgets/buttons/circle_icon_button.dart';
 import '../../../widgets/inputs/select_chip.dart';
 import '../../../widgets/navigation/hesperis_app_bar.dart';
 import '../widgets/ritual_card.dart';
-import '../widgets/ritual_dialogs.dart';
-import '../widgets/ritual_icons.dart';
 import '../widgets/ritual_palette.dart';
 
 extension AffirmationCategoryL10n on AffirmationCategory {
@@ -226,24 +224,7 @@ class _CardStack extends StatelessWidget {
                           ),
                           onTap: cubit.toggleFavorite,
                         ),
-                        _GlassButton(
-                          icon: RitualIcons.speaker,
-                          label: context.tr(LocaleKeys.ritualListen),
-                          // TODO(ritual): play bundled/backend audio.
-                          onTap: () => showRitualSnack(
-                            context,
-                            context.tr(LocaleKeys.ritualAudioSoon),
-                          ),
-                        ),
-                        _GlassButton(
-                          icon: RitualIcons.upload,
-                          label: context.tr(LocaleKeys.ritualShare),
-                          // TODO(ritual): share sheet (needs share_plus).
-                          onTap: () => showRitualSnack(
-                            context,
-                            context.tr(LocaleKeys.ritualShareSoon),
-                          ),
-                        ),
+                        // TODO(ritual): listen (audio) and share buttons.
                       ],
                     ),
                   ],

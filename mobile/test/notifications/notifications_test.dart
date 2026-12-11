@@ -298,6 +298,17 @@ void main() {
       }
     });
 
+    test('"Later" in onboarding: no prompt until the next launch', () async {
+      await setOnboarded();
+      final push = _FakePush(answer: PushPermission.granted);
+      final r = repo(push)..deferPrompt();
+      await r.promptIfUndecided();
+      expect(push.prompts, 0);
+      // A new launch builds a new repository, which asks again.
+      await repo(push).promptIfUndecided();
+      expect(push.prompts, 1);
+    });
+
     test('settings cubit syncs toggles and times', () async {
       await setOnboarded();
       final me = FakeMe();

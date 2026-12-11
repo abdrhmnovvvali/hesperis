@@ -27,11 +27,15 @@ import '../../insight/widgets/insight_entry_card.dart';
 import '../widgets/cosmos_l10n.dart';
 import '../widgets/cosmos_widgets.dart';
 import 'widgets/natal_wheel.dart';
+import '../../../../core/helpers/premium_access.dart';
 
 enum NatalTab { planets, houses, aspects }
 
 /// Rows visible without Premium in each list.
 const kFreeNatalRows = 2;
+
+/// Row [i] needs Premium (never while Premium can't be bought).
+bool _natalRowLocked(int i) => !PremiumAccess.unlocked && i >= kFreeNatalRows;
 
 class NatalChartPage extends StatelessWidget {
   const NatalChartPage({super.key});
@@ -149,7 +153,7 @@ class _Body extends StatelessWidget {
   List<Widget> _planetRows(BuildContext context) => [
     for (final (i, p) in chart.positions.indexed)
       _Row(
-        locked: i >= kFreeNatalRows,
+        locked: _natalRowLocked(i),
         leading: GlyphBox(glyph: p.planet.glyph),
         title:
             '${p.planet.label(context)} · ${p.sign.label(context)} '
@@ -204,7 +208,7 @@ class _Body extends StatelessWidget {
           );
         },
     ];
-    return [for (final (i, row) in rows.indexed) row(i >= kFreeNatalRows)];
+    return [for (final (i, row) in rows.indexed) row(_natalRowLocked(i))];
   }
 
   bool _profileComplete(BuildContext context) =>
@@ -223,7 +227,7 @@ class _Body extends StatelessWidget {
     return [
       for (final (i, a) in chart.aspects.indexed)
         _Row(
-          locked: i >= kFreeNatalRows,
+          locked: _natalRowLocked(i),
           leading: GlyphBox(
             glyph: a.type.symbol,
             glyphSize: 15,

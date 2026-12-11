@@ -17,7 +17,14 @@ class FakeNotifications implements NotificationsContract {
   int undecidedPrompts = 0;
 
   @override
-  Future<void> promptIfUndecided() async => undecidedPrompts++;
+  Future<void> promptIfUndecided() async {
+    if (!deferred) undecidedPrompts++;
+  }
+
+  bool deferred = false;
+
+  @override
+  void deferPrompt() => deferred = true;
 
   @override
   Future<bool> requestPermissionAndRegister() async {
