@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import '../../../cubits/places/place_search_cubit.dart';
 import '../../../data/contracts/astro/astro_contract.dart';
 import '../../../data/contracts/places/places_contract.dart';
+import '../../../data/data_sources/local/ai_cache/ai_cache_data_source.dart';
 import '../../../data/data_sources/local/astro/astro_cache_data_source.dart';
 import '../../../data/data_sources/remote/astro/astro_remote_data_source.dart';
 import '../../../data/data_sources/remote/places/places_remote_data_source.dart';
@@ -18,6 +19,7 @@ void registerAstroModule(GetIt locator) {
     ..registerLazySingleton(() => PlacesRemoteDataSource(locator()))
     ..registerLazySingleton(() => AstroRemoteDataSource(locator()))
     ..registerLazySingleton(AstroCacheDataSource.new)
+    ..registerLazySingleton(AiCacheDataSource.new)
     ..registerLazySingleton<PlacesContract>(
       () => PlacesRepository(locator(), locator()),
     )

@@ -15,7 +15,8 @@ void registerInsightModule(GetIt locator) {
   locator
     ..registerLazySingleton(() => InsightRemoteDataSource(locator()))
     ..registerLazySingleton<InsightContract>(
-      () => InsightRepository(locator(), locator(), locator()),
+      () =>
+          InsightRepository(locator(), locator(), locator(), cache: locator()),
     )
     ..registerFactoryParam<InsightCubit, InsightArgs, void>(
       (args, _) => InsightCubit(locator(), args),

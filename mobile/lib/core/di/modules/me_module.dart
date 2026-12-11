@@ -41,6 +41,7 @@ void registerMeModule(GetIt locator) {
             HiveKeys.visionBoardBox,
             HiveKeys.favoritesBox,
             HiveKeys.astroBox,
+            HiveKeys.aiCacheBox,
           ])
             () => _wipeBox(box),
           () => locator<KeyedHive<JournalEntryModel>>().clear(),

@@ -15,6 +15,15 @@ class HoroscopeRemoteDataSource {
     HoroscopePeriod period,
     DateTime date,
     String language,
+  ) async =>
+      HoroscopeResponse.parse(await fetchJson(sign, period, date, language));
+
+  /// The server's JSON, as [HoroscopeResponse.parse] reads it.
+  Future<Map<String, dynamic>> fetchJson(
+    ZodiacSign sign,
+    HoroscopePeriod period,
+    DateTime date,
+    String language,
   ) async {
     final day =
         '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -24,6 +33,6 @@ class HoroscopeRemoteDataSource {
       // The first reader of the day waits while the AI writes it.
       options: Options(receiveTimeout: const Duration(seconds: 60)),
     );
-    return HoroscopeResponse.parse(res.data!);
+    return res.data!;
   }
 }

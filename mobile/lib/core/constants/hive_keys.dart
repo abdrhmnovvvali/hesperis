@@ -18,6 +18,9 @@ class HiveKeys {
   /// they keep working offline after the first fetch.
   static const astroBox = 'astroBox';
 
+  /// Server AI texts (horoscopes, unlocked analyses) with an expiry time.
+  static const aiCacheBox = 'aiCacheBox';
+
   // Keys
   /// Present once the app has launched on this install. The iOS Keychain
   /// survives uninstall, Hive doesn't — so a missing marker means a fresh

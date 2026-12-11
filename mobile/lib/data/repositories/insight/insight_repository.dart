@@ -7,6 +7,7 @@ import '../../../core/helpers/logger.dart';
 import '../../../core/utils/session_user_id.dart';
 import '../../contracts/insight/insight_contract.dart';
 import '../../contracts/session/session_contract.dart';
+import '../../data_sources/local/ai_cache/ai_cache_data_source.dart';
 import '../../data_sources/remote/ads/rewarded_ad_data_source.dart';
 import '../../data_sources/remote/insight/insight_remote_data_source.dart';
 import '../../models/insight/insight_model.dart';
@@ -22,7 +23,11 @@ class InsightRepository implements InsightContract {
     this._pollInterval = const Duration(seconds: 1),
     this._pollTimeout = const Duration(seconds: 12),
     Random? random,
-  }) : _trustClient = trustClient ?? Configs.adsTrustClient,
+    AiCacheDataSource? cache,
+    DateTime Function()? clock,
+  }) : _disk = cache,
+       _now = clock ?? DateTime.now,
+       _trustClient = trustClient ?? Configs.adsTrustClient,
        _random = random ?? Random.secure();
 
   final InsightRemoteDataSource _remote;
@@ -33,6 +38,12 @@ class InsightRepository implements InsightContract {
   final Duration _pollInterval;
   final Duration _pollTimeout;
   final Random _random;
+  final AiCacheDataSource? _disk;
+  final DateTime Function() _now;
+
+  /// How long an unlocked analysis stays on the device. Its text never
+  /// changes (a new birth date, partner or year is a new insight id).
+  static const _keepFor = Duration(days: 30);
 
   /// AdMob server-side verification `custom_data` for an insight.
   static String adCustomData(String insightId) => 'i:$insightId';
@@ -66,9 +77,25 @@ class InsightRepository implements InsightContract {
 
   @override
   Future<InsightResultOutcome> result(String id, {String? dreamText}) async {
+    // Dreams are never kept here: their text lives only in the journal.
+    final key = dreamText == null ? 'insight|$id' : null;
+    if (key != null) {
+      final stored = await _disk?.read(key);
+      if (stored is Map<String, dynamic>) {
+        try {
+          return InsightReady(InsightResultModel.fromJson(stored));
+        } catch (e) {
+          log.warning('Stored insight unreadable, fetching again: $e');
+        }
+      }
+    }
     await _ensureSession();
     try {
-      return InsightReady(await _remote.result(id, dreamText: dreamText));
+      final result = await _remote.result(id, dreamText: dreamText);
+      if (key != null) {
+        await _disk?.write(key, result.toJson(), _now().add(_keepFor));
+      }
+      return InsightReady(result);
     } on DioException catch (e) {
       final res = e.response;
       final data = res?.data;

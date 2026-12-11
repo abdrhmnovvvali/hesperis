@@ -143,7 +143,7 @@ Future<void> setupLocator() async {
     ..registerLazySingleton<JournalContract>(() => JournalRepository(locator()))
     ..registerLazySingleton<TarotContract>(() => TarotRepository(locator()))
     ..registerLazySingleton<HoroscopeContract>(
-      () => HoroscopeRepository(locator(), locator()),
+      () => HoroscopeRepository(locator(), locator(), cache: locator()),
     );
 
   // ── Cubits ─────────────────────────────────────────────────────────────
