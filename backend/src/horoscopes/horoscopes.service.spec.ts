@@ -76,7 +76,7 @@ describe('HoroscopesService with an AI generator', () => {
     const prisma = fakePrisma();
     let calls = 0;
     const ai = {
-      name: 'ai:gemini',
+      name: 'ai:claude',
       generate: async (i: Parameters<typeof sample.generate>[0]) => {
         calls++;
         await new Promise((r) => setTimeout(r, 10));
@@ -90,7 +90,7 @@ describe('HoroscopesService with an AI generator', () => {
     ]);
     expect(calls).toBe(1);
     expect(a).toEqual(b);
-    expect(a.generator).toBe('ai:gemini');
+    expect(a.generator).toBe('ai:claude');
     await service.get('leo', 'day', date, 'az');
     expect(calls).toBe(1);
   });
@@ -98,7 +98,7 @@ describe('HoroscopesService with an AI generator', () => {
   it('answers 503 instead of made-up text when the AI fails, and upgrades old samples', async () => {
     const prisma = fakePrisma();
     const failing = {
-      name: 'ai:gemini',
+      name: 'ai:claude',
       generate: () => Promise.reject(new Error('busy')),
     };
     // An old sample reading is stored: it must not be shown either.
@@ -117,7 +117,7 @@ describe('HoroscopesService with an AI generator', () => {
       ),
     ).rejects.toThrow('being prepared');
     const working = {
-      name: 'ai:gemini',
+      name: 'ai:claude',
       generate: (i: Parameters<typeof sample.generate>[0]) =>
         sample.generate(i),
     };
@@ -127,6 +127,6 @@ describe('HoroscopesService with an AI generator', () => {
       date,
       'az',
     );
-    expect(upgraded.generator).toBe('ai:gemini');
+    expect(upgraded.generator).toBe('ai:claude');
   });
 });

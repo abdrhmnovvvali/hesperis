@@ -25,7 +25,7 @@ Hesperis astrologiya, taro, gündəlik və özünüdərk üçün mobil tətbiqdi
 | E-poçt və Apple/Google hesab ID-si (yalnız daxil olsanız) | Hesabınızı başqa cihazda bərpa etmək üçün | Serverimiz |
 | Taro fallar: çəkilən kartlar, yayılma və yazdığınız sual (könüllü) | Fal tarixçənizi və yozumunu göstərmək üçün | Serverimiz |
 | Bildiriş tokeni və bildiriş tənzimləmələri | Aktivləşdirdiyiniz xatırlatmaları göndərmək üçün | Serverimiz, Google Firebase |
-| Yuxu mətni (yalnız "AI ilə yoz" düyməsinə toxunduğunuz zaman) | Yozumu yazmaq üçün | Google Gemini-yə göndərilir, bizdə **saxlanılmır** |
+| Yuxu mətni (yalnız "AI ilə yoz" düyməsinə toxunduğunuz zaman) | Yozumu yazmaq üçün | Anthropic-ə (Claude) göndərilir, bizdə **saxlanılmır** |
 | Gündəlik, Shadow work və vizyon lövhəsi qeydləri | — | **Yalnız cihazınızda** |
 | Qəza hesabatları (cihaz modeli, OS versiyası, xəta təfərrüatları; ad və ya e-poçt yoxdur) | Xətaları tapıb düzəltmək üçün | Sentry |
 | Reklam ID-si (yalnız icazə versəniz), reklamlarla qarşılıqlı əlaqə | Reklamları göstərmək və onlar üçün ödəniş almaq üçün | Google AdMob |
@@ -35,7 +35,7 @@ Məlumatlarınızı satmırıq. Gündəliyinizdən, yuxularınızdan və fallar�
 ## 3. Bizim üçün məlumat emal edən xidmətlər
 
 - **Contabo GmbH**: serverimizi və verilənlər bazamızı yerləşdirir.
-- **Google Gemini API**: süni intellekt yozumlarını yazır. O, xəritənizdəki mövqeləri, çəkilən kartları, sualınızı və ya yuxu mətninizi alır. Adınızı və ya e-poçtunuzu almır.
+- **Anthropic API (Claude)**: süni intellekt yozumlarını yazır. O, xəritənizdəki mövqeləri, çəkilən kartları, sualınızı və ya yuxu mətninizi alır. Adınızı və ya e-poçtunuzu almır.
 - **Google AdMob və onun User Messaging Platform xidməti**: mükafatlı videolar və razılıq. Bax: [Google-un məxfilik siyasəti](https://policies.google.com/privacy) və [Google tərəfdaş tətbiqlərdən məlumatlardan necə istifadə edir](https://policies.google.com/technologies/partner-sites).
 - **Google Firebase Cloud Messaging və Apple Push Notification service**: bildirişləri çatdırır.
 - **Sentry**: qəza hesabatları.

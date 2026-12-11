@@ -25,7 +25,7 @@ Contact: **abdurahmanliali2@gmail.com**
 | Email and Apple/Google account ID (only if you sign in) | To restore your account on another device | Our server |
 | Tarot readings: the cards drawn, the spread and the question you type (optional) | To show your reading history and its interpretation | Our server |
 | Notification token and notification settings | To send the reminders you turned on | Our server, Google Firebase |
-| Dream text (only when you tap "Interpret") | To write the interpretation | Sent to Google Gemini, **not stored** by us |
+| Dream text (only when you tap "Interpret") | To write the interpretation | Sent to Anthropic Claude, **not stored** by us |
 | Journal, shadow work and vision board entries | — | **Only on your device** |
 | Crash reports (device model, OS version, error details; no name or email) | To find and fix bugs | Sentry |
 | Advertising ID (only if you allow it), ad interactions | To show and pay for ads | Google AdMob |
@@ -35,7 +35,7 @@ We do not sell your data. We do not use your journal, dreams or readings for adv
 ## 3. Services that process data for us
 
 - **Contabo GmbH**: hosts our server and database.
-- **Google Gemini API**: writes AI interpretations. It receives your chart positions, the cards drawn, your question or your dream text. It does not receive your name or email.
+- **Anthropic API (Claude)**: writes AI interpretations. It receives your chart positions, the cards drawn, your question or your dream text. It does not receive your name or email.
 - **Google AdMob and its User Messaging Platform**: rewarded videos and consent. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from partner apps](https://policies.google.com/technologies/partner-sites).
 - **Google Firebase Cloud Messaging and Apple Push Notification service**: deliver notifications.
 - **Sentry**: crash reports.

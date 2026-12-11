@@ -9,7 +9,7 @@ import {
   PLANET_NAMES,
   SIGN_NAMES,
 } from '../../common/astro-names.js';
-import { GeminiClient } from '../../ai/gemini.client.js';
+import { AiClient } from '../../ai/ai.client.js';
 import {
   languageProblems,
   nonEmpty,
@@ -43,28 +43,28 @@ export interface AiText {
 }
 
 const SECTION = {
-  type: 'OBJECT',
-  properties: { headline: { type: 'STRING' }, body: { type: 'STRING' } },
+  type: 'object',
+  properties: { headline: { type: 'string' }, body: { type: 'string' } },
   required: ['headline', 'body'],
 };
 
 const TRANSIT = {
-  type: 'OBJECT',
-  properties: { title: { type: 'STRING' }, body: { type: 'STRING' } },
+  type: 'object',
+  properties: { title: { type: 'string' }, body: { type: 'string' } },
   required: ['title', 'body'],
 };
 
 const RESPONSE_SCHEMA = {
-  type: 'OBJECT',
+  type: 'object',
   properties: {
-    summary: { type: 'STRING' },
+    summary: { type: 'string' },
     sections: {
-      type: 'OBJECT',
+      type: 'object',
       properties: Object.fromEntries(CATEGORIES.map((c) => [c, SECTION])),
       required: [...CATEGORIES],
     },
-    dos: { type: 'ARRAY', items: { type: 'STRING' } },
-    donts: { type: 'ARRAY', items: { type: 'STRING' } },
+    dos: { type: 'array', items: { type: 'string' } },
+    donts: { type: 'array', items: { type: 'string' } },
     transit: TRANSIT,
   },
   required: ['summary', 'sections', 'dos', 'donts', 'transit'],
@@ -77,20 +77,20 @@ const PERIOD_WORDS: Record<GenerateInput['period'], string> = {
 };
 
 /**
- * Horoscopes written by Gemini, grounded in the day's real sky. The model
+ * Horoscopes written by the AI (Claude), grounded in the day's real sky. The model
  * gets the ephemeris facts for the sign and period, may only talk about
  * those, and its answer is checked: wrong language, missing parts or a
  * planet that isn't in the facts → one retry, then an error (the service
  * falls back to the sample text and doesn't cache it).
  */
 @Injectable()
-export class GeminiHoroscopeGenerator implements HoroscopeGenerator {
-  private readonly logger = new Logger(GeminiHoroscopeGenerator.name);
+export class AiHoroscopeGenerator implements HoroscopeGenerator {
+  private readonly logger = new Logger(AiHoroscopeGenerator.name);
   private readonly numbers = new SampleHoroscopeGenerator();
 
-  readonly name = 'ai:gemini';
+  readonly name = 'ai:claude';
 
-  constructor(private readonly gemini: GeminiClient) {}
+  constructor(private readonly ai: AiClient) {}
 
   async generate(input: GenerateInput): Promise<HoroscopePayload> {
     const facts = horoscopeFacts(input.sign, input.period, input.periodStart);
@@ -99,7 +99,7 @@ export class GeminiHoroscopeGenerator implements HoroscopeGenerator {
     let feedback: string | undefined;
     for (let attempt = 1; attempt <= 2; attempt++) {
       const base = prompt(facts, language);
-      const text = await this.gemini.json({
+      const text = await this.ai.json({
         system: SYSTEM,
         prompt: feedback ? `${base}\n\n${feedback}` : base,
         schema: RESPONSE_SCHEMA,

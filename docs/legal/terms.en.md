@@ -16,7 +16,7 @@ Contact: **abdurahmanliali2@gmail.com**
 
 ## 2. AI-generated text
 
-Some readings are written by artificial intelligence (Google Gemini). AI can be wrong, inconsistent or unexpected. Please read its text with that in mind.
+Some readings are written by artificial intelligence (Anthropic Claude). AI can be wrong, inconsistent or unexpected. Please read its text with that in mind.
 
 ## 3. Your account
 

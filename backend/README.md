@@ -73,8 +73,8 @@ A token for a deleted account gets **401** so the app drops its session.
   presenting an already-rotated token revokes its family (theft detection).
 - **Horoscopes:** written once per sign × period × start date × language
   on the first request and cached in `HoroscopeReading`. With
-  `GEMINI_API_KEY` set, Gemini (`GEMINI_MODEL`, then `GEMINI_FALLBACK_MODEL`
-  when busy) writes them from the real sky: the server computes the facts
+  `ANTHROPIC_API_KEY` set, Claude (`AI_MODEL`, default `claude-haiku-5-5`,
+  then `AI_FALLBACK_MODEL` when busy) writes them from the real sky: the server computes the facts
   (planets in solar houses, retrogrades, Moon phase, aspects, the period's
   lunations / eclipses / ingresses / stations), the prompt allows only those,
   and the answer is checked (language, informal address, no dates, no planet
@@ -108,7 +108,7 @@ A token for a deleted account gets **401** so the app drops its session.
   time. Each user/slot/local date is claimed with a conditional update first,
   so several instances never double-send. Tokens FCM rejects are deleted.
 - **Tarot unlocks:** a spread is saved as `TarotReading`; its deep reading
-  (Gemini, grounded in the drawn cards' own meanings from `content/tarot`,
+  (Claude, grounded in the drawn cards' own meanings from `content/tarot`,
   checked for language, address and cards that weren't drawn) opens for
   Premium or after 3 rewarded videos *for that reading*. Videos count only
   when AdMob's signed SSV callback arrives (`AdReward`, unique per
@@ -120,7 +120,7 @@ A token for a deleted account gets **401** so the app drops its session.
   premium gating of week/month, personal (natal-based) AI readings.
 
 ### Nobody waits for the AI
-- Horoscopes (12 signs × 4 languages × day/week/month) are written ahead by `HoroscopeWarmer` at startup and every 10 minutes — today, tomorrow, this week, this month (and the next week / month near the turn). Only missing texts are written; when Gemini is busy it stops and the next run continues.
+- Horoscopes (12 signs × 4 languages × day/week/month) are written ahead by `HoroscopeWarmer` at startup and every 10 minutes — today, tomorrow, this week, this month (and the next week / month near the turn). Only missing texts are written; when the AI is busy it stops and the next run continues.
 - A tarot deep reading starts being written when the spread is saved; it is still shown only after unlocking.
 - Insights start being written on request; natal readings already when the birth profile is saved. Compatibility, numerology and natal texts are shared in `InsightText` (one write per subject and language).
 - Dreams are private: the text and the interpretation stay in memory (2 h) and are never stored. One free interpretation per UTC day, then 3 rewarded videos or Premium (`custom_data = i:<insight id>` in the AdMob callback).

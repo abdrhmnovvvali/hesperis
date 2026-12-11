@@ -85,18 +85,18 @@ export class Env {
   @IsString()
   FIREBASE_SERVICE_ACCOUNT = 'firebase-service-account.json';
 
-  /** Google AI Studio key. Set → horoscopes are written by Gemini. */
+  /** Anthropic API key. Set → readings and horoscopes are written by Claude. */
   @IsOptional()
   @IsString()
-  GEMINI_API_KEY?: string;
+  ANTHROPIC_API_KEY?: string;
 
   @IsString()
-  GEMINI_MODEL = 'gemini-3.5-flash-lite';
+  AI_MODEL = 'claude-haiku-5-5';
 
   /** Used when the main model is busy or slow. Empty → no fallback. */
   @IsOptional()
   @IsString()
-  GEMINI_FALLBACK_MODEL?: string = 'gemini-3.5-flash';
+  AI_FALLBACK_MODEL?: string;
 
   /**
    * Development only: accept rewarded-ad views reported by the app (test ad

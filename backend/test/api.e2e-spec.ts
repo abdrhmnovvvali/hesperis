@@ -7,7 +7,7 @@ import { inject, vi } from 'vitest';
 describe('Hesperis API (e2e, real PostgreSQL)', () => {
   let app: INestApplication;
   let http: ReturnType<typeof request>;
-  // Writes a fixed deep reading instead of calling Gemini.
+  // Writes a fixed deep reading instead of calling the AI.
   let interpretations = 0;
   const fakeInterpreter = {
     enabled: true,
@@ -25,7 +25,7 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
       });
     },
   };
-  // Writes a fixed analysis instead of calling Gemini; remembers prompts.
+  // Writes a fixed analysis instead of calling the AI; remembers prompts.
   const insightPrompts: string[] = [];
   const fakeInsightWriter = {
     enabled: true,
@@ -65,7 +65,7 @@ describe('Hesperis API (e2e, real PostgreSQL)', () => {
       JWT_ACCESS_TTL: '900',
       REFRESH_TTL_DAYS: '60',
       // Never call the real AI from tests (the local .env may have a key).
-      GEMINI_API_KEY: '',
+      ANTHROPIC_API_KEY: '',
       ADS_TRUST_CLIENT: 'true',
     });
     // Imported after env is set: ConfigModule validates at import time.

@@ -25,7 +25,7 @@ Hesperis; astroloji, tarot, günlük tutma ve kendini yansıtma için bir mobil 
 | E-posta ve Apple/Google hesap kimliği (yalnızca giriş yaparsanız) | Hesabınızı başka bir cihazda geri yüklemek için | Sunucumuz |
 | Tarot okumaları: çekilen kartlar, açılım ve yazdığınız soru (isteğe bağlı) | Okuma geçmişinizi ve yorumunu göstermek için | Sunucumuz |
 | Bildirim belirteci ve bildirim ayarları | Açtığınız hatırlatmaları göndermek için | Sunucumuz, Google Firebase |
-| Rüya metni (yalnızca "AI ile yorumla"ya dokunduğunuzda) | Yorumu yazmak için | Google Gemini'ye gönderilir, bizde **saklanmaz** |
+| Rüya metni (yalnızca "AI ile yorumla"ya dokunduğunuzda) | Yorumu yazmak için | Anthropic'e (Claude) gönderilir, bizde **saklanmaz** |
 | Günlük, gölge çalışması ve vizyon panosu kayıtları | — | **Yalnızca cihazınızda** |
 | Çökme raporları (cihaz modeli, işletim sistemi sürümü, hata ayrıntıları; ad veya e-posta yok) | Hataları bulup düzeltmek için | Sentry |
 | Reklam kimliği (yalnızca izin verirseniz), reklam etkileşimleri | Reklamları göstermek ve ödemesini sağlamak için | Google AdMob |
@@ -35,7 +35,7 @@ Verilerinizi satmayız. Günlüğünüzü, rüyalarınızı veya okumalarınız�
 ## 3. Bizim adımıza veri işleyen hizmetler
 
 - **Contabo GmbH**: sunucumuzu ve veritabanımızı barındırır.
-- **Google Gemini API**: yapay zekâ yorumlarını yazar. Harita konumlarınızı, çekilen kartları, sorunuzu veya rüya metninizi alır. Adınızı veya e-postanızı almaz.
+- **Anthropic API (Claude)**: yapay zekâ yorumlarını yazar. Harita konumlarınızı, çekilen kartları, sorunuzu veya rüya metninizi alır. Adınızı veya e-postanızı almaz.
 - **Google AdMob ve User Messaging Platform**: ödüllü videolar ve onay. Bkz. [Google'ın gizlilik politikası](https://policies.google.com/privacy) ve [Google'ın iş ortağı uygulamalardan gelen verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites).
 - **Google Firebase Cloud Messaging ve Apple Push Notification service**: bildirimleri iletir.
 - **Sentry**: çökme raporları.

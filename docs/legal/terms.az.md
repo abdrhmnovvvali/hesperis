@@ -16,7 +16,7 @@ Bu şərtlər Hesperis tətbiqindən istifadə etdiyiniz zaman tətbiq olunur. T
 
 ## 2. Süni intellekt tərəfindən yaradılan mətn
 
-Bəzi fallar süni intellekt (Google Gemini) tərəfindən yazılır. Süni intellekt yanıla, ardıcıl olmaya və gözlənilməz nəticə verə bilər. Zəhmət olmasa, onun mətnini bunu nəzərə alaraq oxuyun.
+Bəzi fallar süni intellekt (Anthropic Claude) tərəfindən yazılır. Süni intellekt yanıla, ardıcıl olmaya və gözlənilməz nəticə verə bilər. Zəhmət olmasa, onun mətnini bunu nəzərə alaraq oxuyun.
 
 ## 3. Hesabınız
 

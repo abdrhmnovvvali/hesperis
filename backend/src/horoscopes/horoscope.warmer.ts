@@ -75,7 +75,7 @@ export class HoroscopeWarmer implements OnApplicationBootstrap {
 
   /** One pass over everything missing. Returns how many were written. */
   run(now = new Date()): Promise<number> {
-    // Paced by the Gemini client: people in the app go first.
+    // Paced by the AI client: people in the app go first.
     return inBackground(() => this.pass(now));
   }
 

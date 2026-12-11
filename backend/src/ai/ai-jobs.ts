@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 /**
  * Background AI work (writing horoscopes ahead, warming natal readings)
- * runs inside [inBackground]; the Gemini client paces it so it never uses
+ * runs inside [inBackground]; the AI client paces it so it never uses
  * up the rate limit a person waiting in the app needs.
  */
 const background = new AsyncLocalStorage<true>();
@@ -17,8 +17,8 @@ export class AiBusyError extends Error {
   constructor(readonly status: number | 'timeout') {
     super(
       status === 'timeout'
-        ? 'Gemini timed out'
-        : `Gemini busy (${String(status)})`,
+        ? 'AI timed out'
+        : `AI busy (${String(status)})`,
     );
   }
 }

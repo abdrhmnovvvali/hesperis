@@ -19,19 +19,19 @@ export interface InsightText {
 }
 
 export const INSIGHT_SCHEMA = {
-  type: 'OBJECT',
+  type: 'object',
   properties: {
-    title: { type: 'STRING' },
-    summary: { type: 'STRING' },
+    title: { type: 'string' },
+    summary: { type: 'string' },
     sections: {
-      type: 'ARRAY',
+      type: 'array',
       items: {
-        type: 'OBJECT',
-        properties: { heading: { type: 'STRING' }, body: { type: 'STRING' } },
+        type: 'object',
+        properties: { heading: { type: 'string' }, body: { type: 'string' } },
         required: ['heading', 'body'],
       },
     },
-    advice: { type: 'STRING' },
+    advice: { type: 'string' },
   },
   required: ['title', 'summary', 'sections', 'advice'],
 };

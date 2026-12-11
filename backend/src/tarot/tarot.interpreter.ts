@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { GeminiClient } from '../ai/gemini.client.js';
+import { AiClient } from '../ai/ai.client.js';
 import { languageProblems, nonEmpty, VOICE_RULE } from '../ai/text-checks.js';
 import { type Language, LANGUAGE_NAMES } from '../common/astro-names.js';
 import {
@@ -31,18 +31,18 @@ export interface ReadingInput {
 }
 
 const CARD = {
-  type: 'OBJECT',
-  properties: { title: { type: 'STRING' }, body: { type: 'STRING' } },
+  type: 'object',
+  properties: { title: { type: 'string' }, body: { type: 'string' } },
   required: ['title', 'body'],
 };
 
 const SCHEMA = {
-  type: 'OBJECT',
+  type: 'object',
   properties: {
-    overview: { type: 'STRING' },
-    cards: { type: 'ARRAY', items: CARD },
-    advice: { type: 'STRING' },
-    answer: { type: 'STRING' },
+    overview: { type: 'string' },
+    cards: { type: 'array', items: CARD },
+    advice: { type: 'string' },
+    answer: { type: 'string' },
   },
   required: ['overview', 'cards', 'advice', 'answer'],
 };
@@ -58,17 +58,17 @@ Ground rules — these matter more than style:
 Voice: warm, grounded, specific, insightful. ${VOICE_RULE} Natural, idiomatic, grammatically correct text in the requested language only. Use the card names exactly as given.`;
 
 /**
- * The deep reading of a 3-card spread, written by Gemini from the cards'
+ * The deep reading of a 3-card spread, written by the AI from the cards'
  * own meanings and checked (structure, language, address, no other cards).
  */
 @Injectable()
 export class TarotInterpreter {
   private readonly logger = new Logger(TarotInterpreter.name);
 
-  constructor(private readonly gemini: GeminiClient) {}
+  constructor(private readonly ai: AiClient) {}
 
   get enabled(): boolean {
-    return this.gemini.enabled;
+    return this.ai.enabled;
   }
 
   async interpret(input: ReadingInput): Promise<DeepReading> {
@@ -81,11 +81,10 @@ export class TarotInterpreter {
 
     let feedback = '';
     for (let attempt = 1; attempt <= 2; attempt++) {
-      const answer = await this.gemini.json({
+      const answer = await this.ai.json({
         system: SYSTEM,
         prompt: feedback ? `${base}\n\n${feedback}` : base,
         schema: SCHEMA,
-        temperature: 0.7,
       });
       const problems = validateReading(
         answer,

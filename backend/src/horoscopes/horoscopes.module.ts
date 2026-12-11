@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { GeminiClient } from '../ai/gemini.client.js';
-import { GeminiHoroscopeGenerator } from './generators/gemini.generator.js';
+import { AiClient } from '../ai/ai.client.js';
+import { AiHoroscopeGenerator } from './generators/ai.generator.js';
 import { SampleHoroscopeGenerator } from './generators/sample.generator.js';
 import { HOROSCOPE_GENERATOR } from './horoscope.types.js';
 import { HoroscopesController } from './horoscopes.controller.js';
@@ -12,13 +12,13 @@ import { HoroscopesService } from './horoscopes.service.js';
   providers: [
     HoroscopesService,
     HoroscopeWarmer,
-    // Gemini when GEMINI_API_KEY is set, otherwise deterministic samples.
+    // Claude when ANTHROPIC_API_KEY is set, otherwise deterministic samples.
     {
       provide: HOROSCOPE_GENERATOR,
-      inject: [GeminiClient],
-      useFactory: (gemini: GeminiClient) =>
-        gemini.enabled
-          ? new GeminiHoroscopeGenerator(gemini)
+      inject: [AiClient],
+      useFactory: (ai: AiClient) =>
+        ai.enabled
+          ? new AiHoroscopeGenerator(ai)
           : new SampleHoroscopeGenerator(),
     },
   ],

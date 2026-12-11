@@ -1,6 +1,6 @@
 import { Global, Module } from '@nestjs/common';
-import { GeminiClient } from './gemini.client.js';
+import { AiClient } from './ai.client.js';
 
 @Global()
-@Module({ providers: [GeminiClient], exports: [GeminiClient] })
+@Module({ providers: [AiClient], exports: [AiClient] })
 export class AiModule {}

@@ -6,7 +6,7 @@ import {
   periodEnd,
   stars,
 } from './facts.js';
-import { validate } from './generators/gemini.generator.js';
+import { validate } from './generators/ai.generator.js';
 
 // 22 Nov 2026 for Scorpio: Sun enters Sagittarius (house 2), Moon in Taurus,
 // Mercury in Scorpio, Venus in Libra, Mars + Jupiter in Leo, Saturn and

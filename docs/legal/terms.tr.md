@@ -16,7 +16,7 @@ Bu koşullar, Hesperis uygulamasını kullandığınızda geçerlidir. Uygulamay
 
 ## 2. Yapay zekâ tarafından üretilen metin
 
-Bazı okumalar yapay zekâ (Google Gemini) tarafından yazılır. Yapay zekâ yanılabilir, tutarsız veya beklenmedik olabilir. Lütfen metinlerini bunu göz önünde bulundurarak okuyun.
+Bazı okumalar yapay zekâ (Anthropic Claude) tarafından yazılır. Yapay zekâ yanılabilir, tutarsız veya beklenmedik olabilir. Lütfen metinlerini bunu göz önünde bulundurarak okuyun.
 
 ## 3. Hesabınız
 
