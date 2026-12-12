@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the static legal pages of easiergoods.store from docs/legal/*.md.
+"""Builds the static pages of easiergoods.store (home, support, legal) from docs/legal/*.md.
 
     python3 docs/legal/build_site.py <out_dir>
 
-English is the root version (/privacy, /terms); other languages live under
+English is the root version (/, /support, /privacy, /terms); other languages live under
 /<lang>/. Upload <out_dir> to /var/www/easiergoods/public on the server.
 """
 import html
@@ -12,7 +12,7 @@ import re
 import sys
 
 LANGS = ['en', 'az', 'ru', 'tr']
-PAGES = ['privacy', 'terms']
+PAGES = ['home', 'support', 'privacy', 'terms']
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -87,6 +87,7 @@ nav .langs a{color:#a99fc4;text-decoration:none;margin-left:10px}
 nav .langs a.on{color:#e8c77a;font-weight:600}
 h1{font-family:Georgia,serif;font-weight:400;font-size:32px;line-height:1.25;margin:0 0 8px}
 h2{font-size:19px;margin:32px 0 8px;color:#e8c77a}
+h3{font-size:16px;margin:22px 0 4px;color:#f4f0ff}
 a{color:#c9b6ff}
 em{color:#a99fc4}
 .table{overflow-x:auto}
@@ -100,26 +101,35 @@ footer a{color:#a99fc4}
 TITLES = {
     'privacy': {'en': 'Privacy Policy', 'az': 'Məxfilik siyasəti', 'ru': 'Политика конфиденциальности', 'tr': 'Gizlilik Politikası'},
     'terms': {'en': 'Terms of Use', 'az': 'İstifadə şərtləri', 'ru': 'Условия использования', 'tr': 'Kullanım Koşulları'},
+    'support': {'en': 'Support', 'az': 'Dəstək', 'ru': 'Поддержка', 'tr': 'Destek'},
+    'home': {'en': 'Your sky, your ritual', 'az': 'Sənin səman, sənin ritualın', 'ru': 'Твоё небо, твой ритуал', 'tr': 'Senin gökyüzün, senin ritüelin'},
 }
 
 
 def url(lang, page):
+    if page == 'home':
+        return '/' if lang == 'en' else f'/{lang}/'
     return f'/{page}' if lang == 'en' else f'/{lang}/{page}'
+
+
+def path(lang, page):
+    """File the page is written to (nginx serves /x from x.html, / from index.html)."""
+    return url(lang, page).lstrip('/') + ('index.html' if page == 'home' else '.html')
 
 
 def render(lang, page, body):
     langs = ''.join(f'<a class="{"on" if l == lang else ""}" href="{url(l, page)}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
-    other = 'terms' if page == 'privacy' else 'privacy'
+    links = ' · '.join(f'<a href="{url(lang, p)}">{TITLES[p][lang]}</a>' for p in ('support', 'privacy', 'terms') if p != page)
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://easiergoods.store{url(l, page)}">' for l in LANGS)
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hesperis · {TITLES[page][lang]}</title>{alt}
+<title>Hesperis · {TITLES[page][lang]}</title><meta name="description" content="Hesperis: horoscopes, birth chart, tarot and moon rituals.">{alt}
 <style>{CSS}</style></head>
 <body><main>
-<nav><a class="brand" href="{url(lang, 'privacy')}">Hesperis</a><span class="langs">{langs}</span></nav>
+<nav><a class="brand" href="{url(lang, 'home')}">Hesperis</a><span class="langs">{langs}</span></nav>
 {body}
-<footer><a href="{url(lang, other)}">{TITLES[other][lang]}</a> · <a href="mailto:abdurahmanliali2@gmail.com">abdurahmanliali2@gmail.com</a></footer>
+<footer>{links} · <a href="mailto:abdurahmanliali2@gmail.com">abdurahmanliali2@gmail.com</a></footer>
 </main></body></html>
 """
 
@@ -130,7 +140,7 @@ def main(out):
             src = os.path.join(HERE, f'{page}.{lang}.md')
             with open(src, encoding='utf-8') as f:
                 body = to_html(f.read())
-            dest = os.path.join(out, url(lang, page).lstrip('/') + '.html')
+            dest = os.path.join(out, path(lang, page))
             os.makedirs(os.path.dirname(dest) or out, exist_ok=True)
             with open(dest, 'w', encoding='utf-8') as f:
                 f.write(render(lang, page, body))

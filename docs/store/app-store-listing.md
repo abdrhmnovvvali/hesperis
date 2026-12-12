@@ -12,8 +12,8 @@ Primary language: **English (U.S.)**. Russian and Turkish are optional extra loc
 | Category (secondary) | Entertainment |
 | Age rating | Answer the questionnaire: no violence, no gambling, no mature content → **4+** (if asked about "Unrestricted Web Access": No) |
 | Privacy Policy URL | https://easiergoods.store/privacy |
-| Support URL | https://easiergoods.store |
-| Marketing URL | https://easiergoods.store (optional) |
+| Support URL | https://easiergoods.store/support |
+| Marketing URL | https://easiergoods.store |
 | Copyright | 2026 Hesperis |
 
 ## Screenshots
