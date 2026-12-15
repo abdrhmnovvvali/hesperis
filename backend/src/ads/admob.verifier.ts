@@ -17,6 +17,10 @@ export interface AdMobReward {
  * Verifies AdMob rewarded-ad server-side verification (SSV) callbacks:
  * the query string up to `&signature=` is signed (ECDSA / SHA-256) with
  * one of Google's published keys, chosen by `key_id`.
+ *
+ * Google signs the *decoded* query (Tink's RewardedAdsVerifier checks
+ * `URI.getQuery()`), so `custom_data=i%3A…` is signed as `i:…`. Checking
+ * only the raw text rejected every callback whose values needed encoding.
  */
 @Injectable()
 export class AdMobVerifier {
@@ -37,12 +41,13 @@ export class AdMobVerifier {
 
     const key = await this.key(keyId);
     if (!key) return null;
-    const ok = verify(
-      'sha256',
-      Buffer.from(message),
-      key,
-      Buffer.from(signature, 'base64url'),
-    );
+    const sig = Buffer.from(signature, 'base64url');
+    const signed = (text: string) =>
+      verify('sha256', Buffer.from(text), key, sig);
+    const decoded = safeDecode(message);
+    const ok =
+      (decoded !== null && signed(decoded)) ||
+      (decoded !== message && signed(message));
     if (!ok) return null;
     return {
       transactionId,
@@ -80,5 +85,14 @@ export class AdMobVerifier {
   setKeysForTesting(keys: Map<string, KeyObject>): void {
     this.keys = keys;
     this.fetchedAt = Date.now();
+  }
+}
+
+/** `decodeURIComponent` without throwing on a malformed escape. */
+function safeDecode(text: string): string | null {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return null;
   }
 }

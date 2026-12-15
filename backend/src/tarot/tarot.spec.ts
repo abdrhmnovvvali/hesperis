@@ -99,6 +99,21 @@ describe('AdMob server-side verification', () => {
     });
   });
 
+  it('accepts encoded values signed in their decoded form (insights)', async () => {
+    // AdMob sends `custom_data=i%3A<id>` but signs `custom_data=i:<id>`.
+    const signedText = msg.replace(
+      'custom_data=reading-1',
+      'custom_data=i:abc',
+    );
+    const signature = sign('sha256', Buffer.from(signedText), privateKey);
+    const sent = `${signedText.replace('i:abc', 'i%3Aabc')}&signature=${signature.toString('base64url')}&key_id=1234`;
+    await expect(verifier.verify(sent)).resolves.toMatchObject({
+      customData: 'i:abc',
+    });
+    const tampered = sent.replace('i%3Aabc', 'i%3Aabd');
+    await expect(verifier.verify(tampered)).resolves.toBeNull();
+  });
+
   it('rejects tampered or foreign-signed callbacks', async () => {
     const tampered = query(msg).replace('user_id=user-1', 'user_id=user-2');
     await expect(verifier.verify(tampered)).resolves.toBeNull();
