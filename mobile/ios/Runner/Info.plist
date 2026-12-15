@@ -50,6 +50,12 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos for your vision board. They stay on this device and are never uploaded.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save your vision board wallpaper to your photos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo for your vision board. It stays on this device and is never uploaded.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Hesperis is free thanks to short videos. Allowing this shows you ads that fit you better; your journal and dreams are never used.</string>
 	<key>NSLocalNetworkUsageDescription</key>

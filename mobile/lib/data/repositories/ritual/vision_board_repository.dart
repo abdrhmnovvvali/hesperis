@@ -1,11 +1,17 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import '../../contracts/ritual/vision_board_contract.dart';
 import '../../data_sources/local/ritual/vision_board_local_data_source.dart';
+import '../../data_sources/local/ritual/vision_photo_store.dart';
 import '../../models/local/ritual/vision_board_model.dart';
 
 class VisionBoardRepository implements VisionBoardContract {
-  VisionBoardRepository(this._local);
+  VisionBoardRepository(this._local, [VisionPhotoStore? photos])
+    : _photos = photos ?? VisionPhotoStore();
 
   final VisionBoardLocalDataSource _local;
+  final VisionPhotoStore _photos;
 
   Future<VisionBoardModel> _save(VisionBoardModel board) async {
     await _local.write(board);
@@ -13,7 +19,13 @@ class VisionBoardRepository implements VisionBoardContract {
   }
 
   @override
-  Future<VisionBoardModel> load() => _local.read();
+  Future<VisionBoardModel> load() async {
+    final board = await _local.read();
+    // Photo tiles need the folder resolved before they are drawn; picking
+    // a photo resolves it too.
+    if (board.items.any((e) => e.photo != null)) await _photos.init();
+    return board;
+  }
 
   @override
   Future<VisionBoardModel> rename(String title) async {
@@ -31,10 +43,20 @@ class VisionBoardRepository implements VisionBoardContract {
   }
 
   @override
-  Future<VisionBoardModel> remove(String id) async {
+  Future<VisionBoardModel> remove(String id) => removeAll({id});
+
+  @override
+  Future<VisionBoardModel> removeAll(Set<String> ids) async {
     final board = await _local.read();
+    for (final item in board.items) {
+      if (ids.contains(item.id) && item.photo != null) {
+        await _photos.delete(item.photo!);
+      }
+    }
     return _save(
-      board.copyWith(items: board.items.where((e) => e.id != id).toList()),
+      board.copyWith(
+        items: board.items.where((e) => !ids.contains(e.id)).toList(),
+      ),
     );
   }
 
@@ -60,4 +82,17 @@ class VisionBoardRepository implements VisionBoardContract {
       ),
     );
   }
+
+  @override
+  Future<List<String>> pickPhotos({int limit = 10}) =>
+      _photos.pickMany(limit: limit);
+
+  @override
+  Future<void> discardPhoto(String name) => _photos.delete(name);
+
+  @override
+  File photoFile(String name) => _photos.file(name);
+
+  @override
+  Future<File> saveExport(Uint8List png) => _photos.writeExport(png);
 }

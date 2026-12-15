@@ -6,9 +6,7 @@ enum VisionItemType {
   quote,
   goals,
 
-  /// Colour tile with a caption.
-  // TODO(ritual): photo tiles once an image picker is added; a mood tile
-  // will then carry an optional local file path.
+  /// Photo (or colour tile when no photo was picked) with a caption.
   mood,
 }
 
@@ -41,6 +39,7 @@ class VisionItemModel extends BaseModel {
     this.text = '',
     this.goals = const [],
     this.palette = 0,
+    this.photo,
   });
 
   factory VisionItemModel.fromJson(dynamic json) => VisionItemModel(
@@ -51,6 +50,7 @@ class VisionItemModel extends BaseModel {
     text: json['text'] as String? ?? '',
     goals: ((json['goals'] as List?) ?? []).map(VisionGoal.fromJson).toList(),
     palette: json['palette'] as int? ?? 0,
+    photo: json['photo'] as String?,
   );
 
   final String id;
@@ -65,6 +65,10 @@ class VisionItemModel extends BaseModel {
   /// Index into the mood gradients.
   final int palette;
 
+  /// File name of the photo in the app's private vision folder; it never
+  /// leaves the device. Null → colour tile.
+  final String? photo;
+
   VisionItemModel copyWith({List<VisionGoal>? goals}) => VisionItemModel(
     id: id,
     type: type,
@@ -73,6 +77,7 @@ class VisionItemModel extends BaseModel {
     text: text,
     goals: goals ?? this.goals,
     palette: palette,
+    photo: photo,
   );
 
   @override
@@ -84,6 +89,7 @@ class VisionItemModel extends BaseModel {
     'text': text,
     'goals': goals.map((g) => g.toJson()).toList(),
     'palette': palette,
+    if (photo != null) 'photo': photo,
   };
 
   @override
@@ -95,6 +101,7 @@ class VisionItemModel extends BaseModel {
     text,
     goals,
     palette,
+    photo,
   ];
 }
 

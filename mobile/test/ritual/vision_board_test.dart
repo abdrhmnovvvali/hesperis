@@ -1,8 +1,10 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:hesperis/data/data_sources/local/ritual/affirmation_content.dart';
 import 'package:hesperis/data/data_sources/local/ritual/affirmation_favorites_data_source.dart';
 import 'package:hesperis/data/data_sources/local/ritual/vision_board_local_data_source.dart';
+import 'package:hesperis/data/data_sources/local/ritual/vision_photo_store.dart';
 import 'package:hesperis/data/models/local/ritual/vision_board_model.dart';
 import 'package:hesperis/data/repositories/ritual/affirmation_repository.dart';
 import 'package:hesperis/data/repositories/ritual/vision_board_repository.dart';
@@ -61,6 +63,77 @@ void main() {
     expect(board.title, isNull);
     expect(board.items.map((e) => e.id), ['b', 'c']);
     expect(board.items.first.goals.map((g) => g.done), [false, false]);
+  });
+
+  test(
+    'photo tiles keep their file name and removing deletes the file',
+    () async {
+      final store = VisionPhotoStore(root: dir);
+      final repo = VisionBoardRepository(
+        VisionBoardLocalDataSource(boxName: 'vb_photo'),
+        store,
+      );
+      await repo.load();
+      final name = await store.save(Uint8List.fromList([1, 2, 3]));
+      await repo.add(
+        VisionItemModel(
+          id: 'p',
+          type: VisionItemType.mood,
+          category: VisionCategory.travel,
+          createdAt: DateTime(2026, 12, 15),
+          photo: name,
+        ),
+      );
+      final board = await repo.load();
+      expect(board.items.single.photo, name);
+      expect(repo.photoFile(name).existsSync(), isTrue);
+      expect(VisionItemModel.fromJson(board.items.single.toJson()).photo, name);
+
+      await repo.remove('p');
+      expect(repo.photoFile(name).existsSync(), isFalse);
+      expect((await repo.load()).items, isEmpty);
+    },
+  );
+
+  test('removeAll deletes the chosen items and their photos only', () async {
+    final store = VisionPhotoStore(root: dir);
+    final repo = VisionBoardRepository(
+      VisionBoardLocalDataSource(boxName: 'vb_many'),
+      store,
+    );
+    await repo.load();
+    final names = [
+      for (var i = 0; i < 3; i++) await store.save(Uint8List.fromList([i])),
+    ];
+    for (var i = 0; i < 3; i++) {
+      await repo.add(
+        VisionItemModel(
+          id: 'p$i',
+          type: VisionItemType.mood,
+          category: VisionCategory.love,
+          createdAt: DateTime(2026, 12, 15),
+          photo: names[i],
+        ),
+      );
+    }
+    final board = await repo.removeAll({'p0', 'p2'});
+    expect(board.items.map((e) => e.id), ['p1']);
+    expect(repo.photoFile(names[0]).existsSync(), isFalse);
+    expect(repo.photoFile(names[1]).existsSync(), isTrue);
+    expect(repo.photoFile(names[2]).existsSync(), isFalse);
+  });
+
+  test('items saved before photos existed still load', () {
+    final old = VisionItemModel.fromJson(const {
+      'id': 'x',
+      'type': 'mood',
+      'category': 'love',
+      'created_at': '2026-11-21T00:00:00.000',
+      'text': 'Sea',
+      'palette': 1,
+    });
+    expect(old.photo, isNull);
+    expect(old.toJson().containsKey('photo'), isFalse);
   });
 
   test('affirmation favorites toggle and persist', () async {

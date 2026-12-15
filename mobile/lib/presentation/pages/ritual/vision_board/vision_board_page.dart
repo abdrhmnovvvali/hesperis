@@ -23,6 +23,8 @@ import '../widgets/ritual_dialogs.dart';
 import '../widgets/ritual_icons.dart';
 import '../widgets/ritual_palette.dart';
 import 'vision_add_sheet.dart';
+import 'vision_poster.dart';
+import 'vision_share_page.dart';
 
 class VisionBoardPage extends StatefulWidget {
   const VisionBoardPage({super.key});
@@ -34,6 +36,16 @@ class VisionBoardPage extends StatefulWidget {
 class _VisionBoardPageState extends State<VisionBoardPage> {
   /// Null = "Hamısı".
   VisionCategory? _filter;
+
+  /// Ids picked for deletion; null when not selecting.
+  Set<String>? _selection;
+
+  void _toggle(String id) => setState(() {
+    final s = _selection ??= {};
+    if (!s.remove(id)) s.add(id);
+  });
+
+  void _endSelection() => setState(() => _selection = null);
 
   String _defaultTitle(BuildContext context) {
     final now = DateTime.now();
@@ -61,7 +73,16 @@ class _VisionBoardPageState extends State<VisionBoardPage> {
 
   Future<void> _add() async {
     final cubit = context.read<VisionBoardCubit>();
-    final draft = await showVisionAddSheet(context, category: _filter);
+    final draft = await showVisionAddSheet(
+      context,
+      category: _filter,
+      photos: VisionPhotoActions(
+        pick: cubit.pickPhotos,
+        discard: cubit.discardPhoto,
+        file: cubit.photoFile,
+        limit: VisionBoardCubit.photosPerPick,
+      ),
+    );
     if (draft == null) return;
     switch (draft.type) {
       case VisionItemType.quote:
@@ -69,20 +90,26 @@ class _VisionBoardPageState extends State<VisionBoardPage> {
       case VisionItemType.goals:
         await cubit.addGoals(draft.text.split('\n'), draft.category);
       case VisionItemType.mood:
-        await cubit.addMood(draft.text, draft.category, draft.palette);
+        await cubit.addPhotos(draft.photos, draft.category);
     }
   }
 
-  Future<void> _delete(VisionItemModel item) async {
+  Future<void> _deleteSelected() async {
+    final ids = _selection;
+    if (ids == null || ids.isEmpty) return;
     final cubit = context.read<VisionBoardCubit>();
     final ok = await showRitualConfirm(
       context,
-      title: context.tr(LocaleKeys.ritualVbDeleteTitle),
+      title: context.tr(LocaleKeys.ritualVbDeleteManyTitle).fill({
+        'n': '${ids.length}',
+      }),
       body: context.tr(LocaleKeys.ritualVbDeleteBody),
       confirm: context.tr(LocaleKeys.ritualDelete),
       destructive: true,
     );
-    if (ok) await cubit.remove(item.id);
+    if (!ok) return;
+    await cubit.removeAll(ids);
+    if (mounted) _endSelection();
   }
 
   @override
@@ -90,35 +117,55 @@ class _VisionBoardPageState extends State<VisionBoardPage> {
     return BlocBuilder<VisionBoardCubit, BaseState<VisionBoardModel>>(
       builder: (context, state) {
         final board = context.read<VisionBoardCubit>().data;
-        return HesperisScaffold(
-          density: 40,
-          appBar: HesperisAppBar(
-            eyebrow: context.tr(LocaleKeys.ritualVisionEyebrow),
-            title: board?.title ?? _defaultTitle(context),
-            action: board == null
-                ? null
-                : CircleIconButton(
-                    icon: RitualIcons.edit,
-                    semanticLabel: context.tr(LocaleKeys.ritualVbRename),
-                    onPressed: () => _rename(board),
-                  ),
-          ),
-          body: switch (state) {
-            Success(data: final b) => _Board(
-              board: b,
-              filter: _filter,
-              onFilter: (c) => setState(() => _filter = c),
-              onAdd: _add,
-              onDelete: _delete,
-            ),
-            Failure() || NetworkFailure() => Padding(
-              padding: const EdgeInsets.all(AppSpacing.page),
-              child: ErrorView(onRetry: context.read<VisionBoardCubit>().load),
-            ),
-            _ => const Center(
-              child: CircularProgressIndicator(color: AppColors.gold),
-            ),
+        // Back leaves select mode before it leaves the page.
+        return PopScope(
+          canPop: _selection == null,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _endSelection();
           },
+          child: HesperisScaffold(
+            density: 40,
+            appBar: HesperisAppBar(
+              eyebrow: context.tr(LocaleKeys.ritualVisionEyebrow),
+              title: board?.title ?? _defaultTitle(context),
+              action: board == null
+                  ? null
+                  : CircleIconButton(
+                      icon: RitualIcons.edit,
+                      semanticLabel: context.tr(LocaleKeys.ritualVbRename),
+                      onPressed: () => _rename(board),
+                    ),
+            ),
+            body: switch (state) {
+              Success(data: final b) => _Board(
+                board: b,
+                filter: _filter,
+                onFilter: (c) => setState(() => _filter = c),
+                selection: _selection,
+                onAdd: _add,
+                onToggle: _toggle,
+                onSelect: () => setState(() => _selection = {}),
+                onSelectAll: (ids) => setState(() => _selection = ids),
+                onCancel: _endSelection,
+                onDelete: _deleteSelected,
+                onShare: () => showVisionSharePage(
+                  context,
+                  board: b,
+                  title: b.title ?? _defaultTitle(context),
+                  cubit: context.read<VisionBoardCubit>(),
+                ),
+              ),
+              Failure() || NetworkFailure() => Padding(
+                padding: const EdgeInsets.all(AppSpacing.page),
+                child: ErrorView(
+                  onRetry: context.read<VisionBoardCubit>().load,
+                ),
+              ),
+              _ => const Center(
+                child: CircularProgressIndicator(color: AppColors.gold),
+              ),
+            },
+          ),
         );
       },
     );
@@ -130,15 +177,27 @@ class _Board extends StatelessWidget {
     required this.board,
     required this.filter,
     required this.onFilter,
+    required this.selection,
     required this.onAdd,
+    required this.onToggle,
+    required this.onSelect,
+    required this.onSelectAll,
+    required this.onCancel,
     required this.onDelete,
+    required this.onShare,
   });
 
   final VisionBoardModel board;
   final VisionCategory? filter;
   final ValueChanged<VisionCategory?> onFilter;
+  final Set<String>? selection;
   final VoidCallback onAdd;
-  final ValueChanged<VisionItemModel> onDelete;
+  final ValueChanged<String> onToggle;
+  final VoidCallback onSelect;
+  final ValueChanged<Set<String>> onSelectAll;
+  final VoidCallback onCancel;
+  final VoidCallback onDelete;
+  final VoidCallback onShare;
 
   static const _moodHeights = [200.0, 140.0, 170.0, 160.0, 185.0];
 
@@ -162,7 +221,9 @@ class _Board extends StatelessWidget {
         key: ValueKey(item.id),
         item: item,
         height: item.type == VisionItemType.mood ? _estimate(item) : null,
-        onDelete: () => onDelete(item),
+        selected: selection?.contains(item.id),
+        onTap: selection == null ? null : () => onToggle(item.id),
+        onLongPress: () => onToggle(item.id),
       );
       if (hl <= hr) {
         left.add(w);
@@ -172,8 +233,10 @@ class _Board extends StatelessWidget {
         hr += _estimate(item) + 10;
       }
     }
-    final add = _AddTile(onTap: onAdd);
-    (hl <= hr ? left : right).add(add);
+    final selecting = selection != null;
+    if (!selecting) {
+      (hl <= hr ? left : right).add(_AddTile(onTap: onAdd));
+    }
 
     Widget column(List<Widget> children) => Expanded(
       child: Column(
@@ -183,7 +246,7 @@ class _Board extends StatelessWidget {
       ),
     );
 
-    return ListView(
+    final list = ListView(
       padding: const EdgeInsets.fromLTRB(0, AppSpacing.xxs, 0, AppSpacing.xl),
       children: [
         RitualChipRow(
@@ -204,7 +267,16 @@ class _Board extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
+        if (board.items.isNotEmpty)
+          _SelectBar(
+            count: items.length,
+            selected: selection?.length,
+            onSelect: onSelect,
+            onCancel: onCancel,
+            onSelectAll: () => onSelectAll({for (final i in items) i.id}),
+          )
+        else
+          const SizedBox(height: AppSpacing.sm),
         if (items.isEmpty && filter != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.sm),
@@ -221,7 +293,124 @@ class _Board extends StatelessWidget {
             children: [column(left), column(right)],
           ),
         ),
+        if (board.items.isNotEmpty && !selecting)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              AppSpacing.lg,
+              AppSpacing.page,
+              0,
+            ),
+            child: HesperisButton(
+              label: context.tr(LocaleKeys.ritualVbShareCta),
+              onPressed: onShare,
+            ),
+          ),
       ],
+    );
+    if (!selecting) return list;
+    final n = selection!.length;
+    return Column(
+      children: [
+        Expanded(child: list),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              AppSpacing.sm,
+              AppSpacing.page,
+              AppSpacing.sm,
+            ),
+            child: HesperisButton.tonal(
+              icon: RitualIcons.trash,
+              label: context.tr(LocaleKeys.ritualVbDeleteCount).fill({
+                'n': '$n',
+              }),
+              onPressed: n == 0 ? null : onDelete,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// "7 items · Select", or while selecting "Cancel · 3 selected · All".
+class _SelectBar extends StatelessWidget {
+  const _SelectBar({
+    required this.count,
+    required this.selected,
+    required this.onSelect,
+    required this.onCancel,
+    required this.onSelectAll,
+  });
+
+  final int count;
+
+  /// Null when not selecting.
+  final int? selected;
+  final VoidCallback onSelect;
+  final VoidCallback onCancel;
+  final VoidCallback onSelectAll;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget link(String label, VoidCallback onTap) => TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.gold,
+        minimumSize: const Size(AppSizes.minTouch, AppSizes.minTouch),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.label.copyWith(
+          color: AppColors.gold,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+    final n = selected;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page - AppSpacing.sm,
+        AppSpacing.xxs,
+        AppSpacing.page - AppSpacing.sm,
+        AppSpacing.xxs,
+      ),
+      child: n == null
+          ? Row(
+              children: [
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    context.tr(LocaleKeys.ritualVbItemCount).fill({
+                      'n': '$count',
+                    }),
+                    style: AppTextStyles.bodySmall,
+                  ),
+                ),
+                link(context.tr(LocaleKeys.ritualVbSelect), onSelect),
+              ],
+            )
+          : Row(
+              children: [
+                link(context.tr(LocaleKeys.ritualCancel), onCancel),
+                Expanded(
+                  child: Text(
+                    context.tr(LocaleKeys.ritualVbSelectedCount).fill({
+                      'n': '$n',
+                    }),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+                link(context.tr(LocaleKeys.ritualVbSelectAll), onSelectAll),
+              ],
+            ),
     );
   }
 }
@@ -229,14 +418,20 @@ class _Board extends StatelessWidget {
 class _Item extends StatelessWidget {
   const _Item({
     required this.item,
-    required this.onDelete,
+    required this.onLongPress,
     super.key,
     this.height,
+    this.selected,
+    this.onTap,
   });
 
   final VisionItemModel item;
-  final VoidCallback onDelete;
+  final VoidCallback onLongPress;
   final double? height;
+
+  /// Null when not selecting.
+  final bool? selected;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -245,9 +440,71 @@ class _Item extends StatelessWidget {
       VisionItemType.goals => _GoalsTile(item: item),
       VisionItemType.mood => _MoodTile(item: item, height: height ?? 160),
     };
+    final sel = selected;
+    if (sel == null) {
+      return Semantics(
+        onLongPressHint: context.tr(LocaleKeys.ritualVbSelectHint),
+        child: GestureDetector(onLongPress: onLongPress, child: child),
+      );
+    }
     return Semantics(
-      onLongPressHint: context.tr(LocaleKeys.ritualVbDeleteHint),
-      child: GestureDetector(onLongPress: onDelete, child: child),
+      selected: sel,
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Stack(
+          children: [
+            // Goal rows must not toggle while selecting.
+            IgnorePointer(
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 150),
+                opacity: sel ? 1 : 0.55,
+                child: child,
+              ),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
+                    border: Border.all(
+                      color: sel ? AppColors.gold : AppColors.transparent,
+                      width: 2,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: sel ? AppColors.gold : RitualPalette.captionChip,
+                  border: Border.all(
+                    color: sel ? AppColors.gold : AppColors.textPrimary,
+                    width: 1.5,
+                  ),
+                ),
+                child: sel
+                    ? const AppIcon(
+                        AppIcons.check,
+                        size: 14,
+                        strokeWidth: 2.6,
+                        color: AppColors.bgBase,
+                      )
+                    : null,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -372,8 +629,7 @@ class _GoalRow extends StatelessWidget {
   }
 }
 
-/// Colour tile standing in for a photo.
-// TODO(ritual): show the user's photo here once an image picker exists.
+/// The user's photo, or a colour tile when none was picked.
 class _MoodTile extends StatelessWidget {
   const _MoodTile({required this.item, required this.height});
 
@@ -382,6 +638,9 @@ class _MoodTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final photo = item.photo == null
+        ? null
+        : context.read<VisionBoardCubit>().photoFile(item.photo!);
     return Container(
       height: height,
       clipBehavior: Clip.antiAlias,
@@ -391,39 +650,47 @@ class _MoodTile extends StatelessWidget {
         border: Border.all(color: RitualPalette.heroBorder),
       ),
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 34,
-            height: 80,
-            child: ExcludeSemantics(
-              child: CustomPaint(painter: _HorizonPainter()),
+          if (photo != null)
+            VisionPhoto(file: photo, cacheWidth: 600)
+          else
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 34,
+              height: 80,
+              child: ExcludeSemantics(
+                child: CustomPaint(painter: _HorizonPainter()),
+              ),
             ),
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 12,
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: RitualPalette.captionChip,
-                  borderRadius: BorderRadius.circular(AppRadii.xs),
-                ),
-                child: Text(
-                  item.text,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+          if (item.text.isNotEmpty)
+            Positioned(
+              left: 12,
+              right: 12,
+              bottom: 12,
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: RitualPalette.captionChip,
+                    borderRadius: BorderRadius.circular(AppRadii.xs),
+                  ),
+                  child: Text(
+                    item.text,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );

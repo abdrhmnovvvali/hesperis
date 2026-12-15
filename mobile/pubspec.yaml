@@ -1,7 +1,7 @@
 name: hesperis
 description: "Hesperis — astrology, tarot, manifestation and self-discovery."
 publish_to: 'none'
-version: 1.0.0+4
+version: 1.0.0+5
 
 environment:
   sdk: ^3.13.2
@@ -30,10 +30,12 @@ dependencies:
   google_sign_in: ^7.2.0
   hive_ce: ^2.24.0
   hive_ce_flutter: ^2.6.0
+  image_picker: ^1.2.4
   intl: ^0.20.3
-  package_info_plus: ^10.2.2
+  path_provider: ^2.1.6
   rxdart: ^0.28.0
   sentry_flutter: ^10.6.0
+  share_plus: ^13.3.1
   sign_in_with_apple: ^8.2.0
   url_launcher: ^6.3.3
 

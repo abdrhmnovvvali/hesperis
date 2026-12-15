@@ -213,6 +213,28 @@ void main() {
     expect(find.text('C1'), findsOneWidget);
   });
 
+  testWidgets('vision board select mode', (tester) async {
+    ignoreFontErrors();
+    final cubit = VisionBoardCubit(vision);
+    await tester.runAsync(cubit.load);
+    await pump(
+      tester,
+      BlocProvider.value(value: cubit, child: const VisionBoardPage()),
+    );
+    await tester.tap(find.text('Seç'));
+    await tester.pump();
+    expect(find.text('0 seçildi'), findsOneWidget);
+    // Tapping a goal tile selects it instead of ticking the goal.
+    await tester.tap(find.text('C1'));
+    await tester.pump();
+    expect(find.text('1 seçildi'), findsOneWidget);
+    expect(find.text('Sil (1)'), findsOneWidget);
+    expect(cubit.data!.items.first.goals.first.done, isFalse);
+    await tester.tap(find.text('Ləğv et'));
+    await tester.pump();
+    expect(find.text('Seç'), findsOneWidget);
+  });
+
   testWidgets('full moon ritual steps', (tester) async {
     ignoreFontErrors();
     await pump(

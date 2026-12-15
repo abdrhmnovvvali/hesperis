@@ -10,6 +10,7 @@ import '../../../data/contracts/ritual/vision_board_contract.dart';
 import '../../../data/data_sources/local/ritual/affirmation_favorites_data_source.dart';
 import '../../../data/data_sources/local/ritual/manifest_local_data_source.dart';
 import '../../../data/data_sources/local/ritual/vision_board_local_data_source.dart';
+import '../../../data/data_sources/local/ritual/vision_photo_store.dart';
 import '../../../data/repositories/ritual/affirmation_repository.dart';
 import '../../../data/repositories/ritual/manifest_repository.dart';
 import '../../../data/repositories/ritual/vision_board_repository.dart';
@@ -24,6 +25,7 @@ void registerRitualModule(GetIt locator) {
   locator
     ..registerLazySingleton(ManifestLocalDataSource.new)
     ..registerLazySingleton(VisionBoardLocalDataSource.new)
+    ..registerLazySingleton(VisionPhotoStore.new)
     ..registerLazySingleton(AffirmationFavoritesDataSource.new);
 
   // Repositories.
@@ -32,7 +34,7 @@ void registerRitualModule(GetIt locator) {
       () => ManifestRepository(locator()),
     )
     ..registerLazySingleton<VisionBoardContract>(
-      () => VisionBoardRepository(locator()),
+      () => VisionBoardRepository(locator(), locator()),
     )
     ..registerLazySingleton<AffirmationContract>(
       () => AffirmationRepository(locator()),
@@ -44,6 +46,8 @@ void registerRitualModule(GetIt locator) {
       () => RitualHomeCubit(locator(), locator(), locator(), locator()),
     )
     ..registerFactory(() => MoonCalendarCubit(locator()))
-    ..registerFactory(() => VisionBoardCubit(locator()))
+    ..registerFactory(
+      () => VisionBoardCubit(locator(), profile: locator(), astro: locator()),
+    )
     ..registerFactory(() => FullMoonCubit(locator()));
 }
